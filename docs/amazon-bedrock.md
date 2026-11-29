@@ -345,7 +345,7 @@ Claude Code 不会检查以下固定版本，也不会针对它们进行提示�
 
 ### 当您的组织强制执行模型允许列表时
 
-如果您在托管设置中设置了 [`enforceAvailableModels`](https://code.claude.com/docs/zh-CN/model-config#enforce-the-allowlist-for-the-default-model)，启动模型检查将仅使用您的 `availableModels` 列表允许的模型。这适用于 Amazon Bedrock Invoke API，并且需要 Claude Code v2.1.287 或更高版本。未设置 `enforceAvailableModels` 的列表不会限制这些检查。
+要将启动模型检查及其[回退](#startup-model-checks)限制为您的 `availableModels` 列表允许的模型，请在托管设置中设置 [`enforceAvailableModels`](https://code.claude.com/docs/zh-CN/model-config#enforce-the-allowlist-for-the-default-model)。这适用于 Amazon Bedrock Invoke API，并且需要 Claude Code v2.1.287 或更高版本。
 
 检查会将每个条目与其将要发送的推理配置文件 ID（包括其[区域前缀](#cross-region-inference-profile-prefixes)）进行比较，因此请使用这些 ID 编写列表。
 
@@ -623,7 +623,7 @@ Amazon Bedrock 以二进制事件流格式流式传输 `InvokeModelWithResponseS
 
 ### /context 中的零令牌计数
 
-`/context` 命令通过将工具架构发送到 Amazon Bedrock count-tokens API 来计算每个工具组的令牌。在 Claude Code v2.1.196 之前的版本中，Amazon Bedrock 拒绝了该请求，因为架构包含其 count-tokens API 不接受的字段，因此每个工具组显示 0 个令牌。分解中的其他行（如消息和内存文件）不受影响。
+`/context` 命令通过将工具 schema 发送到 Amazon Bedrock count-tokens API 来计算每个工具组的 token。在 Claude Code v2.1.196 之前的版本中，Amazon Bedrock 拒绝了该请求，因为 schema 包含其 count-tokens API 不接受的字段，因此每个工具组显示 0 个 token。
 
 更新到 v2.1.196 或更高版本。
 

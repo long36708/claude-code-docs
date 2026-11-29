@@ -38,6 +38,8 @@ Approvals 会在推送或批准等事件发生后评估您的 Pull Request。它
 | **Changes requested** | 让请求更改的审查者批准，或让某人驳回其审查 |
 | **Claude's approval still stands; dismiss it** | [驳回 Claude 的审查](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review)，或请有权在该分支上驳回审查的人操作。GitHub 未允许 Approvals 驳回该审查 |
 
+要减少看到 **Claude's approval still stands; dismiss it** 的情况，请让仓库管理员启用 [**Dismiss stale pull request approvals when new commits are pushed**](https://code.claude.com/docs/zh-CN/approvals-github-rules.md#required-reviews-and-codeowners)。这样，GitHub 会在大多数推送时驳回所有人之前的批准，因此相关人员可能需要[重新批准](https://code.claude.com/docs/zh-CN/approvals-policy.md#earlier-approvals-after-a-new-push)。
+
 ### Approvals 等待 Code Review 或分类器
 
 出现以下标题时，Approvals 需要 [Code Review](https://code.claude.com/docs/zh-CN/code-review-pull-requests.md) 或[分类器](https://code.claude.com/docs/zh-CN/approvals-classifiers.md)给出回复：

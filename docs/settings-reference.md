@@ -3079,7 +3079,7 @@ your-repo-file-index --query "$query" | head -20
 
 向 Claude 工作时 Claude Code 显示的[加载指示器提示](#spinnertipsenabled)中添加您自己的提示，或用您的提示替换内置提示。Claude Code 会将您的提示与内置提示放在同一轮换中。
 
-如果您将 [`spinnerTipsEnabled`](#spinnertipsenabled) 设置为 `false`，Claude Code 会隐藏所有提示，包括您的提示。
+如果您将 [`spinnerTipsEnabled`](#spinnertipsenabled) 设置为 `false`，Claude Code 会隐藏所有提示。
 
 * **作用域**：[`Any file`](#scopes)。Claude Code 接受来自用户设置、`--settings` 标志和托管设置的提示对象、`tipsFile`、`label` 和 `excludeDefault`；从项目和本地设置中仅读取纯字符串提示。
 * **类型**：对象，包含 `tips`、`tipsFile`、`label` 和 `excludeDefault` 字段，均为可选
@@ -3218,7 +3218,7 @@ Claude Code 仅在支持该指示器的终端中报告：ConEmu、Ghostty 1.2.0 
 
 ### `terminalTitleFromRename`
 
-Claude Code 会设置您的终端标签页标题。默认情况下，它使用根据对话生成的标题；一旦您使用 `/rename` 或 `--name` 为会话[命名](https://code.claude.com/docs/zh-CN/sessions.md#name-your-sessions)，标签页就会改为显示该名称。将此键设置为 `false` 可在您为会话命名后仍在标签页上保留生成的标题。名称本身仍然生效，因此 `/resume <name>` 和会话选择器都能找到它。
+Claude Code 会设置您终端标签页的标题。默认情况下，它使用根据对话生成的标题；一旦您通过 `/rename` 或 `--name` 为会话[命名](https://code.claude.com/docs/zh-CN/sessions.md#name-your-sessions)，标签页便会改为显示该名称。将此键设置为 `false`，即可在为会话命名后仍在标签页上保留生成的标题。名称本身仍然生效，因此 `/resume <name>` 和会话选择器仍可找到该会话。
 
 * **作用域**：[`Any file`](#scopes)
 * **类型**：布尔值

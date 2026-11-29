@@ -515,7 +515,7 @@ Claude Code 将 hook 的 [JSON 输入](#hook-input-and-output) 作为 POST 请�
 
 错误处理与命令 hooks 不同；请参阅 [HTTP 响应处理](#http-response-handling)。
 
-此示例将 `PreToolUse` 事件发送到本地验证服务，使用来自 `MY_TOKEN` 环境变量的令牌进行身份验证：
+此示例将 Bash 工具的每个 `PreToolUse` 事件发送到一个检查该命令的服务，使用来自 `MY_TOKEN` 环境变量的令牌进行身份验证：
 
 ```json theme={null}
 {
@@ -526,7 +526,7 @@ Claude Code 将 hook 的 [JSON 输入](#hook-input-and-output) 作为 POST 请�
         "hooks": [
           {
             "type": "http",
-            "url": "http://localhost:8080/hooks/pre-tool-use",
+            "url": "https://hooks.example.com/pre-tool-use",
             "timeout": 30,
             "headers": {
               "Authorization": "Bearer $MY_TOKEN"
@@ -820,7 +820,7 @@ hook 打印到 stdout 的内容可能会改变结果。例如，当 `PreToolUse`
 
 * **`WorktreeCreate`**：任何非零退出码都会使 worktree 创建失败，无论您的 JSON 说什么。
 * **`WorktreeRemove`**：任何非零退出码会在目录之后仍然存在时使 worktree 移除失败。
-* **`Stop`、`SubagentStop`、`TaskCompleted` 以及插件的 `UserPromptSubmit` hook**：当 hook 以 2 退出、stdout 上无内容且其 stderr 表明某个文件缺失（例如 `No such file or directory`）时，Claude Code 将该运行视为非阻止错误。
+* **`Stop`、`SubagentStop`、`TaskCompleted`、`TeammateIdle` 以及插件的 `UserPromptSubmit` hook**：当 stdout 为空且 stderr 中包含 `No such file` 或 `can't open`（不区分大小写）时，Claude Code 会认为脚本缺失，因此退出码 2 属于非阻止错误。如果脚本路径有误，请更正它。否则，请在 stdout 上打印[带有 `reason` 的 `decision: "block"` JSON](#decision-control) 并以 0 退出。
 * **`Elicitation` 和 `ElicitationResult`**：Claude Code 在 hook 以 0 退出时应用您的 `hookSpecificOutput`，在任何其他退出码上忽略它。
 * **丢弃 hook 输出的事件，如 `StopFailure`**：Claude Code 在任何退出码上都忽略您的 JSON，但 `terminalSequence` 等副作用字段除外，它们仍会触发。
 

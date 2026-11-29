@@ -140,7 +140,7 @@
 
 如果您使用 `/model` 切换模型，该切换也会影响[继承主对话模型的子代理](https://code.claude.com/docs/zh-CN/sub-agents.md#choose-a-model)，因为 Claude Code 会在 Claude 启动它们时根据会话正在使用的模型解析它们的模型。在 Claude 将研究或测试运行委派给其中某个子代理之前切换到 Opus，该工作也会在 Opus 上运行。要让自定义子代理保持使用较小的模型，请在其定义中设置 `model`。
 
-如果您在使用 `-p` 标志的[非交互模式](https://code.claude.com/docs/zh-CN/headless.md)中通过 `/model` 设置模型，您的选择仅适用于当前会话，不会保存为默认值。该模式中的 `/model` 需要 Claude Code v2.1.205 或更高版本。
+如果您在使用 `-p` 标志的[非交互模式](https://code.claude.com/docs/zh-CN/headless.md)中通过 `/model` 设置模型，您的选择仅适用于当前会话。该模式中的 `/model` 需要 Claude Code v2.1.205 或更高版本。
 
 在 v2.1.144 到 v2.1.152 中，`/model` 仅适用于当前会话，在选择器中按 `d` 可保存默认值。
 
@@ -281,7 +281,7 @@ Claude Code doesn't recognize the model "<model>". Did you mean "<suggestion>"?
 
 替换需要一个允许的版本来落地：当允许列表不允许别名系列的任何版本时，别名遵循下面的拒绝和替换行为，就像任何其他被阻止的值一样。
 
-Claude Code 根据模型的设置位置处理任何其他被阻止的选择：
+当选择仍被阻止时，Claude Code 根据模型的设置位置进行处理：
 
 * **`/model`**：Claude Code 以错误拒绝切换
 * **`--model` 标志、`ANTHROPIC_MODEL` 或 `model` 设置**：Claude Code 在启动时用警告替换该值，命名请求的和替换的模型，会话在默认模型上启动
@@ -299,9 +299,9 @@ Claude Code 根据模型的设置位置处理任何其他被阻止的选择：
 Claude Code 从 `/model` 选择器中隐藏排除的模型。您列出的模型 ID 是否也会获得自己的一行，因提供商而异：
 
 * **Anthropic API、[AWS 上的 Claude Platform](https://code.claude.com/docs/zh-CN/claude-platform-on-aws.md)、[Claude apps 网关](https://code.claude.com/docs/zh-CN/claude-apps-gateway)或通过 `ANTHROPIC_BASE_URL` 设置的 [LLM 网关](https://code.claude.com/docs/zh-CN/llm-gateway)**：您列出的没有内置选择器行的 Anthropic 模型 ID 显示为其自己的标记行。Claude Code 会为 Opus、Sonnet 和 Haiku 版本添加这样的行，例如列表固定的较旧版本。如果您在 [`modelPicker`](https://code.claude.com/docs/zh-CN/settings-reference#modelpicker) 阵容中设置了 `replaceBuiltInOptions`，则该行不会显示。在 v2.1.199 之前，这样的 ID 只能通过键入 `/model <id>` 来选择。
-* **Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry**：除非您列出的模型 ID 以 `anthropic.` 开头，否则 Claude Code 不会为其添加行，无论它是 Anthropic 模型 ID 还是提供商特定的 ID。[Mantle 模型 ID](#mantle-model-ids) 带有该前缀。要显示没有内置行的已列出版本，还需将其添加到 [`modelPicker`](https://code.claude.com/docs/zh-CN/settings-reference#modelpicker) 阵容中，该阵容接受您的提供商格式的 ID。
+* **Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry**：除非您列出的模型 ID 以 `anthropic.` 开头，否则 Claude Code 不会为其添加行。[Mantle 模型 ID](#mantle-model-ids) 带有该前缀。要显示没有内置行的已列出版本，还需将其添加到 [`modelPicker`](https://code.claude.com/docs/zh-CN/settings-reference#modelpicker) 阵容中，该阵容接受您的提供商格式的 ID。
 
-Claude Code 代表您进行的模型更改以相同的方式检查：
+当 Claude Code 代表您更改模型时，在以下大多数情况下它会避开被排除的模型：
 
 * **[备用模型链](#fallback-model-chains)**：允许列表外的条目被删除
 * **计划模式升级**：在 Anthropic API 和 AWS 上的 Claude Platform 上，升级（如 [`opusplan`](#opusplan-model-setting)）到排除的模型使用升级系列允许的最新版本。在具有提供商特定模型 ID 的提供商上，以及当不允许任何版本时，升级被跳过，规划继续在会话的模型上进行
@@ -1081,7 +1081,7 @@ export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-6[1m]'
 * **已识别**：Claude Code 知道的模型的确切 ID，例如其 Anthropic API ID 或您的提供商或网关的形式，带或不带 `[1m]` 后缀。固定 `us.anthropic.claude-sonnet-4-5-20250929-v1:0`，该行显示 `Sonnet 4.5`。
 * **未识别**：任何其他 ID，例如应用推理配置文件 ARN 或 Claude Code 不知道的模型版本，除非 [`modelOverrides`](#override-model-ids-per-version) 条目将模型映射到该 ID。在 Microsoft Foundry 上，部署名称是用户定义的，因此 Claude Code 在那里永远不会识别固定 ID，无论是否映射，该行默认显示部署名称。
 
-当行显示模型的名称时，其默认描述包括固定 ID，以便您仍然可以看到固定了哪个 ID。
+当行显示模型的名称时，其默认描述包括固定 ID。
 
 Claude Code 也可能无法识别固定模型支持的功能。您可以自己设置显示名称和描述，并为每个固定模型使用伴随环境变量声明功能。
 

@@ -1168,7 +1168,7 @@ on('ui.render', { component: 'Pane' }, async ($, e, next) => {
 
 每次更改都遵循与 `hello-tabs` 相同的渲染周期：回调更改 `notes`，调用 `redraw`，并将列表保存到 `$.store`。如果您的 hook 在用户输入笔记时再次绘制窗格，只要 hook 每次传入相同的 `value`，字段就会保留用户的文本。要用您自己的文本替换用户的文本，请传入不同的 `value`。
 
-示例保存笔记但不加载它们。要在下一个会话中恢复它们，请在 `session.start` hook 中读取它们，就像 `hello-tabs` 读取 `count` 的方式一样。
+示例保存笔记但不加载它们。要在下一个本地会话中恢复它们，请在 `session.start` hook 中读取它们，就像 `hello-tabs` 读取 `count` 的方式一样。
 
 以下属性组成字段的这一行，`Note: Type a note and press Enter ⏎ add`：
 
@@ -1250,9 +1250,16 @@ mod 将值保存在何处，决定了该值持续多长时间：直到模块重�
 | :- | :- | :- |
 | 模块级变量 | 模块重新加载，这在开发期间每次保存文件时发生 | 您可以丢失的值，如 `hello-tabs` 中的 `tab` |
 | `$.state` | 会话结束，或用户运行 `/clear`、`/resume` 或 `/branch` | 绘制依赖的值，应该在重新加载后存活 |
-| `$.store` | 您的 mod 删除它，或没有会话在 [`cleanupPeriodDays`](https://code.claude.com/docs/zh-CN/settings-reference#cleanupperioddays) 内读取或写入存储。存储是一个键值存储，保存为您的插件自己的 JSON 文件，位于 `~/.claude/plugins/store/` 下。 | 设置、历史记录、用户期望下次找到的任何内容 |
+| `$.store` | 您的 mod 删除它，或没有会话在 [`cleanupPeriodDays`](https://code.claude.com/docs/zh-CN/settings-reference#cleanupperioddays) 内读取或写入存储。在 Anthropic 托管的云端会话中，[值可能会更早丢失](#store-in-cloud-sessions)。 | 设置、历史记录、用户期望下次找到的任何内容 |
 
-`$.store.get(key)` 解析为值或 `undefined`，`$.store.set(key, value)` 接受任何 JSON 值。用户在 Anthropic 托管的[云环境](https://code.claude.com/docs/zh-CN/cloud-environments.md)中启动的每个新会话，在开始时都不包含先前会话保存的 `$.store` 值，因此请为每个值提供默认值。
+`$.store` 是一个键值存储，保存为您的插件自己的 JSON 文件，位于 `~/.claude/plugins/store/` 下。`$.store.get(key)` 解析为值或 `undefined`，`$.store.set(key, value)` 接受任何 JSON 值。
+
+### 在云端会话中处理缺失的 `$.store` 值
+
+在 Anthropic 托管的[云环境](https://code.claude.com/docs/zh-CN/cloud-environments.md)中，Claude Code 将 `$.store` 保存在会话的 VM 上，因此对于您的 mod 仅在另一台机器或 VM 上保存的键，`$.store.get` 会解析为 `undefined`。请为每个值提供默认值，例如 `(await $.store.get('count')) ?? 0`，以应对如下情况：
+
+* **用户启动新的云端会话**：它在开始时不包含先前本地会话或云端会话保存的值
+* **用户在会话的 VM 被[回收](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md#environment-expired)后重新打开该会话**：它在新的 VM 上运行，不包含它自己保存的值
 
 ### 在 `$.state` 中保存值
 
@@ -1360,7 +1367,7 @@ on('classic.SessionStart', { source: ['clear', 'resume', 'fork'] }, async ($, e,
 
 ### 从多个会话保存
 
-您的机器上运行您的 mod 的每个会话共享一个 `$.store`。`get` 后跟 `set` 不是原子的。当两个会话各自读取值、更改它并写回时，它们会发生竞争，第二次写入会替换第一次。
+您机器上运行您的 mod 的本地会话共享一个 `$.store`。`get` 后跟 `set` 不是原子的。当两个会话各自读取值、更改它并写回时，它们会发生竞争，第二次写入会替换第一次。
 
 要降低这种情况发生的可能性：
 

@@ -319,7 +319,7 @@ Approvals 依次选出策略文件、规则，然后是裁决：
 | 情况 | 结果 |
 | :- | :- |
 | 没有规则覆盖某个更改的文件 | 不会要求任何人审查该文件。[受保护文件](#protected-files)仍可能需要一个人。Claude 不审批该 Pull Request |
-| 没有规则覆盖任何更改的文件 | 通常不会出现检查。如果 GitHub 要求在默认分支上进行该检查，它通常以中性状态结束，标题为 **Nothing ran, not blocking: no file is covered**。GitHub 将其视为通过。如果没有根策略文件，未更改任何目录策略文件之下文件的 Pull Request 可能不会获得检查，因此必需的检查会一直等待 |
+| 没有规则覆盖任何更改的文件 | 通常不会出现检查。如果 GitHub 要求在默认分支上进行该检查，它通常以中性状态结束，标题为 **Nothing ran, not blocking: no file is covered**。GitHub 将其视为通过 |
 | 有规则覆盖某个更改的文件，但没有规则适用 | 检查失败，标题以 **No rule applies to** 开头 |
 | 文件在规则覆盖的路径与不覆盖的路径之间移动 | 不会出现检查，Claude 会评论说明 Approvals 未运行。如果 GitHub 要求该检查，Pull Request 会一直等待 |
 
