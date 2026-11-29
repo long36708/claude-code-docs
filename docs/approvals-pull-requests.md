@@ -53,7 +53,7 @@ Approvals 会在推送或批准等事件发生后评估您的 Pull Request。它
 
 | 标题 | 操作 |
 | :- | :- |
-| **因 Code Review 的发现而被挂起** | 修复 Code Review 在 Pull Request 上发布的发现，然后推送。如果策略的 [`findings`](https://code.claude.com/docs/zh-CN/approvals-policy#findings) 列表中列出了您，您可以解决这些发现的讨论线程。如果在您解决这些线程后 **Claude Approvals** 检查仍处于挂起状态，请推送修复 |
+| **Held by Code Review's findings** | 修复 Code Review 在 Pull Request 上发布的发现，然后推送。如果策略的 [`findings`](https://code.claude.com/docs/zh-CN/approvals-policy#findings) 列表中列出了您，您可以解决这些发现的讨论线程。如果在您解决这些线程后 **Claude Approvals** 检查仍处于挂起状态，请推送修复 |
 | **Held by** 加上引号中的规则用途、**Held by a policy rule** | 询问策略文件的维护者，检查摘要中的规则需要什么，然后推送修复 |
 | **No rule applies to** 加上引号中的文件名、**No rule applies to a changed file** | 请策略文件的维护者添加一条不带 `if` 且覆盖该文件的规则。该规则合并后，重新运行检查 |
 | **This change breaks a policy file**、**Default branch policy file cannot be used** | [修复策略文件](https://code.claude.com/docs/zh-CN/approvals-troubleshooting.md#fix-a-policy-file-that-approvals-refuses) |

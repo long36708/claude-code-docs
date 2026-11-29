@@ -820,9 +820,9 @@ Stop hook 检查的是每个子模块所处的提交，而不是其中的文件�
 
 ### 替换旧版 Stop hook 脚本
 
-在您的 `stop-hook-nudge.sh` 副本中搜索文本 `checked out in the project directory`。如果找不到，说明您使用的是旧版副本。请立即在所有安装位置将其替换为[当前脚本](#prompt-sessions-to-push-their-work)，然后重启运行器。保留您的 Stop hook 设置，但在大型检出上可调高 `timeout`。
+在您的 `stop-hook-nudge.sh` 副本中搜索文本 `checked out in the project directory`。如果找不到该文本，请立即在安装该脚本的所有位置，将旧副本替换为[当前脚本](#prompt-sessions-to-push-their-work)，然后重启 runner。保留您的 Stop hook 设置，但对于大型检出，请调高 `timeout`。
 
-替换脚本后，关于未推送提交的提示将不再包含分支名称。如果您的旧版副本曾因子模块中未提交的文件而提示 Claude，该提示将不再出现。有关当前脚本如何处理子模块，请参阅[子模块与 Stop hook](#submodules-and-the-stop-hook)。
+如果您的检出包含子模块，请查看[当前脚本如何处理子模块](#submodules-and-the-stop-hook)。替换脚本后，任何关于子模块中未提交文件的提示都将不再出现。
 
 > [!WARNING]
 >

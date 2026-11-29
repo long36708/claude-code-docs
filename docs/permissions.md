@@ -467,8 +467,6 @@ Read 和 Edit 规则都使用[gitignore](https://git-scm.com/docs/gitignore)模�
 
 #### 特殊字符和 `!` 否定
 
-当您使用"是，不再询问"批准文件路径时，Claude Code 会转义该路径中的 gitignore 模式字符，如 `[`、`]` 和 `*`，因此生成的规则仅匹配您批准的字面路径。您自己编写的规则不会被转义。
-
 Claude Code 将您编写的路径读作 gitignore 模式：
 
 * **括号**：`Edit(./Finance (2024)/**)` 匹配按拼写的 `Finance (2024)` 文件夹。

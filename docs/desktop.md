@@ -524,7 +524,7 @@ Worktree 默认存储在 `<project-root>/.claude/worktrees/` 中。要改为将�
 
 在 macOS 上按 **Cmd+;** 或在 Windows 上按 **Ctrl+;** 打开侧边聊天，或在输入框中输入 `/btw`。侧边聊天可以读取主线程中截至该时刻的所有内容。完成后，关闭侧边聊天并返回主会话。
 
-侧边聊天可在本地、SSH 和 WSL 会话中使用。
+侧边聊天可在本地、SSH、WSL 和云端会话中使用。
 
 ### 查看后台任务
 
@@ -576,10 +576,10 @@ Claude Code 在跨会话时应用三项安全行为：
 
 ### 在另一个使用入口继续
 
-要在其他地方继续会话，请通过会话标题旁边的下拉箭头或侧边栏中该会话所在的行打开会话菜单，然后选择 **Open in**：
+要在其他地方继续会话，请通过会话标题旁边的下拉箭头或侧边栏中该会话所在的行打开会话菜单：
 
-* 选择 **Cloud** 可将会话作为[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)继续，您的对话会以摘要形式带过去。在您确认之前，对话框会说明您的文件是否也会一并移动，以及云端会话就绪后此会话是否会被存档。通过 [SSH](#ssh-sessions) 或在 [WSL](https://code.claude.com/docs/zh-CN/desktop-wsl.md) 中运行的会话无法以这种方式移动。
-* 选择已安装的编辑器或文件管理器，可在其中打开该会话在磁盘上的文件夹。
+* 选择 **Continue in cloud** 可启动一个[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)，您的对话会以摘要形式带过去。在您确认之前，对话框会说明您的文件是否也会一并移动，以及云端会话就绪后此会话是否会被存档。通过 [SSH](#ssh-sessions) 或在 [WSL](https://code.claude.com/docs/zh-CN/desktop-wsl.md) 中运行的会话无法以这种方式移动。
+* 选择 **Open in**，然后选择已安装的编辑器或文件管理器，即可在该应用中打开该会话的文件夹
 
 ### 控制哪些会话显示在您的其他设备上
 
@@ -1418,9 +1418,9 @@ Claude Code 作为进程在远程计算机上运行，由 Desktop 在那里安�
 * **连接器**：[连接器](#connect-external-tools)和 Desktop 提供的其他工具通过 Desktop 运行，因此在其断开连接期间，每次调用都会在约 30 秒后失败
 * **工作流**：Desktop 会在每个新[工作流](https://code.claude.com/docs/zh-CN/workflows.md)启动之前对其进行检查，因此在 Desktop 断开连接期间，新工作流会等待最多 10 分钟，然后失败。
 
-  在文件夹限制下、在[企业启动器](https://code.claude.com/docs/zh-CN/corporate-launcher.md)之后，或在 Claude Desktop v5.11492.0 之前，Desktop 断开连接期间无法启动新工作流。
+  在文件夹限制下、通过[企业启动器](https://code.claude.com/docs/zh-CN/corporate-launcher.md)运行时，或在 Claude Desktop v5.11492.0 之前，Desktop 断开连接期间无法启动新工作流。
 
-  否则，请在长时间任务之前批准一个工作流：在远程机器上的会话中让 Claude 创建一个工作流，如果 Desktop 询问，则[批准它](https://code.claude.com/docs/zh-CN/workflows.md#approve-the-plan-before-it-runs)。然后为长时间任务打开一个新会话，因为该批准仅在您之后打开的会话中生效。在新会话中，选择一个不会在每个工作流之前询问的[权限模式](#choose-a-permission-mode)（例如 Auto），并先[测试远程机器](#prepare-a-long-task)。
+  否则，请在长时间任务之前批准一个工作流：在远程机器上的会话中向 Claude 请求一个工作流，如果 Desktop 询问，则[批准它](https://code.claude.com/docs/zh-CN/workflows.md#approve-the-plan-before-it-runs)。然后为长时间任务打开一个新会话，因为该批准仅在您之后打开的会话中生效。在新会话中，选择一个不会在每个工作流之前询问的[权限模式](#choose-a-permission-mode)（例如 Auto），并先[测试远程机器](#prepare-a-long-task)。
 * **MCP 服务器**：Claude Code 在远程计算机上启动的 MCP 服务器不通过 Desktop 运行，因此 Claude 仍可调用其工具。仅当 Desktop 未使用其[内置 SSH 客户端](#worktree-edits-while-disconnected)时，来自 `claude_desktop_config.json` 的服务器才属于这一类。否则，以及在[某些 Windows 远程计算机](#windows-remote-machines)上，Desktop 断开连接期间 Claude 无法调用其工具。
 
 > [accordion] worktree 中的编辑何时可以继续工作
@@ -2082,7 +2082,7 @@ Team 或 Enterprise 计划上的组织可以通过管理员控制台控制、托
 | `disableRemotePreviewScripts` | 设置为 `true` 以[关闭 SSH 和 WSL 会话中浏览器窗格 HTML 预览的脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)，而不关闭外部浏览。Desktop 不会从远程机器或 WSL 发行版中读取它。该值必须是 JSON 布尔值 `true`；字符串 `"true"` 被忽略。需要 Claude Desktop v5.1231.0 或更高版本。 |
 | `sshConfigs` | 预配置[SSH 连接](#pre-configure-ssh-connections-for-your-team)，在环境选择器中显示。用户无法删除托管连接，也无法编辑除其自己的 **Worktree folder** 之外的任何内容。 |
 | `sshHostCommands` | 为用户提供[主机来自命令的 SSH 连接](#distribute-commands-to-your-team)，与用户自己的连接并存。Desktop 从计算机上的托管设置文件或 MDM 策略中读取它，并在[服务器管理的设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)中忽略它。需要 macOS 或 Linux 上的 Claude Desktop v3.6556.0 或更高版本，或 Windows 上的 v4.16336.0 或更高版本，并使用 Claude 帐户登录。在 Windows 上，Desktop 还必须[通过 OpenSSH 客户端连接](#use-your-ssh-configuration)。 |
-| `sshHostAllowlist` | 限制 [SSH 会话](#restrict-which-ssh-hosts-users-can-connect-to)连接到已解析主机名与这些模式之一匹配的主机。仅从托管设置中读取。使用服务器管理的设置时，请[在两处设置相同的列表](#which-ssh-host-allowlists-apply)。 |
+| `sshHostAllowlist` | 将 [SSH 会话](#restrict-which-ssh-hosts-users-can-connect-to)限制为只能连接到已解析主机名与这些模式之一匹配的主机。仅从托管设置中读取。使用服务器管理的设置时，请[在两处设置相同的列表](#which-ssh-host-allowlists-apply)。 |
 | `disableDesktopLocalSessions` | 设置为 `true` 以关闭[在设备上运行的 Code 会话](#local-sessions-on-managed-devices)，仅保留到其他主机的 SSH 会话和云端会话可用。请使用 JSON 布尔值 `true`。仅从托管设置中读取。需要 Claude Desktop v1.37937.0 或更高版本。使用服务器管理的设置时，请[在两处都设置它](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer)。 |
 | `disableSshSavedPasswords` | 设置为 JSON 布尔值 `true` 以阻止 Desktop 提供记住 SSH 密码的选项，并阻止其使用或显示之前保存的密码。启用此设置不会删除这些密码。仅从托管设置中读取。需要 Claude Desktop v1.49585.0 或更高版本。使用服务器管理的设置时，请[在两处都设置它](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer)。 |
 | `managedMcpServers` | 将 MCP 服务器配置推送到所有用户。仅在第三方 (3P) Desktop 部署中可用。在每个条目中，设置 `"http"`、`"sse"` 或 `"stdio"` 的传输、连接详细信息，以及可选的 `toolPolicy` 映射，该映射限制该服务器中用户可以调用的工具。通过托管设置文件、MDM 或 Claude apps gateway 策略的 [`desktop` 块](https://code.claude.com/docs/zh-CN/claude-apps-gateway-config#claude-desktop-overlay)提供它，因为 3P 部署不接收管理员控制台设置。要通过网关提供它，您需要网关服务器上的 Claude Code v2.1.232 或更高版本。这是桌面应用自己的键；Claude Code 读取自己的[同名托管设置](https://code.claude.com/docs/zh-CN/managed-mcp.md#provide-servers-through-managed-settings)，具有不同的条目形状。 |
@@ -2127,7 +2127,7 @@ Claude Desktop v3.1623.0 或更高版本会同时从[服务器管理的设置](h
 
 请在服务器管理的设置和每台计算机上设置相同的列表，因为在以下情况下，用户并不会同时受两个列表的约束：
 
-* **每次启动后，直到 Desktop 获取服务器管理的设置之前**：请在计算机上保留一个列表，因为没有它，Desktop 可能允许任何主机。Claude Desktop v4.16336.0 或更高版本还会根据早先获取的服务器管理列表副本检查主机（前提是存在不超过 30 天的副本）。请勿依赖该副本，因为用户可以删除或编辑它。
+* **每次启动后，直到 Desktop 获取服务器管理的设置之前**：请在计算机上保留一个列表，因为没有它，Desktop 可能允许任何主机。Claude Desktop v4.16336.0 或更高版本还会根据早先获取的服务器管理列表副本检查主机（前提是存在不足 30 天的副本）。请勿依赖该副本，因为用户可以删除或编辑它。
 * **用户登录到其他组织或个人帐户**：请在计算机上保留一个列表，因为此时 Desktop 不会获取您的服务器管理列表。
 * **您在[最高优先级来源](https://code.claude.com/docs/zh-CN/managed-settings.md#compose-every-managed-source)中将 [`managedSourcesBehavior`](https://code.claude.com/docs/zh-CN/settings-reference#managedsourcesbehavior) 设置为 `"merge"`**：为每个来源提供相同的列表。Desktop 会[将服务器管理的列表与计算机上的列表合并](https://code.claude.com/docs/zh-CN/settings-reference.md#sshhostallowlist)，并可能允许仅其中一个列表包含的主机。
 

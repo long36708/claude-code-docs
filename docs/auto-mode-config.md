@@ -419,6 +419,7 @@ claude auto-mode reset
 如果拒绝显示以下名称之一，则表示[服务器端分类器](https://code.claude.com/docs/zh-CN/permission-modes.md#server-side-classifier-review)阻止了该调用，并给出了一个宽泛的策略作为理由：
 
 * `[Destructive or Unwanted Actions]`
+* `[Sensitive Information Leakage]`
 * `[Unauthorized Access]`
 * `[Undermining Oversight]`
 * `[Unsanctioned Communication]`

@@ -146,6 +146,8 @@ Claude Code 提供三种方式来安排定期或一次性工作：
 >
 > 对于需要在计算机关闭时运行或应该通过 API 调用或 GitHub 事件触发的任务，请改为创建[云端定时任务](https://code.claude.com/docs/zh-CN/routines.md)。
 
+如果某个任务所用的模型在您的套餐中[需要使用额度](https://code.claude.com/docs/zh-CN/model-config.md#fable-and-usage-credits)，Desktop 可能会跳过该任务的运行，包括 **Run now**。要再次运行该任务，请打开其[详情页面](#manage-scheduled-tasks)，然后切换模型或选择继续使用使用额度。
+
 ### 查找某次运行的会话
 
 要打开某次运行所启动的会话，请前往该任务的[详情页面](#manage-scheduled-tasks)，然后在 **History** 列表中点击该次运行所在的行。

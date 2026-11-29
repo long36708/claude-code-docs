@@ -141,7 +141,10 @@ Apply the requested refactor across every affected file, then run the tests
 and report the results.
 ```
 
-子代理完成时，如果 git 显示该 worktree 中有已更改的文件、未跟踪的文件或新的提交，Claude Code 会保留该 worktree。否则，Claude Code 可以立即删除该 worktree。保留的 worktree 会一直留在磁盘上，直到[定期扫描](#clean-up-subagent-and-background-session-worktrees)可以删除它而不会丢失工作。对于由您的 [WorktreeCreate hook](https://code.claude.com/docs/zh-CN/hooks.md#worktreecreate) 创建的 worktree，请改为参阅 [WorktreeRemove](https://code.claude.com/docs/zh-CN/hooks.md#worktreeremove)。
+如果子代理的 worktree 是由您的 [WorktreeCreate hook](https://code.claude.com/docs/zh-CN/hooks.md#worktreecreate) 创建的，请参阅 [WorktreeRemove](https://code.claude.com/docs/zh-CN/hooks.md#worktreeremove)。否则，Claude Code 会在子代理完成时使用 git 检查该 worktree：
+
+* **已更改的文件、未跟踪的文件或新的提交**：该 worktree 会一直保留，直到符合[定期扫描](#clean-up-subagent-and-background-session-worktrees)的条件。
+* **`git status` 干净且没有新的提交**：Claude Code 可以立即删除该 worktree。
 
 子代理 worktrees 使用与 `--worktree` 相同的[基础分支](#choose-the-base-branch)，因此它们从您的存储库的默认分支分支，除非 `worktree.baseRef` 设置为 `"head"`。
 
@@ -173,7 +176,7 @@ Claude Code 的 worktree 创建默认值涵盖大多数会话：它在 `.claude/
 
 ### 选择基础分支
 
-新 worktrees 从存储库的默认分支分支，因此大多数会话不需要此设置。在[设置](https://code.claude.com/docs/zh-CN/settings-reference.md#worktree)中设置 `worktree.baseRef` 以改为从您的当前工作分支。该设置接受两个值：
+新 worktrees 从仓库的默认分支分支。在[设置](https://code.claude.com/docs/zh-CN/settings-reference.md#worktree)中设置 `worktree.baseRef` 以改为从您的当前工作分支。该设置接受两个值：
 
 * `"fresh"`（默认）：从存储库在远程上的默认分支分支，通常是 `main`，因此 worktree 从与远程匹配的干净树开始。
 * `"head"`：从您当前的本地 `HEAD` 分支，因此 worktree 携带您未推送的提交和功能分支状态。当隔离需要在进行中的工作上操作的子代理时使用此选项。在 worktree 内，`"head"` 解析为该 worktree 的 `HEAD`，而不是主检出的。
