@@ -12,7 +12,7 @@
 
 * 一个**模型别名**
 * 一个**模型名称**
-  * Anthropic API：完整的\*\*[模型名称](https://platform.claude.com/docs/en/about-claude/models/overview)\*\*
+  * Anthropic API：完整的**[模型名称](https://platform.claude.com/docs/en/about-claude/models/overview)**
   * Amazon Bedrock：推理配置文件 ARN
   * Microsoft Foundry：部署名称
   * Google Cloud 的 Agent Platform：版本名称
@@ -1171,7 +1171,7 @@ Claude Code 自动使用[提示缓存](https://code.claude.com/docs/zh-CN/prompt
 
 | 版本 | 更改 |
 | :- | :- |
-| v2.1.332 | `sonnet` 在 Google Cloud 的 Agent Platform 和 Microsoft Foundry 上解析为 Sonnet 5.5，仅在 Mantle 上解析为 Sonnet 5。在 Foundry 上，`opus` 和 `default` 分别解析为 Opus 5.5 和 Sonnet 5.5 |
+| v2.1.332 | `sonnet` 在 Google Cloud 的 Agent Platform 和 Microsoft Foundry 上解析为 Sonnet 5.5，在仅使用 Mantle 的会话中解析为 Sonnet 5。在 Foundry 上，`opus` 和 `default` 分别解析为 Opus 5.5 和 Sonnet 5.5 |
 | v2.1.321 | `fable` 解析为 Fable 5.2，Claude 应用网关会话中除外 |
 | v2.1.321 | `best` 解析为与 `opus` 相同的模型。在可使用 Fable 的情况下，更早版本使用 `fable` 所解析的模型 |
 | v2.1.293 | `haiku` 在 Anthropic API 上解析为 Haiku 5.5 |

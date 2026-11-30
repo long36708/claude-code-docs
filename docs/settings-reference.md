@@ -3047,7 +3047,7 @@ your-repo-file-index --query "$query" | head -20
 
 ### `spellcheck`
 
-在您键入时，使用您安装的拼写检查器为输入框中的拼写错误单词添加下划线。Claude Code 仅检查输入框中的文本。[键入时检查拼写](https://code.claude.com/docs/zh-CN/interactive-mode.md#check-spelling-as-you-type)介绍了如何安装 aspell、hunspell 或 ispell，以及检查器的检查范围。需要 Claude Code v2.1.235 或更高版本。
+在您键入时，使用您安装的拼写检查器为输入框中的拼写错误单词添加下划线。Claude Code 仅检查输入框中的文本。[键入时检查拼写](https://code.claude.com/docs/zh-CN/interactive-mode.md#check-spelling-as-you-type)介绍了如何安装 aspell、hunspell 或 ispell，以及检查器的检查范围。
 
 * **作用域**：[`User or managed`](#scopes)。来自设置了此项的最高层级的整个块作为一个整体生效。
 * **类型**：对象，包含 `enabled`（布尔值）、`checker`（`"aspell"`、`"hunspell"`、`"ispell"` 或 `"auto"`）、`language`（字符串，作为词典名称传递给检查器）和 `color`（字符串，终端颜色名称、`#rrggbb`、`rgb(r,g,b)`、`ansi256(n)` 或 `ansi:<name>`）

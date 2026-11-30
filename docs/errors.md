@@ -2831,7 +2831,7 @@ There's an issue with the selected model (claude-...). It may not exist or you m
 * **交互式 CLI**：运行 `/model` 从您帐户可用的模型中选择。
 * **非交互模式 (`-p`)**：使用有效的别名或 ID 传递 `--model`，或设置 [`ANTHROPIC_MODEL`](https://code.claude.com/docs/zh-CN/env-vars)。错误文本在此使用入口上显示 `Run --model`。
 * **Agent SDK**：错误文本省略提示，因为模型是以编程方式设置的。在 TypeScript 中的 [`Options` 上设置 `model`](https://code.claude.com/docs/zh-CN/agent-sdk/typescript#options)，或在 Python 中设置 [`ClaudeAgentOptions(model=...)`](https://code.claude.com/docs/zh-CN/agent-sdk/python#claudeagentoptions)，并处理结构化的 `model_not_found` 错误以显示您自己的重试或模型选择器。
-* 在 Anthropic API 上，请使用 `sonnet` 或 `opus` 等别名，而不是完整的带版本 ID。别名会解析为可能随时间变化的默认模型。在第三方提供商上，请[固定当前模型版本](https://code.claude.com/docs/zh-CN/model-config.md#pin-models-for-third-party-deployments)。
+* 在 Anthropic API 上，请使用 `sonnet` 或 `opus` 等别名，而不是完整的带版本 ID。别名会解析为可能随时间变化的默认模型。在第三方提供商上，请[固定一个当前可用的模型版本](https://code.claude.com/docs/zh-CN/model-config.md#pin-models-for-third-party-deployments)。
 * 如果错误的模型在 CLI 中不断返回，则某处设置了过时的 ID。按[优先级顺序](https://code.claude.com/docs/zh-CN/model-config.md#setting-your-model)检查您可以设置模型的位置，并删除过时的值。
 * 在 v2.1.206 之前，已过期且无法再刷新的 claude.ai 登录会导致每个模型都以此错误失败。在这些版本上，请运行 `/login`。
 * 如果 [`ANTHROPIC_BASE_URL`](https://code.claude.com/docs/zh-CN/env-vars) 指向 [LLM 网关](https://code.claude.com/docs/zh-CN/llm-gateway)，且每个模型都以这种方式失败，请检查您的网关及其上游是否接受[工具搜索](https://code.claude.com/docs/zh-CN/mcp.md#tool-search-through-a-gateway)字段。默认情况下，Claude Code 会发送 `defer_loading` 工具字段和 `tool_reference` 块，以及启用它们的 `anthropic-beta` 标头。在 v2.1.304 之前，在网关后面时工具搜索是关闭的，除非您通过 `ENABLE_TOOL_SEARCH` 开启它。

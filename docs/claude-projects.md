@@ -255,7 +255,7 @@ Claude 会自动将这些偏好保存到[项目记忆](#give-a-project-standing-
 
 在具有任务需要的文件夹的计算机上，通过以下两种方式之一通过远程控制使其可用。两者都需要该计算机上的 Claude Code v2.1.280 或更高版本。
 
-* **在 Claude 桌面应用中**：打开**设置 > Code** 或**设置 > Claude Code**，然后启用**允许您的手机和 claude.ai 在此处启动会话**。将文件夹添加到该开关下方的列表中。应用打开期间，线程可以在此计算机上运行。
+* **在 Claude 桌面应用中**：打开 **Settings > Code** 或 **Settings > Claude Code**，然后启用 **Let your phone and claude.ai start sessions here**。将文件夹添加到该开关下方的列表中。应用打开期间，线程可以在此计算机上运行。
 * **在终端中**：在文件夹中运行 `claude remote-control` 并保持其运行。在 git 仓库中，添加 `--spawn worktree` 可为在那里运行的每个线程提供其自己的 [worktree](https://code.claude.com/docs/zh-CN/worktrees.md)，而不是使用文件夹本身。
 
 **2. 提出任务**
