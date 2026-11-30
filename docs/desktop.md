@@ -2539,6 +2539,23 @@ Desktop 拒绝密钥，通常是因为它与您计算机上保存的密钥不同
 
 在发送之前，也请检查这些文件的内容。
 
+### SSH 会话停止或无法启动
+
+如果 SSH 会话停止或无法启动并显示错误卡片，请在下表中找到卡片的标题，然后按照最后一列的说明操作。
+
+| 卡片标题 | 含义 | 处理方法 |
+| - | - | - |
+| `Session was interrupted` | Claude Code 作为进程在远程机器上运行，而 Desktop 与该进程的连接已结束 | 如果卡片提示您再次发送消息，请按其说明操作。否则，请选择 **Try again**，或发送一条消息，例如 `continue`。 |
+| `Claude Code on <host> stopped when its sign-in expired` | 远程机器上的 Claude Code 从 Desktop 获取其对您 Claude 账户的登录，而该登录已过期。请参阅[该登录何时可能过期](#keep-a-task-running-while-desktop-is-disconnected)。 | 选择 **Try again**，或发送一条消息，以继续 |
+| `Sign in again to continue` | Desktop 需要为该会话进行新的登录，而您上次登录 Claude 账户的时间过早，无法满足要求。请参阅 [Claude Code 需要最近登录](https://code.claude.com/docs/zh-CN/errors.md#claude-code-needs-a-recent-sign-in)。 | 选择 **Sign in again**，然后登录。如果会话没有自动继续，请发送一条消息。 |
+| `Folder not found on <host>` | 会话所工作的文件夹或 [worktree](#run-a-session-in-its-own-worktree) 在远程机器上缺失 | 执行卡片提供的操作：分叉会话、选择另一个文件夹、在相同路径重新创建该文件夹并发送消息，或启动新会话。如果 **Fork session** 失败，请启动新会话。 |
+| `<host> doesn’t have this conversation` 或 `<host> doesn’t have this conversation right now` | Claude Code 未找到该对话的[已保存历史记录](https://code.claude.com/docs/zh-CN/sessions.md#where-transcripts-are-stored)，这是远程机器上的一个文件，默认位于 `~/.claude/projects/` 下 | 如果您连接时所用用户的 `~/.claude/projects/` 缺失，请先将其恢复，例如通过挂载主目录，然后选择 **Try again** 或发送一条消息。如果历史记录已不存在，请启动新会话。选择卡片可能提供的 **Start fresh** 后，会话将无法返回之前的对话。 |
+| `Claude no longer has the earlier messages` | Claude Code 在远程机器上未找到该对话的[已保存历史记录](https://code.claude.com/docs/zh-CN/sessions.md#where-transcripts-are-stored)，并且 Desktop 不再尝试恢复该对话 | 选择 **Start fresh**，或发送一条消息。Claude 会在该会话中开始新的对话，不包含之前的消息。 |
+| `Couldn’t create a worktree on <host>` | 会话被设置为在[其自己的 worktree](#run-a-session-in-its-own-worktree) 中运行，而 Desktop 无法在远程机器上创建它 | 修复卡片在其详细信息中显示的原因，然后选择 **Try again** 或发送一条消息。要在不使用 worktree 的情况下工作，请在卡片提供 **Start without a worktree** 时选择它。 |
+| `Couldn’t start Claude Code on the remote host`，其下方有一行以 `Claude Code is missing on the remote host` 开头 | Desktop [安装在远程机器上](#files-and-processes-on-the-remote-machine)的 Claude Code 副本不存在 | 选择 **Try again**，或再次发送您的消息，让 Desktop 重新安装 Claude Code |
+
+对于标题或文本不在表中的卡片，请参阅[登录后 SSH 连接失败](#ssh-connection-fails-after-you-log-in)和 [SSH host key verification failed](#ssh-host-key-verification-failed)。如果该卡片在那里也找不到，或者在执行这些步骤后再次看到同一卡片，请参阅[获取 SSH 问题的 Desktop 日志](#get-desktops-logs-for-an-ssh-problem)和[仍然卡住？](#still-stuck)。
+
 ### 应用无法退出
 
 * **macOS**：按 Cmd+Q。如果应用不响应，使用 Cmd+Option+Esc 强制退出，选择 Claude，然后点击强制退出。

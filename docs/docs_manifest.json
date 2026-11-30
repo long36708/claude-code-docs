@@ -549,8 +549,8 @@
     "desktop.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/desktop",
       "original_md_url": "https://code.claude.com/docs/zh-CN/desktop.md",
-      "hash": "5c07ad6ce29adb03a4378a6b91cbd1c2d6353831c7adaf4986d135fc358e3d43",
-      "last_updated": "2026-11-29T00:45:40.450823"
+      "hash": "50635cc009e8edd7f28b0d5f3df0bbaeb74adb49cfec6ab12fc92e375d8a2234",
+      "last_updated": "2026-11-30T01:30:27.950353"
     },
     "desktop-ios-simulator.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/desktop-ios-simulator",
@@ -597,8 +597,8 @@
     "errors.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/errors",
       "original_md_url": "https://code.claude.com/docs/zh-CN/errors.md",
-      "hash": "b370c8f2a2302fb34159c1c4a0c7898d98e43617aa8f889942c558a421aee7ab",
-      "last_updated": "2026-11-29T00:45:44.779189"
+      "hash": "d82ce8ddda9dfd3f3ddc5b78d4c59538507d24f0b7eb4c7b9433a8266a289e7e",
+      "last_updated": "2026-11-30T01:30:32.566641"
     },
     "fast-mode.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/fast-mode",
@@ -1330,8 +1330,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-11-29T18:50:06.264139",
-    "fetch_duration_seconds": 150.246494,
+    "last_fetch_completed": "2026-11-30T01:31:41.287634",
+    "fetch_duration_seconds": 125.628356,
     "total_pages_discovered": 219,
     "pages_fetched_successfully": 221,
     "pages_failed": 0,
@@ -1341,7 +1341,7 @@
     "total_files": 221,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-11-29T18:50:06.264167",
+  "last_updated": "2026-11-30T01:31:41.287665",
   "base_url": "https://raw.githubusercontent.com/long36708/claude-code-docs-zh/chinese/docs/",
   "github_repository": "long36708/claude-code-docs-zh",
   "github_ref": "chinese",
