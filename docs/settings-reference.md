@@ -87,7 +87,7 @@
 | [`disabledMcpjsonServers`](#disabledmcpjsonservers) | 拒绝项目 [`.mcp.json`](https://code.claude.com/docs/zh-CN/mcp#project-scope) 中的特定服务器 | MCP | 任意文件 |
 | [`disableMobileSimulatorTools`](#disablemobilesimulatortools) | 在[桌面](https://code.claude.com/docs/zh-CN/desktop.md)版 iOS Simulator 面板中阻止 Claude 的工具 | 工具 | 托管 |
 | [`disableRemoteControl`](#disableremotecontrol) | 在所有可启动的位置关闭 [Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md) | 远程、桌面与通知 | 任意文件 |
-| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | 在[桌面](https://code.claude.com/docs/zh-CN/desktop.md#preview-html-files-in-ssh-and-wsl-sessions)应用的 SSH 和 WSL 会话中，关闭 Browser 面板 HTML 预览中的脚本 | 远程、桌面与通知 | 托管 |
+| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | 关闭用户在[桌面](https://code.claude.com/docs/zh-CN/desktop.md#preview-html-files-in-ssh-and-wsl-sessions)应用的 SSH 和 WSL 会话中打开的 HTML 文件中的脚本 | 远程、桌面与通知 | 托管 |
 | [`disableSideloadFlags`](#disablesideloadflags) | 拒绝用于旁加载[插件](https://code.claude.com/docs/zh-CN/plugins/overview.md)、[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)和 [MCP 服务器](https://code.claude.com/docs/zh-CN/mcp.md)的 CLI 标志 | 企业与托管设置 | 托管 |
 | [`disableSkillShellExecution`](#disableskillshellexecution) | 阻止 [skill](https://code.claude.com/docs/zh-CN/skills.md) 和自定义命令运行内联 shell | 插件与 skill | 任意文件 |
 | [`disableWorkflows`](#disableworkflows) | 为所有人关闭[动态工作流](https://code.claude.com/docs/zh-CN/workflows.md)；仅针对自己请使用 `enableWorkflows` | hook 与自动化 | 任意文件 |
@@ -5016,13 +5016,13 @@ Claude Desktop 会向 Code 会话提供从您的桌面配置派生的策略，�
 
 ### `disableRemotePreviewScripts`
 
-当用户从 SSH 或 WSL 会话在桌面应用的 Browser 窗格中[预览 HTML 文件](https://code.claude.com/docs/zh-CN/desktop.md#preview-html-files-in-ssh-and-wsl-sessions)时，阻止脚本运行。该窗格中的外部浏览不受影响。
+当用户在 SSH 或 WSL 会话中，于桌面应用的 Browser 窗格或 [**Files** 窗格](https://code.claude.com/docs/zh-CN/desktop.md#open-and-edit-files)中[打开 HTML 文件](https://code.claude.com/docs/zh-CN/desktop.md#preview-html-files-in-ssh-and-wsl-sessions)时，阻止脚本运行。将此设置项设为 `true` 后，文件窗格会将该文件显示为代码。Browser 窗格中的外部浏览不受影响。
 
-桌面应用读取此设置项；终端 CLI 会忽略它。需要 Claude Desktop v5.1231.0 或更高版本。更早的版本会忽略此设置项：要在这些版本中阻止脚本运行，还需设置 [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation)，它也会关闭外部浏览。
+桌面应用读取此设置项；终端 CLI 会忽略它。Browser 窗格需要 Claude Desktop v5.1231.0 或更高版本，文件窗格需要 v7.37095.0 或更高版本。要在 v5.1231.0 之前的版本中阻止 Browser 窗格的 HTML 预览运行脚本，还需设置 [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation)，它也会关闭外部浏览。
 
 * **作用域**：[`Managed`](#scopes)。桌面应用不会从远程机器或 WSL 发行版读取此设置项。
 * **类型**：Boolean；仅 JSON Boolean `true` 生效
-  * `true`：在 SSH 和 WSL 会话中，Browser 窗格中的 HTML 预览不运行脚本
+  * `true`：在 SSH 和 WSL 会话中，Browser 窗格中的 HTML 预览不运行脚本。文件窗格会将这些会话中的 HTML 文件作为代码打开。
   * `false`：该键不会关闭脚本
 * **默认值**：未设置，因此此设置项不起作用
 
@@ -5336,7 +5336,7 @@ Claude Code 会缓存该值，并在以下情况下重新运行命令：
 * **作用域**：[`Any file`](#scopes)。Claude Code 仅在与 [`forceLoginGatewayUrl`](#forcelogingatewayurl) 相同的来源中认可 `"gateway"`，在其他任何地方都将其视为未设置。
 * **类型**：字符串，以下之一：
   * `"claudeai"`：claude.ai 登录
-  * `"console"`：Claude Console 登录
+  * `"console"`：Claude Console 登录。有关 Claude Desktop 自身的登录，请参阅[将登录限制为 Claude Console](https://code.claude.com/docs/zh-CN/desktop.md#restrict-sign-in-to-claude-console)。
   * `"gateway"`：Claude Code 将用户引导至 cloud gateway，而不是第一方登录
 * **默认值**：未设置，因此用户自行选择登录方式
 
@@ -5542,6 +5542,8 @@ Claude Code 会缓存该值，并在以下情况下重新运行命令：
 ### `disableBrowserExternalNavigation`
 
 在桌面应用的 [Browser 窗格](https://code.claude.com/docs/zh-CN/desktop.md#browse-external-sites)中同时为人员和 Claude 关闭外部浏览。Localhost 开发服务器预览仍可正常使用。Browser 窗格在 SSH 和 WSL 会话中的 HTML 预览仍会打开，但它们[不会运行脚本](https://code.claude.com/docs/zh-CN/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)。桌面应用会读取此键；终端 CLI 会忽略它。
+
+将此键设置为 `true` 时，在 SSH 和 WSL 会话中，[**Files** 窗格](https://code.claude.com/docs/zh-CN/desktop.md#open-and-edit-files)会以代码形式打开 HTML 文件，这需要 Claude Desktop v7.37095.0 或更高版本。
 
 * **作用域**：[`Managed`](#scopes)
 * **类型**：布尔值；仅 JSON 布尔值 `true` 生效

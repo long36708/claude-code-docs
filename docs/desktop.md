@@ -141,18 +141,18 @@ Claude 根据您的项目创建初始服务器配置。如果您的应用使用�
 
 在 [SSH](#ssh-sessions) 或 [WSL](https://code.claude.com/docs/zh-CN/desktop-wsl.md) 会话中，点击聊天中 HTML 文件的路径，即可在浏览器窗格中预览该文件。如果预览中的图表或表格一直为空，预览上方的提示会告诉您原因：
 
-* **`This preview doesn't load anything from the web`**：文件中编写的脚本会运行，但从网络加载其库的图表会保持为空。如果提示中有 **Export** 按钮，请选择它，然后在您的浏览器中打开保存的文件，网络内容会在那里加载。
-* **`This preview doesn't run scripts or load anything from the web`**：在 Claude Desktop v4.23118.0 之前，这些预览不运行脚本，因此请更新 Desktop 并重新打开该文件。如果 Desktop 已是最新版本而提示仍然存在，请重启 Desktop。如果提示依然存在，可能是[您的组织关闭了脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)，请咨询您的管理员。
+* **提示说明脚本不会运行**：在 Claude Desktop v4.23118.0 之前，这些预览不运行脚本，因此请更新 Desktop 并重新打开该文件。如果 Desktop 已是最新版本而提示仍然存在，请重启 Desktop。如果提示依然存在，可能是[您的组织关闭了脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)，请咨询您的管理员。
+* **提示未提及脚本**：例如 `Parts may be missing here`。文件中编写的脚本会运行，但从网络加载其库的图表会保持为空。如果提示中有 **Export** 按钮，请选择它，然后在您的浏览器中打开保存的文件，网络内容会在那里加载。
 
 如果您关闭了该提示，请重新打开文件以使其再次显示。
 
 #### 为您的组织关闭 SSH 和 WSL 预览中的脚本
 
-要阻止 Browser 窗格中的 [SSH 和 WSL 会话中的 HTML 预览](#preview-html-files-in-ssh-and-wsl-sessions) 运行脚本，请将 [`disableRemotePreviewScripts` 托管设置](#managed-settings) 设为 `true`。用户仍可浏览外部网站。需要 Claude Desktop v5.1231.0 或更高版本。
+要阻止 [SSH 和 WSL 会话中的 HTML 预览](#preview-html-files-in-ssh-and-wsl-sessions)在浏览器窗格和 [**Files** 窗格](#open-and-edit-files)中运行脚本，请将 [`disableRemotePreviewScripts` 托管设置](#managed-settings) 设为 `true`。用户仍可浏览外部网站。浏览器窗格需要 Claude Desktop v5.1231.0 或更高版本，文件窗格需要 v7.37095.0 或更高版本。
 
 > [!NOTE]
 >
-> 早期版本会忽略 `disableRemotePreviewScripts`。要在这些版本中阻止脚本，请更新 Desktop，或同时将 `disableBrowserExternalNavigation` 设置为 `true`。这样，在任何接收 `disableBrowserExternalNavigation` 的计算机上，用户都[无法浏览外部网站](#restrict-external-browsing-for-your-organization)。
+> 要在 v5.1231.0 之前的版本中阻止浏览器窗格 HTML 预览中的脚本，请更新 Desktop，或同时将 `disableBrowserExternalNavigation` 设置为 `true`。这样，在任何接收 `disableBrowserExternalNavigation` 的计算机上，用户都[无法浏览外部网站](#restrict-external-browsing-for-your-organization)。对于文件窗格，这两个键都需要 v7.37095.0 或更高版本，因此请更新 Desktop。
 
 请在您的[服务器托管设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)中设置每个键，或在运行 Desktop 的计算机上的 [Claude Code MDM 策略或托管设置文件](https://code.claude.com/docs/zh-CN/managed-settings.md#where-each-mechanism-stores-the-policy)中设置。Desktop 不会从远程机器、WSL 发行版、[`policyHelper`](https://code.claude.com/docs/zh-CN/settings-reference#policyhelper) 或 [Desktop 自身的策略](#device-management-policies)中读取这些键。使用[第三方提供商](https://code.claude.com/docs/zh-CN/third-party-integrations.md)时，请使用 MDM 策略或该文件。
 
@@ -165,12 +165,15 @@ Claude 根据您的项目创建初始服务器配置。如果您的应用使用�
 然后让用户重启 Desktop 以确保设置生效，并告诉他们会出现什么情况：
 
 * **他们在浏览器窗格中打开的 SSH 和 WSL 文件**：预览不运行脚本，因此由脚本绘制的图表和表格会保持为空
-* **正在运行脚本的预览**：如果 Desktop 在重启之前就获取了该设置，这些预览会关闭。用户会看到 `This preview closed because scripts are turned off for previews. Open the file again to view it without scripts.`
+* **正在运行脚本的浏览器窗格预览**：如果 Desktop 在重启之前就获取了该设置，这些预览会关闭。用户会看到 `This preview closed because scripts are turned off for previews. Open the file again to view it without scripts.`
+* **他们在文件窗格中打开的 SSH 和 WSL 文件**：HTML 文件会以代码形式显示，而不是显示其预览。用户会看到 `HTML preview isn’t available here, so this file is shown as code.`
 * **他们导出的文件**：如果用户[导出文件](#preview-html-files-in-ssh-and-wsl-sessions)并在浏览器中打开，无论是否启用此设置，其脚本都会在那里运行
 
 ##### 检查计算机上是否仍有脚本运行
 
-重启后，在该计算机上从 SSH 或 WSL 会话打开一个 HTML 文件。如果预览上方的提示以 `This preview doesn't load anything from the web` 开头，说明脚本在那里仍会运行。请检查 [Desktop 的版本](#check-your-version)、您放置该键的位置，以及其值是否为 JSON 布尔值 `true`。
+重启后，在该计算机上的浏览器窗格中，从 SSH 或 WSL 会话[打开任意 HTML 文件](#preview-html-files-in-ssh-and-wsl-sessions)。如果预览上方的提示未提及脚本，说明脚本在那里仍会运行。请检查 [Desktop 的版本](#check-your-version)、您放置该键的位置，以及其值是否为 JSON 布尔值 `true`。
+
+然后[选择 **Files**](#arrange-your-workspace)，并从文件树中打开同一文件。脚本关闭时，几秒钟后该窗格不会为该文件提供 **Preview**（眼睛图标）。如果窗格显示了页面或仍提供 **Preview**，说明脚本在那里仍会运行。请进行相同的检查；对于文件窗格，[Desktop 的版本](#check-your-version)必须为 v7.37095.0 或更高版本。
 
 ### 浏览外部网站
 
@@ -2078,8 +2081,8 @@ Team 或 Enterprise 计划上的组织可以通过管理员控制台控制、托
 | `model` | 设置[新本地会话启动时使用](#set-the-model-that-new-sessions-start-on)的模型 ID |
 | `browserExternalPageTools` | 设置为 `"disabled"` 以防止 Claude 使用工具在[浏览器窗格](#browse-external-sites)中读取或作用于外部页面。用户仍然可以自己导航到外部网站，本地开发服务器预览不受影响。 |
 | `disableMobileSimulatorTools` | 设置为 `true` 以阻止 Claude 在 [iOS Simulator 窗格](https://code.claude.com/docs/zh-CN/desktop-ios-simulator.md#turn-off-simulator-access)中控制和捕获设备的工具。该窗格仍可用于用户自己的点击；仅删除 Claude 的访问权限。该值必须是 JSON 布尔值 `true`；字符串 `"true"` 被忽略。 |
-| `disableBrowserExternalNavigation` | 设置为 `true` 以完全关闭[浏览器窗格](#browse-external-sites)中的外部浏览。用户和 Claude 都无法导航到外部网站，localhost 开发服务器预览不受影响。SSH 和 WSL 会话中浏览器窗格的 HTML 预览[不运行脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)。该值必须是 JSON 布尔值 `true`；字符串 `"true"` 被忽略。 |
-| `disableRemotePreviewScripts` | 设置为 `true` 以[关闭 SSH 和 WSL 会话中浏览器窗格 HTML 预览的脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)，而不关闭外部浏览。Desktop 不会从远程机器或 WSL 发行版中读取它。该值必须是 JSON 布尔值 `true`；字符串 `"true"` 被忽略。需要 Claude Desktop v5.1231.0 或更高版本。 |
+| `disableBrowserExternalNavigation` | 设置为 `true` 以完全关闭[浏览器窗格](#browse-external-sites)中的外部浏览。用户和 Claude 都无法访问外部网站，localhost 开发服务器预览不受影响。用户在 Desktop 的 SSH 和 WSL 会话中打开的 HTML 文件[不运行脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)。对于文件窗格，这需要 Claude Desktop v7.37095.0 或更高版本。该值必须是 JSON 布尔值 `true`；字符串 `"true"` 被忽略。 |
+| `disableRemotePreviewScripts` | 设置为 `true` 以[关闭用户在 Desktop 的 SSH 和 WSL 会话中打开的 HTML 文件中的脚本](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization)，而不关闭外部浏览。Desktop 不会从远程机器或 WSL 发行版中读取它。该值必须是 JSON 布尔值 `true`；字符串 `"true"` 被忽略。对于浏览器窗格，需要 Claude Desktop v5.1231.0 或更高版本；对于文件窗格，需要 v7.37095.0 或更高版本。 |
 | `sshConfigs` | 预配置[SSH 连接](#pre-configure-ssh-connections-for-your-team)，在环境选择器中显示。用户无法删除托管连接，也无法编辑除其自己的 **Worktree folder** 之外的任何内容。 |
 | `sshHostCommands` | 为用户提供[主机来自命令的 SSH 连接](#distribute-commands-to-your-team)，与用户自己的连接并存。Desktop 从计算机上的托管设置文件或 MDM 策略中读取它，并在[服务器管理的设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)中忽略它。需要 macOS 或 Linux 上的 Claude Desktop v3.6556.0 或更高版本，或 Windows 上的 v4.16336.0 或更高版本，并使用 Claude 帐户登录。在 Windows 上，Desktop 还必须[通过 OpenSSH 客户端连接](#use-your-ssh-configuration)。 |
 | `sshHostAllowlist` | 将 [SSH 会话](#restrict-which-ssh-hosts-users-can-connect-to)限制为只能连接到已解析主机名与这些模式之一匹配的主机。仅从托管设置中读取。使用服务器管理的设置时，请[在两处设置相同的列表](#which-ssh-host-allowlists-apply)。 |
@@ -2090,7 +2093,7 @@ Team 或 Enterprise 计划上的组织可以通过管理员控制台控制、托
 如果您在计算机的[最高优先级 MDM 策略或托管设置文件](https://code.claude.com/docs/zh-CN/managed-settings.md#how-claude-code-combines-managed-sources)中使用以下四个键之一关闭某项功能，该功能将在该计算机上保持关闭：
 
 * **`browserExternalPageTools`、`disableMobileSimulatorTools`、`disableBrowserExternalNavigation`**：需要 Claude Desktop v4.4212.0 或更高版本
-* **`disableRemotePreviewScripts`**：需要 Claude Desktop v5.1231.0 或更高版本
+* **`disableRemotePreviewScripts`**：对于浏览器窗格，需要 Claude Desktop v5.1231.0 或更高版本
 
 即使您的[服务器管理的设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)未设置该键或允许该功能，它也会保持关闭。请勿为此使用用户级 `HKCU` 注册表值。要重新打开该功能，请在您设置该值的所有位置将其删除。
 
@@ -2221,6 +2224,20 @@ IT 团队可以通过 macOS 上的 MDM、Windows 上的组策略或 Linux 上的
 * **Claude Console 组织**：不要仅凭 Claude Console 组织的 ID 单独部署 `forceLoginOrgUUID`，否则会将您组织中的人员锁定在 Claude Desktop 之外。请改为参阅[哪些设备提供 Claude API 帐户登录](https://claude.com/docs/third-party/claude-desktop/claude-api#which-devices-offer-the-claude-api-account-sign-in)。
 * **Enterprise Admin Console**：如果它为您的计算机提供 Claude Desktop 配置，请先将这些计算机更新到 Claude Desktop v2.37337.0 或更高版本，因为一旦设置了此键，早期版本会忽略该配置。请参阅[使设备保持使用其托管配置文件](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)。
 * **第三方提供商**：如果用户在应用中设置了自己的[第三方推理配置](https://claude.com/docs/third-party/claude-desktop/in-app-configuration)，则在您部署此键后，Claude Desktop 会从下次启动起忽略该配置。要让用户继续使用 Amazon Bedrock、Google Cloud 的 Agent Platform、Microsoft Foundry 或 LLM 网关，请在同一 Claude Desktop 策略中向其计算机[部署配置](https://claude.com/docs/third-party/claude-desktop/configuration)。
+
+#### 将登录限制为 Claude Console
+
+如果您在 Claude Code 的[托管设置](https://code.claude.com/docs/zh-CN/managed-settings.md)中将 `forceLoginMethod` 设置为 `"console"`，用户仍然可以使用 claude.ai 帐户运行本地 Code 选项卡会话。如果您在其中将 `forceLoginOrgUUID` 仅设置为 Console 组织 ID，这些会话将无法启动，但用户仍然可以通过该帐户使用 Chat。要同时阻止这两种情况，请将整个应用迁移到使用 Claude Console 登录的第三方 (3P) 部署。
+
+在 Claude Desktop v4.16336.0 或更高版本上，请在 Claude Desktop 策略中设置以下键：
+
+* **`inferenceProvider`**：[将其设置为 `anthropic`](https://claude.com/docs/third-party/claude-desktop/claude-api)
+* **`deploymentMode`**：[将其设置为 `3p`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode)
+* **`disableDeploymentModeChooser`**：只要仍有任何设备运行早期版本，就将其设置为 `true`，因为早期版本会忽略 `deploymentMode`
+
+部署之前，请查看[功能比较](https://claude.com/docs/third-party/claude-desktop/feature-matrix)中的 3P 列，并阅读[您的 Claude Code 设置在 3P 上如何应用](https://claude.com/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings)。您可以保持 `forceLoginMethod` 设置为 `"console"`。在 Windows 上将策略部署在 `HKLM` 中，在 macOS 上将其部署为[机器配置文件](https://claude.com/docs/third-party/claude-desktop/mdm#4-deploy-the-configuration)。
+
+从应用下次启动起，用户将[使用 Claude Console 登录](https://claude.com/docs/third-party/claude-desktop/claude-api#choose-an-authentication-approach)，并且无法将应用切换到 claude.ai 帐户。即使设置了 Claude Code 的 `forceLoginOrgUUID`，他们也可以选择任何 Console 组织，包括个人组织。要限制该选择，请按照[使设备保持使用其托管配置文件](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)操作。Code 选项卡[不会列出](https://claude.com/docs/third-party/claude-desktop/data-storage#data-shared-with-standard-claude-desktop)他们使用 claude.ai 帐户启动的会话。
 
 ### 网络访问要求
 
