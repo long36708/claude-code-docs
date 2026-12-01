@@ -143,7 +143,7 @@ Claude Code 读取项目范围配置的目录：settings、hooks、skills、suba
 
 ### Dispatch
 
-一个电话启动的任务路由器，当您从 Claude 移动应用发送编码任务时，在 Desktop 应用中生成 Claude Code 会话。您的提示词自动路由到正确的工具。不向新用户开放。
+一个电话启动的任务路由器，当您从 Claude 移动应用发送编码任务时，在 Desktop 应用中生成 Claude Code 会话。您的提示词自动路由到正确的工具。正在停用，不向新用户开放。
 
 了解更多：[来自 Dispatch 的会话](https://code.claude.com/docs/zh-CN/desktop.md#sessions-from-dispatch)
 

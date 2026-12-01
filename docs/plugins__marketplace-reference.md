@@ -24,7 +24,7 @@ marketplace 源是一个单独的对象，说明 Claude Code 从哪里获取 mar
 * **marketplace 文件**：[顶级字段](#top-level-fields) 和 [插件条目](#plugin-entries)
 * **条目的 `source`**：[插件源](#plugin-sources)
 * **设置中的 `source` 对象**：[Marketplace 源](#marketplace-sources)
-* **来自 [`claude plugin validate <path>`](https://code.claude.com/docs/zh-CN/plugins/cli-reference) 的输出**：[验证消息](#validation-messages)，它将每条消息映射到它命名的字段
+* **来自 [`claude plugin validate <path>`](https://code.claude.com/docs/zh-CN/plugins/cli-reference) 的输出**：[验证消息](#validation-messages)
 
 ## Marketplace 文件
 

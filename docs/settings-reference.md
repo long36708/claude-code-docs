@@ -451,7 +451,7 @@
 
 在可用的会话中开启[快速模式](https://code.claude.com/docs/zh-CN/fast-mode.md)，适用于快速迭代或实时调试等需要以更高的每 token 成本换取速度的交互式工作。通常无需手动编辑此键。运行 `/fast` 会将 `fastMode: true` 写入 `~/.claude/settings.json`，再次运行以关闭快速模式则会移除该键。
 
-在 Anthropic API 上，只有 Fable 5.2、Opus 5.5、Opus 5 和 Opus 4.8 支持快速模式。在其他模型上运行 `/fast` 会将您切换到 Opus，而切换到不受支持的模型则会关闭快速模式。请参阅[在快速模式开启时切换模型](https://code.claude.com/docs/zh-CN/fast-mode.md#switch-models-while-fast-mode-is-on)。在 Google Cloud 的 Agent Platform 上，[`/fast` 则会将您切换到 Fable 5.2](https://code.claude.com/docs/zh-CN/fast-mode#use-fast-mode-on-agent-platform)，且不会写入此键，Claude Code 也会忽略已保存的 `true`。
+在 Anthropic API 上，只有 Fable 5.2、Opus 5.5 和 Opus 5 支持快速模式。在 Opus 4.8 以外的不受支持模型上运行 `/fast` 会将您切换到 Opus。请参阅[在快速模式开启时切换模型](https://code.claude.com/docs/zh-CN/fast-mode.md#switch-models-while-fast-mode-is-on)。在 Google Cloud 的 Agent Platform 上，[`/fast` 则会将您切换到 Fable 5.2](https://code.claude.com/docs/zh-CN/fast-mode#use-fast-mode-on-agent-platform)，且不会写入此键，Claude Code 也会忽略已保存的 `true`。
 
 * **作用域**：[`Any file`](#scopes)
 * **类型**：Boolean
@@ -1191,7 +1191,7 @@ Claude Code 自身的部分文件仍可写入，例如计划文件、[草稿区]
 }
 ```
 
-此键适用于 `-p` 运行、交互式终端会话、[VS Code 扩展](https://code.claude.com/docs/zh-CN/vs-code.md)、[Desktop 应用](https://code.claude.com/docs/zh-CN/desktop.md)中的本地会话、[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)以及 [agent team](https://code.claude.com/docs/zh-CN/agent-teams.md)。如果只想在单次[非交互式](https://code.claude.com/docs/zh-CN/headless.md)运行中拒绝会发出提示的操作，请改为将 [`--permission-prompts none`](https://code.claude.com/docs/zh-CN/headless#turn-off-permission-prompts-in-unattended-runs) 与 `-p` 一起传入。
+此键适用于 `-p` 运行、交互式终端会话、[VS Code 扩展](https://code.claude.com/docs/zh-CN/vs-code.md)、[Desktop 应用](https://code.claude.com/docs/zh-CN/desktop.md)中的本地会话和 [SSH 会话](https://code.claude.com/docs/zh-CN/desktop.md#why-a-task-waits-in-auto-mode-or-bypass-permissions)、[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)以及 [agent team](https://code.claude.com/docs/zh-CN/agent-teams.md)。如果只想在单次[非交互式](https://code.claude.com/docs/zh-CN/headless.md)运行中拒绝会发出提示的操作，请改为将 [`--permission-prompts none`](https://code.claude.com/docs/zh-CN/headless#turn-off-permission-prompts-in-unattended-runs) 与 `-p` 一起传入。
 
 #### `denyInsteadOfPrompting` 还会阻止什么
 

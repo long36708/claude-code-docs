@@ -2061,7 +2061,7 @@ Claude Code 在两种帧上设置该字段：
 
 Claude Code 拒绝启动的原因，以便您的应用提供修复方法而不是重试。Claude Code 在因已知启动失败而退出之前写入的 `error_during_execution` 结果上设置该字段。该结果携带归零的汇总，其 `errors` 数组携带失败消息。在其他所有结果上该字段都不存在。需要 Agent SDK v0.3.274 或更高版本。
 
-在 [`env`](#options) 中设置 `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` 为 `1` 以接收每个 `SDKStartupFailureReason` 值的此结果。没有该变量，Claude Code 仅为这些失败写入结果，其余的以 stderr 输出、非零退出和无结果消息结束：
+在 [`env`](#options) 选项中将 `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` 设置为 `1`，即可针对每个 `SDKStartupFailureReason` 值收到此结果。未设置该变量时，请检查 stderr 和退出码以判断启动失败。在以下等情况下，您仍会收到该结果：
 
 * Claude Code 停止的恢复，因为它[无法将会话返回到其 worktree](https://code.claude.com/docs/zh-CN/worktrees.md#the-session-resumes-outside-its-worktree)，带有 `worktree_unverified` 或 `worktree_resume_refused`。该部分说明哪个错误携带哪个值。
 * 拒绝后台会话持有的对话的 [`continue`](#options)，带有 `session_held_by_background`。对于这样的对话的拒绝 [`resume`](#options)，Claude Code 仅在设置了变量时写入结果。
@@ -3429,7 +3429,7 @@ type AskUserQuestionInput = {
 
 在执行期间向用户提出澄清问题。请参阅[处理批准和用户输入](https://code.claude.com/docs/zh-CN/agent-sdk/user-input.md#handle-clarifying-questions)了解使用详情。
 
-当用户跳过某个问题时，请在 `answers` 中描述该跳过，Claude 会读取它。要在 [`tool_use_result`](#sdkusermessage) 中区分跳过与回答，还需在 `updatedInput.annotations` 中该问题的条目上设置 [`unanswered`](#askuserquestion-2)。仅当 [`SDKSystemMessage.capabilities`](#sdksystemmessage) 列出 `ask_user_question_unanswered_v1` 时才设置 `unanswered`。
+当用户跳过某个问题时，请在 `answers` 字段中描述该跳过。要在 [`tool_use_result`](#sdkusermessage) 字段中区分跳过与回答，还需在 `updatedInput.annotations` 中被跳过问题的条目上设置 [`unanswered`](#askuserquestion-2) 字段。仅当 [`SDKSystemMessage.capabilities`](#sdksystemmessage) 列出 `ask_user_question_unanswered_v1` 时才设置 `unanswered`。
 
 以下 `canUseTool` 返回值设置了 `answers` 和 `unanswered`：
 
