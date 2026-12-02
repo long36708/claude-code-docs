@@ -52,7 +52,7 @@
 | `@<marketplace>` | 您从添加的市场安装了它 | 在设置文件中的 `enabledPlugins` 下设置 `"<name>@<marketplace>": true` 或 `false` |
 | `@inline` | 您使用 `--plugin-dir` 或 `--plugin-url` 启动了 Claude Code，设置了 [`CLAUDE_CODE_PLUGIN_DIRS`](https://code.claude.com/docs/zh-CN/env-vars#variables)，或 Agent SDK 应用传递了 `plugins` 选项。它仅为该会话加载 | 除非清单设置 `defaultEnabled: false` 或设置文件设置 `"<name>@inline": false`，否则为会话打开 |
 | `@skills-dir` | 您在 `~/.claude/skills/` 或项目的 `.claude/skills/` 下保存了具有 `.claude-plugin/plugin.json` 的插件目录 | 清单的 `defaultEnabled`，除非设置文件将 `"<name>@skills-dir"` 设置为 `true` 或 `false` |
-| `@synced` | 您或您的组织为您的 claude.ai 账户打开了它，Claude Code [下载了它](#synced-plugins) | 除非清单设置 `defaultEnabled: false` 或设置文件设置 `"<name>@synced": false`，否则打开。您的组织标记为必需的插件无论如何都会加载 |
+| `@synced` | 您或您的组织为您的 claude.ai 账户打开了它，Claude Code [下载了它](#synced-plugins) | 除非清单在[适用的情况下](#control-which-synced-plugins-load)设置 `defaultEnabled: false`，或设置文件设置 `"<name>@synced": false`，否则打开。您的组织标记为必需的插件无论如何都会加载 |
 
 对于市场插件，`<name>` 是 `marketplace.json` 中的条目名称；对于 `@inline` 和 `@skills-dir`，它是插件清单中的 `name`。
 
@@ -152,6 +152,8 @@ Claude Code 在这些终端会话中既不下载也不加载同步插件，即�
 * **您的组织要求的插件**：您的组织在 claude.ai 上标记为必需的插件即使您之前禁用了它也会加载。`claude plugin disable` 拒绝它，显示 `Plugin "<name>@synced" is required by your organization and can't be disabled here. Contact your admin to change it.`，`claude plugin list` 将其标记为 `required by your org`
 
 有关在 claude.ai 上删除插件，请参阅[管理已安装的插件](https://code.claude.com/docs/zh-CN/plugins/install.md#manage-installed-plugins)。
+
+在从 claude.ai 聊天启动的云端 Cowork 会话中，Claude Code 加载同步插件时会忽略 [`defaultEnabled: false`](https://code.claude.com/docs/zh-CN/plugins/manifest-reference#defaultenabled)。要在那里保持该插件关闭，请[在 claude.ai 上为您的账户关闭它](https://claude.com/docs/plugins/overview#manage-installed-plugins)，除非您的组织要求使用该插件。
 
 ## 查找插件的启用位置
 

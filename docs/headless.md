@@ -210,7 +210,7 @@ claude -p "Explain recursion" --output-format stream-json --verbose --include-pa
 
 请按 `type` 查找每条 [`result` 消息](https://code.claude.com/docs/zh-CN/agent-sdk/typescript#sdkresultmessage)，因为任务通知等消息可能跟在结果之后并开始另一轮次。成功的 `result` 消息包含任何最终响应文本、累计成本总额和会话元数据。
 
-如果您的消费者缓慢读取流，Claude Code 会等待队列中的输出排空后再退出，根据仍然队列中的数量缩放等待时间，上限为 30 秒。
+如果您的程序读取流的速度较慢，Claude Code 会在退出前最多等待 30 秒，让队列中的输出排空。
 
 以下示例使用 [jq](https://jqlang.org/) 过滤文本增量，仅显示流式文本。`-r` 标志输出原始字符串（无引号），`-j` 不带换行符地连接，以便 token 连续流式输出：
 

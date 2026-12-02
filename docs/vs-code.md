@@ -132,7 +132,7 @@ Claude Code 还可以在其他编辑器和容器中运行：
     * 带任务的 `/plan`，例如 `/plan fix the auth bug`：切换到计划模式并开始为该任务制定计划。
     * `/plan open`：已处于计划模式时，在编辑器中打开计划文件。
   * **Edit automatically**：Claude 直接进行编辑，不会询问。
-* **模型**：从命令菜单中选择 **Switch model…**，即可在会话中途更换模型。您也可以点击输入框底部的模型名称来打开同一个选择器。在 Claude Code v2.1.284 或更高版本中，在输入框中单独输入 `/model` 也会打开该选择器。
+* **模型**：从命令菜单中选择 **Switch model**，即可在会话中途更换模型。您也可以点击输入框底部的模型名称来打开同一个选择器。在 Claude Code v2.1.284 或更高版本中，在输入框中单独输入 `/model` 也会打开该选择器。
 
   当前模型支持 [effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level)时，选择器还会显示 **Effort** 行，模型名称按钮也会显示所选级别。当您选择 `max` 以外的级别时，Claude Code 会将其保存为当前模型的默认值，存储在用户设置的 [`modelSettings`](https://code.claude.com/docs/zh-CN/settings-reference#modelsettings) 下；`max` 仅适用于当前会话。模型名称按钮和 **Effort** 行需要 Claude Code v2.1.257 或更高版本。
 
@@ -156,11 +156,11 @@ Claude Code 还可以在其他编辑器和容器中运行：
   * 在 Customize 部分中选择 **Status**，或输入 `/status`，即可查看会话的 Claude Code 版本、账户、模型和 MCP 服务器详细信息。需要 Claude Code v2.1.280 或更高版本。
   * 在 Customize 部分中选择 **Sandbox**，或输入 `/sandbox`，即可查看 Claude 的 Bash 命令是否在[沙箱](https://code.claude.com/docs/zh-CN/sandboxing.md)中运行。您可以在此切换沙箱模式并添加[排除的命令](https://code.claude.com/docs/zh-CN/settings-reference.md#sandbox-excludedcommands)。需要 Claude Code v2.1.280 或更高版本。
   * 在 Customize 部分中选择 **Claude in Chrome**，或输入 `/chrome`，即可检查和管理 [Claude in Chrome](https://code.claude.com/docs/zh-CN/chrome.md) 连接。两者都需要使用 claude.ai 账户登录。需要 Claude Code v2.1.280 或更高版本。
-  * 在 Context 部分中选择 **Export conversation**，或输入 `/export`，即可将对话复制为纯文本或保存到文件。添加文件名（例如 `/export notes.txt`）可跳过对话框并选择文件的保存位置。需要 Claude Code v2.1.280 或更高版本。
+  * 在 Context 部分中选择 **Export session**，或输入 `/export`，即可将对话复制为纯文本或保存到文件。添加文件名（例如 `/export notes.txt`）可跳过对话框并选择文件的保存位置。需要 Claude Code v2.1.280 或更高版本。
   * Settings 部分包含 **Enable Remote Control for all sessions**，它会设置 [`remoteControlAtStartup`](https://code.claude.com/docs/zh-CN/settings-reference#remotecontrolatstartup)，用于控制[新的交互式会话是否自动连接到 Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md#enable-remote-control-for-all-sessions)。需要 Claude Code v2.1.203 或更高版本。
 
     在 VS Code 窗口中打开或关闭此开关时，更改不仅限于之后启动的会话，也会应用于该 VS Code 窗口中已打开的会话。如果将其关闭，已打开的会话会断开连接。在 Claude Code v2.1.261 或更高版本中，更改还会作用于您其他 VS Code 窗口中打开的会话。
-  * Settings 部分还包含 **Focus view**，它会将工具调用、工具结果和思考内容隐藏在可展开的行后面，只保留您的提示词和 Claude 的回复。您可以在此处切换，也可以使用 `Ctrl+Option+F`（Mac）/ `Ctrl+Alt+F`（Windows/Linux），或在命令面板中使用 **Claude Code: Toggle Focus view**。更改会应用于所有已打开的会话，并在会话之间保持。需要 Claude Code v2.1.221 或更高版本。
+  * Settings 部分还包含 **Focus view**，它会将工具调用、工具结果和思考内容隐藏在可展开的行后面，只保留您的提示词和 Claude 的回复。您可以在此处切换，也可以使用 `Ctrl+Option+F`（Mac）/ `Ctrl+Alt+F`（Windows/Linux），或在命令面板中使用 **Claude Code: Toggle Focus View**。更改会应用于所有已打开的会话，并在会话之间保持。需要 Claude Code v2.1.221 或更高版本。
 
     Claude 最新的待办事项列表保持可见，Claude 待回答问题所涉及的文本也保持可见；这需要 Claude Code v2.1.225 或更高版本。当 Claude 运行[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)时，显示其最新活动的实时进度行会出现在启动它们的工具调用组下方。这需要 Claude Code v2.1.269 或更高版本。
   * 要注销您的 Anthropic 账户，请在 Settings 部分中选择 **Sign out**，或输入 `/logout`。使用[第三方提供商](#use-third-party-providers)时，菜单不提供这两种方式。需要 Claude Code v2.1.277 或更高版本。
@@ -286,7 +286,7 @@ Claude Code 还会从您粘贴到输入框中的文本以及您发送的任何�
 
 点击 Claude Code 面板顶部的 **Session history** 按钮即可访问您的对话历史记录。您可以按关键字搜索或按时间浏览。
 
-点击任意对话即可将其恢复。如果该对话已在当前窗口的另一个标签页中打开，点击它会切换到该标签页。如果通知提示该对话仍在其他位置打开，请参阅[如何在此窗口中继续该对话](#the-conversation-is-still-open-somewhere-else)。如果对话打开后没有显示任何消息，请参阅[为什么恢复的对话一开始显示为空白](#a-resumed-conversation-is-blank-at-first)。有关恢复会话的更多信息，请参阅[管理会话](https://code.claude.com/docs/zh-CN/sessions.md)。
+点击任意对话即可将其恢复。如果该对话已在当前窗口的另一个标签页中打开，点击它会切换到该标签页。如果通知提示该会话仍在其他位置打开，请参阅[如何在此窗口中继续该会话](#the-conversation-is-still-open-somewhere-else)。如果对话打开后没有显示任何消息，请参阅[为什么恢复的对话一开始显示为空白](#a-resumed-conversation-is-blank-at-first)。有关恢复会话的更多信息，请参阅[管理会话](https://code.claude.com/docs/zh-CN/sessions.md)。
 
 * **会话标题**：新会话会根据您的第一条消息获得 AI 生成的标题。
 * **重命名和归档**：将鼠标悬停在会话上即可显示这些操作。重命名可为其设置描述性标题，归档则会将其移至列表底部的 **Archived sessions** 组。
@@ -310,7 +310,7 @@ Claude Code 还会从您粘贴到输入框中的文本以及您发送的任何�
 
 #### 对话仍在其他位置打开
 
-当通知提示该对话仍在其他位置打开时，要在此窗口中继续，请先完成与您情况对应的步骤，然后点击 **Open here anyway**：
+当通知提示该会话仍在其他位置打开时，要在此窗口中继续，请先完成与您情况对应的步骤，然后点击 **Open here anyway**：
 
 * **您没有在其他位置打开任何内容**：扩展重启之前的某个 Claude 进程可能仍打开着该对话。该进程通常会在大约 10 分钟内自行结束，因此请等待这段时间后再点击。如果在它结束之前点击，该对话会在两处同时打开，直到该进程结束。
 * **您在其他位置打开了该对话**：请先在那里将其关闭，例如在终端中退出 `claude`，或在另一个 VS Code 窗口中关闭其标签页
@@ -318,7 +318,7 @@ Claude Code 还会从您粘贴到输入框中的文本以及您发送的任何�
 当该对话仍在另一个 Claude Code 进程中打开时，输入框的位置会显示以下通知：
 
 ```text theme={null}
-This conversation is still open somewhere else. Using it in two places at once can mix up its messages. If the extension restarted recently, a Claude process from before the restart may still be finishing. It usually ends on its own within about 10 minutes. This notice stays until you choose Open here anyway.
+This session is still open somewhere else. Using it in two places at once can mix up its messages. If the extension restarted recently, a Claude process from before the restart may still be finishing. It usually ends on its own within about 10 minutes. This notice stays until you choose Open here anyway.
 ```
 
 设置了 [`claudeProcessWrapper`](#extension-settings) 时，扩展会跳过此检查并直接打开对话。
@@ -372,9 +372,9 @@ Web 标签页还会列出您的 [Remote Control](https://code.claude.com/docs/zh
 
 VS Code 扩展支持检查点，它会跟踪 Claude 的文件编辑，并允许您回退到之前的状态。将鼠标悬停在任意消息上即可显示回退按钮，然后从以下三个选项中选择：
 
-* **Fork conversation from here**：从此消息开始一个新的对话分支，同时保留所有代码更改
+* **Fork session from here**：从此消息开始一个新的对话分支，同时保留所有代码更改
 * **Rewind code to here**：将文件更改还原到对话中的此时间点，同时保留完整的对话历史记录
-* **Fork conversation and rewind code**：开始一个新的对话分支，并将文件更改还原到此时间点
+* **Fork session and rewind code**：开始一个新的对话分支，并将文件更改还原到此时间点
 
 要从最新消息分叉，请在 Claude 完成回复后在输入框中输入 `/fork`。您附加的文本（例如 `/fork try the other approach` 中的文本）会以未发送状态留在分叉对话的输入框中。需要 Claude Code v2.1.330 或更高版本。
 
@@ -420,7 +420,7 @@ Claude 面板使用 VS Code 的聊天字体设置，与 VS Code 内置聊天视�
 * **编辑器标签页**：对话会随其标签页一起恢复。
 * **侧边栏**：如果您在最近 10 分钟内在该对话中发送过消息或 Claude 在其中做出过响应，对话会恢复。如果未恢复，请从[会话历史记录](#resume-past-conversations)中恢复该对话。
 
-如果输入框所在位置显示一条通知，提示该对话仍在其他地方打开，请参阅[如何在此处继续该对话](#the-conversation-is-still-open-somewhere-else)。如果消息起初保持空白，请参阅[消息为何空白以及何时出现](#a-resumed-conversation-is-blank-at-first)。
+如果输入框所在位置显示一条通知，提示该会话仍在其他地方打开，请参阅[如何在此处继续该对话](#the-conversation-is-still-open-somewhere-else)。如果消息起初保持空白，请参阅[消息为何空白以及何时出现](#a-resumed-conversation-is-blank-at-first)。
 
 #### 重新加载后被中断的步骤
 
@@ -511,10 +511,7 @@ VS Code 扩展提供了一个图形界面，用于安装和管理[插件](https:
 
 每个已安装的行都会注明其安装所在的[作用域](https://code.claude.com/docs/zh-CN/plugins/install.md#choose-an-install-scope)。要卸载该安装，请点击该行的垃圾桶图标。垃圾桶图标变暗表示该行无法从当前工作区卸载，例如由您的组织管理的插件，或为其他项目安装的插件。
 
-扩展会在以下两种情况下先进行询问：
-
-* **项目共享的 `.claude/settings.json` 中启用的插件**：选择 **Disable for me**，这会为您的协作者保留该插件的安装；或选择 **Uninstall for everyone**，这会使用 [`--keep-data`](https://code.claude.com/docs/zh-CN/plugins/cli-reference#what-an-uninstall-deletes-and-keeps) 移除项目的安装，因此插件保存的数据目录会保留下来。如果您已经为自己关闭了该插件，垃圾桶图标会直接移除您自己的安装，而不再询问。
-* **其他情况下，带有已保存数据的插件的最后一个安装**：选择保留还是删除数据；默认为 **Keep**
+如果您对项目启用的插件选择 **Uninstall for everyone**，该插件的[数据目录](https://code.claude.com/docs/zh-CN/plugins/cli-reference.md#what-an-uninstall-deletes-and-keeps)会保留在磁盘上。
 
 ### 分享插件安装链接
 
@@ -680,19 +677,19 @@ Claude Code 使用 [NotebookEdit 工具](https://code.claude.com/docs/zh-CN/tool
 | 命令 | 快捷键 | 描述 |
 | - | - | - |
 | Focus Input | `Cmd+Esc` (Mac) / `Ctrl+Esc` (Windows/Linux) | 在编辑器和 Claude 之间切换焦点 |
-| Focus last message | - | 将键盘焦点移至对话中的最新消息或正在等待的权限提示，以便您从该位置使用键盘或屏幕阅读器进行阅读。在[终端模式](#switch-to-terminal-mode)下不可用。需要 Claude Code v2.1.268 或更高版本 |
+| Focus Last Message | - | 将键盘焦点移至对话中的最新消息或正在等待的权限提示，以便您从该位置使用键盘或屏幕阅读器进行阅读。在[终端模式](#switch-to-terminal-mode)下不可用。需要 Claude Code v2.1.268 或更高版本 |
 | Open in Side Bar | - | 在侧边栏中打开 Claude。要在 Claude Code v2.1.330 或更高版本中预先填充新对话，请将某个按键绑定到 `claude-vscode.sidebar.open`，并设置 `"args": { "prompt": "Review this file" }` |
 | Open in Terminal | - | 以终端模式打开 Claude |
 | Open in New Tab | `Cmd+Shift+Esc` (Mac) / `Ctrl+Shift+Esc` (Windows/Linux) | 以编辑器标签页的形式打开新对话 |
 | Open in New Window | - | 在单独的窗口中打开新对话 |
-| New Conversation | `Cmd+N` (Mac) / `Ctrl+N` (Windows/Linux) | 开始新对话。需要 Claude 处于焦点状态，并将 `enableNewConversationShortcut` 设置为 `true` |
+| New Session | `Cmd+N` (Mac) / `Ctrl+N` (Windows/Linux) | 开始新对话。需要 Claude 处于焦点状态，并将 `enableNewConversationShortcut` 设置为 `true` |
 | Reopen Closed Session | `Cmd+Shift+T` (Mac) / `Ctrl+Shift+T` (Windows/Linux) | 重新打开最近关闭的 Claude 会话标签页。如果最后关闭的标签页不是 Claude 会话，则回退到 VS Code 的常规"重新打开已关闭的编辑器"功能。可通过 `enableReopenClosedSessionShortcut` 禁用 |
 | Insert @-Mention Reference | `Option+K` (Mac) / `Alt+K` (Windows/Linux) | 插入对当前文件和所选内容的引用（需要编辑器处于焦点状态） |
 | Add Cell to Chat | - | 将笔记本单元格、其文本输出或错误，以及对该笔记本的 @-mention 添加到提示词输入框中。需要 Claude Code v2.1.331 或更高版本 |
 | Resolve Merge Conflicts | - | 在提示词输入框中放入一条冲突解决请求。在存在冲突的文件的 **Editor Toolbar** 中或源代码管理的 **Merge Changes** 上点击此命令的按钮。需要 Claude Code v2.1.331 或更高版本 |
 | Accept Change at Cursor | - | 在逐个[审阅建议的编辑](#get-started)时，接受光标处的更改。需要 Claude Code v2.1.275 或更高版本 |
 | Reject Change at Cursor | - | 在逐个审阅建议的编辑时，还原光标处的更改。需要 Claude Code v2.1.275 或更高版本 |
-| Toggle Focus view | `Ctrl+Option+F` (Mac) / `Ctrl+Alt+F` (Windows/Linux) | 隐藏或显示对话中的工具活动。在 Claude 面板或侧边栏可见时生效。在 Windows/Linux 上，当焦点位于调试控制台或可搜索列表（例如资源管理器）中时，`Ctrl+Alt+F` 会改为打开 VS Code 的查找功能。请将焦点移至编辑器或 Claude 面板，然后再次按下该快捷键。需要 Claude Code v2.1.221 或更高版本 |
+| Toggle Focus View | `Ctrl+Option+F` (Mac) / `Ctrl+Alt+F` (Windows/Linux) | 隐藏或显示对话中的工具活动。在 Claude 面板或侧边栏可见时生效。在 Windows/Linux 上，当焦点位于调试控制台或可搜索列表（例如资源管理器）中时，`Ctrl+Alt+F` 会改为打开 VS Code 的查找功能。请将焦点移至编辑器或 Claude 面板，然后再次按下该快捷键。需要 Claude Code v2.1.221 或更高版本 |
 | Rename Session Tab | - | 重命名当前活动 Claude 标签页中的会话。需要 Claude Code v2.1.257 或更高版本 |
 | Add Session Tab to Group | - | 将当前活动 Claude 标签页中的会话添加到您选择或创建的[会话组](#organize-sessions-into-groups)中。需要 Claude Code v2.1.257 或更高版本 |
 | Mark Session as Unread | - | 在会话列表中将当前活动 Claude 标签页中的会话标记为未读。需要 Claude Code v2.1.257 或更高版本 |
@@ -753,7 +750,7 @@ vscode://anthropic.claude-code/open?prompt=review%20my%20changes
 
 您可以在 VS Code 的扩展设置和 Claude Code 设置文件中配置该扩展：
 
-* VS Code 中的**扩展设置**：控制扩展在 VS Code 中的行为。使用 `Cmd+,`（Mac）或 `Ctrl+,`（Windows/Linux）打开，然后转到 **Extensions > Claude Code**。也可以输入 `/` 并选择 **General config…** 来打开设置。
+* VS Code 中的**扩展设置**：控制扩展在 VS Code 中的行为。使用 `Cmd+,`（Mac）或 `Ctrl+,`（Windows/Linux）打开，然后转到 **Extensions > Claude Code**。也可以输入 `/` 并选择 **General config** 来打开设置。
 * `~/.claude/settings.json` 中的 **Claude Code 设置**：由扩展和 CLI 共享。用于配置允许的命令、环境变量、hook 和 MCP 服务器。在 Claude Code v2.1.283 或更高版本中，它也是决定对话起始权限模式的输入之一；在更早的版本中，仅适用于 Pro、Max、Ultra 和 Team 计划。[切换权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md#switch-permission-modes)列出了优先顺序。详情请参阅[设置](https://code.claude.com/docs/zh-CN/settings.md)。
 
 > [!TIP]
@@ -778,6 +775,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 | `scrollToBottomOnSend` | `true` | 发送消息时将对话滚动到底部。关闭时，对话保持在您离开时的位置。需要 Claude Code v2.1.275 或更高版本 |
 | `pinPrompt` | `true` | 在您滚动浏览 Claude 的回复时，将您的消息固定在顶部。需要 Claude Code v2.1.330 或更高版本 |
 | `showMessageTimestamps` | `true` | 显示每条消息的发送时间。日期行标记日期变化的位置。需要 Claude Code v2.1.284 或更高版本。在 v2.1.290 之前，默认值为 `false` |
+| `promptSuggestions` | `true` | 在 Claude 回复后，在聊天面板的输入框中显示[建议的下一条提示词](#use-or-turn-off-suggested-prompts)。需要 Claude Code v2.1.326 或更高版本 |
 | `spinnerVerbs` | `{"mode": "append", "verbs": []}` | 设置在轮次运行期间对话加载动画轮换显示的动词，使用与 CLI 的 [`spinnerVerbs`](https://code.claude.com/docs/zh-CN/settings-reference#spinnerverbs) 相同的 `mode` 和 `verbs` 字段。 |
 | `escapeStopsClaude` | `true` | 使用 `Esc` 在轮次进行中停止 Claude。关闭时，请改为点击 **Stop**。`Esc` 仍会关闭菜单，并拒绝权限请求和问题。需要 Claude Code v2.1.330 或更高版本 |
 | `contextUsageThreshold` | `50` | 当上下文使用量超过此百分比时显示上下文指示器。需要 Claude Code v2.1.330 或更高版本 |
@@ -812,7 +810,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 * [在 Google Cloud 的 Agent Platform 上使用 Claude Code](https://code.claude.com/docs/zh-CN/google-vertex-ai.md)
 * [在 Microsoft Foundry 上使用 Claude Code](https://code.claude.com/docs/zh-CN/microsoft-foundry.md)
 
-这些指南介绍了如何在 `~/.claude/settings.json` 中配置您的提供商，这样可以确保您的设置在 VS Code 扩展和 CLI 之间共享。
+在 `~/.claude/settings.json` 的 [`env`](https://code.claude.com/docs/zh-CN/settings-reference#env) 块中设置提供商变量（例如 `CLAUDE_CODE_USE_FOUNDRY`），以便 VS Code 扩展和 CLI 共享这些变量。
 
 使用第三方提供商时，扩展不提供需要 claude.ai 账户的功能，例如计划用量条、[语音听写](https://code.claude.com/docs/zh-CN/voice-dictation.md)以及用于[云端会话](#resume-cloud-sessions-from-claude-ai)的 Web 标签页。有关使用这些登录方式时 Account & usage 对话框显示的内容，请参阅[查看账户和用量](#check-account-and-usage)。
 
@@ -858,7 +856,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 * **工具步骤**："Claude" 加上工具名称，例如 "Claude, Bash"
 * **思考块**："Claude, thinking"
 
-由于扩展将会话记录公开为一个带标签的区域，您也可以使用 `Tab` 将焦点移至会话记录本身，并按自己的节奏阅读。如果要将焦点移至最新消息或等待中的权限提示，请从[命令面板](#vs-code-commands-and-shortcuts)运行 **Claude Code: Focus last message**。
+由于扩展将会话记录公开为一个带标签的区域，您也可以使用 `Tab` 将焦点移至会话记录本身，并按自己的节奏阅读。如果要将焦点移至最新消息或等待中的权限提示，请从[命令面板](#vs-code-commands-and-shortcuts)运行 **Claude Code: Focus Last Message**。
 
 当某个权限提示选项会保存权限规则或目录访问权限时，其标签会注明批准的保存位置，例如"all projects"或"this session"。要更改保存位置：
 
@@ -996,7 +994,7 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 | `Could not locate the Claude CLI on PATH` | [Could not locate the Claude CLI on PATH](https://code.claude.com/docs/zh-CN/errors.md#could-not-locate-the-claude-cli-on-path) |
 | `The connection to Claude Code ended before this message completed` | [The connection to Claude Code ended before this message completed](https://code.claude.com/docs/zh-CN/errors.md#the-connection-to-claude-code-ended-before-this-message-completed) |
 | `The Claude Code program for this computer, the <build> build, could not be found` | [The Claude Code program for this computer could not be found](https://code.claude.com/docs/zh-CN/errors.md#the-claude-code-program-for-this-computer-could-not-be-found) |
-| `Failed to set model: Settings file is not valid JSON` | [修复损坏的设置文件](https://code.claude.com/docs/zh-CN/settings.md#fix-a-broken-settings-file) |
+| `Couldn’t set the model: Settings file is not valid JSON` / `Failed to set model: Settings file is not valid JSON` | [修复损坏的设置文件](https://code.claude.com/docs/zh-CN/settings.md#fix-a-broken-settings-file) |
 | 在 VS Code 的集成终端中找不到 `claude` | [在 VS Code 中运行 CLI](#run-cli-in-vs-code) |
 
 ### 扩展无法安装
@@ -1025,7 +1023,7 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 2. 依次进入键盘、键盘快捷键、游戏控制器
 3. 取消勾选游戏叠加层复选框
 
-或者，将扩展重新绑定到其他按键：打开 VS Code [快捷键编辑器](https://code.visualstudio.com/docs/configure/keybindings)（`Cmd+K Cmd+S`），搜索 `Claude Code: Focus input`，然后分配新的快捷键。
+或者，将扩展重新绑定到其他按键：打开 VS Code [快捷键编辑器](https://code.visualstudio.com/docs/configure/keybindings)（`Cmd+K Cmd+S`），搜索 `Claude Code: Focus Input`，然后分配新的快捷键。如果该命令在结果中出现两次，请为这两行分配相同的快捷键，使其在编辑器和 VS Code 的欢迎页面上都能生效。
 
 ### 按 Ctrl+J 会在输入框中添加新行
 

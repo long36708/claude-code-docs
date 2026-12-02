@@ -159,7 +159,6 @@ Claude Code 运行定期扫描，删除 Claude 为子代理和[后台会话](htt
 * worktree 仍然保留工作：已更改或未跟踪的文件，或未推送的提交。被 git 忽略的文件不计算在内，因此请将您需要的文件复制出来。
 * worktree 中已检出的子模块保留已更改或未跟踪的文件，或 Claude Code 无法检查 worktree 的子模块。此检查需要 Claude Code v2.1.274 或更高版本。
 * 存在某个[会阻止 worktree 创建的 git 配置错误](#git-lfs-content-is-missing-from-a-worktree-claude-code-created)。
-* worktree 属于您未后台的 `--worktree` 会话，无论其年龄如何。
 * 您在 `.claude/worktrees/` 之外使用 `git worktree add` 创建了该 worktree。
 
 #### Worktree 锁与手动删除
@@ -237,21 +236,14 @@ config/secrets.json
 
 如果与您传递给 `--worktree` 的名称相同的 worktree 已存在，Claude Code 会打开它而不是创建一个新的。如果 Claude Code 因包含 `belongs to a different repository` 或 `is a leftover worktree` 的错误而停止，请参阅[worktree 目录 `belongs to a different repository`](#belongs-to-a-different-repository)。
 
-使用默认的 `"fresh"` [基础](#choose-the-base-branch)，当以下所有条件都成立时，重新打开的 worktree 会重置为仓库的默认分支而不是在其原来的顶端继续：
+Claude Code 会在 worktree 原来的顶端重新打开它，或将其重置为仓库的默认分支。重置需要使用默认的 `"fresh"` [基础](#choose-the-base-branch)，并满足以下所有条件：
 
 * [沙箱](https://code.claude.com/docs/zh-CN/sandboxing.md#filesystem-isolation)未在您的会话中限制文件写入，并且 worktree 和主检出的 `.claude` 设置文件均未启用沙箱。
-* worktree 没有未提交的更改或未跟踪的文件。
+* worktree 没有 git 报告的未提交更改或未跟踪文件。gitignored 文件不计入在内。
 * 它仍然在 Claude Code 为其创建的分支上。
-* 它没有自己的提交，或其拉取请求或合并请求已合并且其远程分支已删除。
+* 它没有自己的提交，或其工作已合并：其远程分支已删除，且其非合并提交已在默认分支上。
 
-Claude Code 仅从 git 状态检测合并的情况：worktree 推送到的远程分支不再存在，worktree 中的每个提交都已在默认分支上。
-
-在所有其他情况下，Claude Code 在其原来的顶端重新打开 worktree：
-
-* worktree 或会话有任一条件不成立。
-* Claude Code 无法验证 worktree 的状态。
-* `worktree.baseRef` 是 `"head"`。
-* 名称是拉取请求或合并请求引用。
+在其他情况下，Claude Code 也会跳过重置，例如当它无法验证 worktree 的状态，或名称是拉取请求或合并请求引用时。
 
 如果您在使用 `"fresh"` 基础的同时使用沙箱，请运行 `git fetch origin`，然后向 `--worktree` 传递一个新名称，以从最新的默认分支开始。
 

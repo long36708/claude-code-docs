@@ -321,7 +321,7 @@ Approvals 依次选出策略文件、规则，然后是裁决：
 | 没有规则覆盖某个更改的文件 | 不会要求任何人审查该文件。[受保护文件](#protected-files)仍可能需要一个人。Claude 不审批该 Pull Request |
 | 没有规则覆盖任何更改的文件 | 通常不会出现检查。如果 GitHub 要求在默认分支上进行该检查，它通常以中性状态结束，标题为 **Nothing ran, not blocking: no file is covered**。GitHub 将其视为通过 |
 | 有规则覆盖某个更改的文件，但没有规则适用 | 检查失败，标题以 **No rule applies to** 开头 |
-| 文件在规则覆盖的路径与不覆盖的路径之间移动 | 不会出现检查，Claude 会评论说明 Approvals 未运行。如果 GitHub 要求该检查，Pull Request 会一直等待 |
+| 文件在规则覆盖的路径与不覆盖的路径之间移动 | Claude 会评论说明 Approvals 未运行。如果 GitHub 要求该检查，您需要拥有绕过该要求的权限才能合并 |
 
 为避免这些情况，请使用没有 `if` 的根规则覆盖所有路径，就像[起始策略](#how-a-policy-file-works)的第一条规则那样。
 

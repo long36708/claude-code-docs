@@ -148,6 +148,7 @@
 | `Couldn't read the stored credentials for MCP server "<name>", so the request didn't run` | [身份验证](#couldnt-read-the-stored-credentials-for-mcp-server) |
 | `A request to MCP server "<name>" was sent without your stored credentials` | [身份验证](#couldnt-read-the-stored-credentials-for-mcp-server) |
 | `This server's URL is missing or not a valid URL, so sign-in can't start` | [身份验证](#mcp-server-url-is-missing-or-not-a-valid-url) |
+| `This service doesn't accept sign-ins from Claude Code` / `Incompatible auth server: does not support dynamic client registration` | [使用预配置的 OAuth 凭据](https://code.claude.com/docs/zh-CN/mcp.md#use-pre-configured-oauth-credentials) |
 | `Issuer mismatch in authorization response (RFC 9207)` | [身份验证](#issuer-mismatch-in-authorization-response) |
 | `Stopped an OAuth request` | [身份验证](#stopped-an-oauth-request) |
 | `Refusing to send credentials to non-https token endpoint` / `<short-name> from the MCP SDK for <server-url>` | [身份验证](#refusing-to-send-credentials-to-non-https-token-endpoint) |
@@ -241,6 +242,7 @@
 | `API Error: 400 orphaned tool_result in conversation history` | [请求错误](#tool-use-or-thinking-block-mismatch) |
 | `API Error: 400 duplicate tool_use ID in conversation history` | [请求错误](#tool-use-or-thinking-block-mismatch) |
 | `Invalid data in redacted_thinking block` | [请求错误](#invalid-data-in-redacted-thinking-block) |
+| `If other sessions work and this one keeps failing, start a new session` | LLM 网关协议页面上的[先原样重试，再去掉先前的思考重试](https://code.claude.com/docs/zh-CN/llm-gateway-protocol.md#retry-unchanged-then-without-earlier-thinking) |
 | `[Unsupported tool content removed]` | [请求错误](#unsupported-tool-content-removed) |
 | `role 'system' must precede an 'assistant' message` | [请求错误](#role-system-must-precede-an-assistant-message) |
 | `Invalid encrypted_content in search_result block` / `Invalid encrypted_index in text block` / `Failed to decrypt web search result content` | [请求错误](#invalid-encrypted-content-in-search-result-block) |
@@ -310,8 +312,8 @@
 | `Error: MCP tool <name> (passed via --permission-prompt-tool) not found` | [命令行错误](#mcp-permission-prompt-tool-not-found) |
 | `OAuth callback port <port> is already in use — another process may be holding it` | [命令行错误](#oauth-callback-port-is-already-in-use) |
 | `No available ports for OAuth redirect` | [命令行错误](#no-available-ports-for-oauth-redirect) |
-| `Shell command failed for pattern "..."`, from `/security-review` or any skill that injects dynamic context | [命令行错误](#security-review-fails-without-origin-head) |
-| `Shell command permission check failed for pattern "..."`, from a skill that injects dynamic context | [命令行错误](#security-review-fails-without-origin-head) |
+| `Shell command failed for pattern "..."`，来自 `/security-review` 或任何注入动态上下文的 skill | [命令行错误](#security-review-fails-without-origin-head) |
+| `Shell command permission check failed for pattern "..."`，来自注入动态上下文的 skill | [命令行错误](#security-review-fails-without-origin-head) |
 | ``Couldn't run `<command>` for <name>. A file named HEAD or .git in this folder or one above it may not be yours``，来自注入动态上下文的 skill | [注入命令的权限检查](https://code.claude.com/docs/zh-CN/skills.md#permission-checks-on-injected-commands) |
 | 来自 `/security-review` 或注入动态上下文的 skill 的 `Not run in /<name>` / `Ran anyway in /<name>` / `[not run: blocked by hook` | [PreSkillShellCommand 决策控制](https://code.claude.com/docs/zh-CN/hooks.md#preskillshellcommand-decision-control) |
 | ``Skill <name> requires bash (`shell: bash` in frontmatter) but Git Bash was not found`` | [命令行错误](#security-review-fails-without-origin-head) |
@@ -461,7 +463,9 @@
 | `The sandbox could not create <dir>, a folder it must protect from the command, because the temp disk is full` | 释放临时磁盘上的空间或修复该磁盘，然后让 Claude 重新运行该命令。 |
 | `Your disk quota is full on the filesystem with Claude Code's temp directory <dir> (EDQUOT)` / `The filesystem with Claude Code's temp directory <dir>, or your disk quota on it, is full (ENOSPC)` | [工具错误](#disk-quota-or-temp-filesystem-is-full) |
 | `Command output was lost: the temp filesystem at <dir> is full` / `is out of inodes` | [工具错误](#disk-quota-or-temp-filesystem-is-full) |
-| `File is not valid UTF-8. It may use a legacy encoding such as Windows-1252, Shift-JIS or GBK, or be binary` | [工具错误](#file-is-not-valid-utf-8) |
+| `File is not valid UTF-8` | [工具错误](#file-is-not-valid-utf-8) |
+| `File has NUL bytes in its first 8 KB` / `File is UTF-16 big-endian (it starts FE FF), which these tools cannot write` | 请 Claude 使用能保留文件编码的 shell 命令进行更改。 |
+| `File starts with the UTF-16LE byte-order mark (FF FE) but has an odd number of bytes` | 请 Claude 使用 shell 命令修复文件长度。 |
 | `git is not installed on this Mac. To install it, run xcode-select --install, then try again.` | [工具错误](#git-is-not-installed-on-this-mac) |
 | `Refusing to apply edits to <path>: a hook is configured for file edits in this session` | [工具错误](#a-hook-is-configured-for-file-edits) |
 | `no longer leads where it did` / `Could not confirm that working directory "<cwd>" is the directory that this command was permission-checked in` | 请 Claude 重试。 |
@@ -559,6 +563,7 @@
 | `Your Claude session has expired. Sign in again to continue (claude auth login).` | [配置警告](#couldnt-load-your-organizations-settings) |
 | `Managed settings were not approved; exiting without applying them.` | [配置警告](#managed-settings-were-not-approved) |
 | `Your organization's managed settings need your approval, which couldn't be asked for here.` | [配置警告](#managed-settings-need-your-approval) |
+| `Your organization may apply global configuration to Claude Code` | [安全批准对话框](https://code.claude.com/docs/zh-CN/server-managed-settings.md#security-approval-dialogs) |
 | `Claude Code can't start: your organization's managed settings block the default model` / `Claude Code can't start: your organization allows only the models listed in "availableModels"` | [配置警告](#managed-settings-block-the-default-model) |
 | `Your organization's managed settings allow Claude Code to use: <providers>` | [配置警告](#managed-settings-dont-allow-this-api-provider) |
 | `Your organization's managed settings allow Claude Code to use no API provider at all` | [配置警告](#managed-settings-dont-allow-this-api-provider) |
@@ -815,7 +820,9 @@ API Error: The response stream was malformed. The response above may be incomple
 
 * 在响应的早期，Claude Code 要么重试故障，要么以不同的错误结束轮次。请参阅[自动重试](#automatic-retries)。
 * 当服务器错误、连接断开或停滞发生在 Claude 完成响应之后时，Claude Code 保留完整响应并正常结束轮次。在 v2.1.222 之前，当连接在响应完成后断开或停滞时，Claude Code 会显示此通知，并将轮次报告为错误。
-* 在[非交互式会话](https://code.claude.com/docs/zh-CN/headless.md)中，例如 `-p` 运行、[Agent SDK](https://code.claude.com/docs/zh-CN/agent-sdk/overview.md) 运行或[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)，当截断响应在主对话中且包含文本但没有工具调用时，您不必自己发送 `continue`：Claude Code 保留部分输出并提示 Claude 从停止的地方继续，最多连续三次。您只有在 Claude Code 用完这些继续后才会看到此通知。在 v2.1.246 之前，Claude Code 在第一次截断时以此通知结束非交互式轮次。
+* 在[非交互式会话](https://code.claude.com/docs/zh-CN/headless.md)中，当主对话中的截断响应包含文本但没有工具调用时，该轮次会从部分输出继续。只有在 Claude Code 用完这些继续后，您才会看到此类响应的此通知。
+
+  非交互式会话包括 `-p` 运行、[Agent SDK](https://code.claude.com/docs/zh-CN/agent-sdk/overview.md) 运行和[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)。在 v2.1.246 之前，Claude Code 在第一次截断时以此通知结束非交互式轮次。
 * 在[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md#api-errors-in-subagents)中，无论会话是否交互式：当其截断响应包含文本但没有工具调用时，Claude Code 提示子代理继续。通知仅在这些继续用完后才成为子代理的最后一条消息。在 v2.1.257 之前，子代理在第一次截断时显示此通知。
 
 **应该做什么：**
@@ -1051,16 +1058,12 @@ Claude stopped here because Fable 5.1 now requires usage credits.
 
 消息命名会话的 Fable 模型，因此在 Fable 5.2 上您会看到诸如 `continuing on Fable 5.2` 和 `Fable 5.2 now uses usage credits` 的文本。连接 [Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md) 时，前两条消息可能改为以 `Claude stopped here · send a message to be asked again, or switch models` 结尾。在 v2.1.257 之前，第一条消息以 `Fable 5 limit reached` 开头。
 
-有关 Claude Code 何时关闭提示，请参阅 [Fable and usage credits](https://code.claude.com/docs/zh-CN/model-config.md#fable-and-usage-credits)。
-
 **要做什么：**
 
 * 在会话运行的地方，在终端或托管它的应用程序中，发送另一个提示词并在同意提示重新出现时回答它。对于后台会话，首先从 [agents view](https://code.claude.com/docs/zh-CN/agent-view.md) 附加到它。
 * 当 Remote Control 连接到终端会话时，您也可以从您的设备回复，并在提示出现在那里时回答它
 * 运行 `/model` 切换到不计费使用额度的模型
 * 要给自己更多时间，请将 [`dialogExpiry`](https://code.claude.com/docs/zh-CN/settings-reference#dialogexpiry) 设置为更长的值或 `"never"`
-
-在 v2.1.236 之前，这些消息不会出现。当 Remote Control 客户端连接时，Claude Code 等待 60 秒以获得答案，然后在您的默认模型上继续轮次。
 
 ### Server is temporarily limiting requests
 
@@ -2381,7 +2384,7 @@ the proxy refused the connection to the artifact's content host (HTTP 502)
 * `HTTP 407`：代理需要凭据，但没有收到。请按照[基本身份验证](https://code.claude.com/docs/zh-CN/network-config.md#basic-authentication)所示，将凭据放入代理 URL 中。
 * `HTTP 403`：代理拒绝建立到 `*.frame.claudeusercontent.com` 的隧道。请让代理的管理方允许该主机，该主机已列在[网络访问要求](https://code.claude.com/docs/zh-CN/network-config.md#network-access-requirements)中。
 * 其他任何状态码，例如 `HTTP 502`：代理出于自身原因没有打开隧道，例如无法访问该主机。请在代理的日志中查找该状态码。
-* 显示 `unreadable reply` 而非状态码：代理地址上的服务没有以 HTTP 状态行作出应答。请检查该地址是否为 HTTP 代理。
+* 显示 `unreadable reply` 或其他以 `readable reply` 结尾的文本而非状态码：代理地址上的服务器没有以 HTTP 状态行作出应答。请检查该地址是否为 HTTP 代理，以及该代理是否正在运行。
 
 **解决方法：**
 
@@ -3668,7 +3671,6 @@ Error: `--settings` before `remote-control` is not carried over to the sessions 
 **解决方法：**
 
 * 从动词之前移除该标志，并在动词之后传入 [Remote Control 自己的选项](https://code.claude.com/docs/zh-CN/remote-control.md#start-a-remote-control-session)；`claude remote-control --help` 会列出这些选项
-* 当被拒绝的标志是 `--permission-mode` 时，请运行 `claude remote-control --permission-mode <mode>` 来为 Remote Control 启动的会话设置权限模式
 
 在 v2.1.248 之前，当全局标志在前时，`claude remote-control` 不接受其自身的标志，命令会以 `unknown option` 错误失败。
 
@@ -5377,10 +5379,12 @@ git is not installed on this Mac. To install it, run xcode-select --install, the
 
 ### File is not valid UTF-8
 
-Claude 对一个字节无法按 UTF-8 解码的文件使用了 Edit 或 NotebookEdit 工具，Claude Code 拒绝了该更改。没有写入任何内容，因此文件保持原样。这些工具会将整个文件以 UTF-8 保存回去，这会把它们无法解码的每个字节都变成替换字符 `U+FFFD`。该消息出现在工具结果中：
+Claude 对一个字节无法按 UTF-8 解码的文件使用了 Edit、Write 或 NotebookEdit 工具，Claude Code 拒绝了该更改。没有写入任何内容，因此文件保持原样。
+
+该消息出现在工具结果中：
 
 ```text wrap theme={null}
-File is not valid UTF-8. It may use a legacy encoding such as Windows-1252, Shift-JIS or GBK, or be binary. This tool saves the whole file as UTF-8, which would replace every byte it cannot decode with U+FFFD. Nothing was written. Make the change with a shell command that reads and writes the file in its own encoding, or ask the user whether to convert the file to UTF-8 first.
+File is not valid UTF-8: it uses a legacy encoding such as Windows-1252, Shift-JIS or GBK, or it is binary. These tools write UTF-8 (or UTF-16LE behind its byte-order mark) and never convert a file's encoding on their own, so nothing was written. If the file is text, make the change with a shell command that reads and writes it in its own encoding (iconv, or PowerShell Get-Content/Set-Content -Encoding), or ask the user whether to convert it to UTF-8 first. To replace the whole file with new UTF-8 text anyway, delete it first, then Write it.
 ```
 
 本应是 UTF-8 的文件，只要包含哪怕一个无效字节序列，也会收到此消息，因为该检查针对的是文件的全部字节。
@@ -5390,7 +5394,7 @@ File is not valid UTF-8. It may use a legacy encoding such as Windows-1252, Shif
 * 如需保持文件的当前编码，请按照消息的指示，让 Claude 使用以该编码读写文件的 shell 命令进行更改
 * 如需继续使用 Edit 工具编辑该文件，请将其转换为 UTF-8，或修复本应是 UTF-8 的文件中的无效字节，然后让 Claude 再次进行编辑
 
-在 v2.1.296 之前，Edit 和 NotebookEdit 会应用此类编辑，并将它们无法解码的每个字节保存为 `U+FFFD`。在这些版本上，请更新 Claude Code。
+在 v2.1.299 之前，Write 可能会替换此类文件并将其保存为 UTF-8。在 v2.1.296 之前，Edit 和 NotebookEdit 会应用此类编辑，并将它们无法解码的每个字节保存为替换字符 `U+FFFD`。在这些版本上，请更新 Claude Code。
 
 ### Refusing to apply edits: a hook is configured for file edits in this session
 
@@ -5934,7 +5938,7 @@ Workspace not trusted. Run `claude` in /path/to/project once and accept the trus
 此错误表示由 [VS Code 扩展](https://code.claude.com/docs/zh-CN/vs-code.md)或 Agent SDK 应用程序启动的 Claude Code 进程未能及时报告其已就绪。扩展或应用程序随后将其停止。在 VS Code 对话中，该错误以 `Claude Code did not finish starting` 开头，例如：
 
 ```text theme={null}
-Claude Code did not finish starting: it did not answer in time. The output logs ("View output logs") show how far it got. Slow plugins, MCP servers, hooks, disks or network can each cause this.
+Claude Code did not finish starting: it did not answer in time. The output logs ("Show logs") show how far it got. Slow plugins, MCP servers, hooks, disks or network can each cause this.
 ```
 
 在扩展的输出日志中、其登录界面上以及 Agent SDK 应用程序中，该错误的措辞有所不同。它以 `Subprocess initialization did not complete within` 和时间限制开头，然后给出 Claude Code 报告的内容，例如：
@@ -5946,10 +5950,12 @@ Subprocess initialization did not complete within 60000ms. Claude Code did not a
 **应该怎么做：**
 
 * 要在 VS Code 中重试，请发送一条消息。如果错误是在您登录时出现的，请改为再次选择登录方式。
-* 要查看 Claude Code 进行到了哪一步，请点击对话错误下方的 **View output logs**，或从命令面板运行 **Claude Code: Show Logs**。[报告问题](https://github.com/anthropics/claude-code/issues)时，请附上 `Subprocess initialization` 行前后的条目。
+* 要查看 Claude Code 进行到了哪一步，请点击对话错误下方的 **Show logs**，或从命令面板运行 **Claude Code: Show Logs**。[报告问题](https://github.com/anthropics/claude-code/issues)时，请附上 `Subprocess initialization` 行前后的条目。
 * 要检查您的网络，请参阅[网络配置](https://code.claude.com/docs/zh-CN/network-config.md)。如果消息提示您检查登录或身份验证，请参阅[登录和身份验证](https://code.claude.com/docs/zh-CN/troubleshoot-install.md#login-and-authentication)。
 * 如果消息指出 [SessionStart](https://code.claude.com/docs/zh-CN/hooks.md#sessionstart) 或 [Setup](https://code.claude.com/docs/zh-CN/hooks.md#setup) hook 尚未完成，请[检查您的 hook 运行了多长时间](https://code.claude.com/docs/zh-CN/hooks.md#debug-hooks)。在 VS Code 中，Claude Code 报告这些 hook 正在运行的前 10 分钟不计入 60 秒限制。请让运行缓慢的 hook 更快完成、降低非异步 hook 的 [`timeout`](https://code.claude.com/docs/zh-CN/hooks#common-fields)，或[移除该 hook](https://code.claude.com/docs/zh-CN/hooks.md#disable-or-remove-hooks)。
 * 如果您的 Agent SDK 应用程序调用了 [`startup()`](https://code.claude.com/docs/zh-CN/agent-sdk/typescript#startup)，请将 `initializeTimeoutMs` 设置得足以覆盖整个启动过程，或者不设置它，这样最多 10 分钟的已报告 hook 时间不会计入。
+
+在 VS Code 扩展 v2.1.334 之前，请点击对话错误下方的 **View output logs** 以打开日志。
 
 在 VS Code 扩展 v2.1.304 和 TypeScript Agent SDK v0.3.304 之前，所有 hook 时间都计入限制。使用默认限制时，消息包含 `Subprocess initialization did not complete within 60000ms — check authentication and network connectivity`。如果您看到该措辞，请更新扩展或 SDK。
 
@@ -5967,7 +5973,7 @@ Error: Claude Code process exited with code 1
 
 **应该怎么做：**
 
-* 在 VS Code 中，点击错误显示的 **View output logs** 链接以查看底层故障
+* 在 VS Code 中，点击错误显示的 **Show logs** 链接以查看底层故障。在 VS Code 扩展 v2.1.334 之前，该链接的标签为 **View output logs**。
 * 在 Agent SDK 应用程序中，在消息循环周围捕获错误。[CLI 进程退出](https://code.claude.com/docs/zh-CN/agent-sdk/troubleshooting.md#cli-process-exit)下的条目涵盖了您的代码在每种 SDK 语言中接收的内容。
 * 在终端中的同一项目中运行 `claude`。故障通常会在那里重现，并显示其真实错误消息，您可以在此页面上查找。
 * 在终端中运行 `claude doctor` 以检查安装和配置
@@ -6366,7 +6372,7 @@ Your organization's managed settings need your approval, which couldn't be asked
 
 **解决方法：**
 
-* 在终端中运行 `claude`，在对话框出现时批准这些设置，然后再次运行同一 `claude plugin` 命令。Claude Code 会将批准记录和已批准的设置保存在您的[配置目录](https://code.claude.com/docs/zh-CN/server-managed-settings.md#approval-memory)中。如果停止的命令是以其他用户身份运行的，或设置了 `CLAUDE_CONFIG_DIR`，请以相同方式运行 `claude`，使两者使用同一目录。
+* 在终端中运行 `claude`，如果出现对话框则批准这些设置，然后再次运行同一 `claude plugin` 命令。Claude Code 会将批准记录和已批准的设置保存在您的[配置目录](https://code.claude.com/docs/zh-CN/server-managed-settings.md#approval-memory)中。如果中断的命令是以其他用户身份运行的，或是在设置了 `CLAUDE_CONFIG_DIR` 的情况下运行的，请以相同方式运行 `claude`，使两者使用同一目录。
 
 ### Managed settings block the default model
 

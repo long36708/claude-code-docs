@@ -47,7 +47,6 @@
 当 Claude Code 从其会话记录加载对话时，恢复的会话会恢复对话以及保存在其中的状态：
 
 * 对话历史：消息、工具调用和结果。如果会话已被[压缩](https://code.claude.com/docs/zh-CN/context-window.md#what-survives-compaction)，对话会在 `Conversation compacted` 行处打开。Claude 会基于最后一次压缩的摘要、该次压缩未摘要的消息以及此后的每条消息继续。最后一次压缩已摘要的消息不会再次加载。
-* 中断的工具调用：如果工具在上一个进程结束时仍在运行（例如在崩溃中），当您恢复时它不会重新运行。
 * 模型：使用 `claude --resume` 或 `--continue` 时，会话继续使用它之前使用的模型，[恢复的会话使用哪个模型](https://code.claude.com/docs/zh-CN/model-config.md#which-model-a-resumed-session-uses)中所述的情况除外。
 * 权限模式：如果您从终端使用 `claude --continue`、`claude --resume <session-id>` 或 `claude --resume <name>`（当名称与一个会话匹配时）恢复，且不带 `-p`，Claude Code 会恢复会话所在的权限模式，[恢复时的权限模式](#permission-mode-on-resume)中的情况除外，该部分也涵盖会话选择器、`/resume` 和使用 `claude -p` 恢复。传递 `--permission-mode` 或 `--dangerously-skip-permissions` 以覆盖恢复的模式。
 * 活跃目标：会话结束时仍然活跃的[目标](https://code.claude.com/docs/zh-CN/goal.md#resume-with-an-active-goal)会延续。

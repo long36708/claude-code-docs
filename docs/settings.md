@@ -258,9 +258,9 @@ Settings precedence, highest first: managed settings, command line, project loca
 
 #### 组织设置覆盖一切
 
-您组织的托管设置将其设置为 `true`。您在用户、项目或本地设置中所做的任何设置都无法关闭提示，`--settings` 也不行。托管是最高级别。
+如果您组织的托管设置将 `spinnerTipsEnabled` 键设置为 `true`，则该值会覆盖用户、项目和本地设置以及 `--settings` 标志。
 
-您无法恢复自己的值。运行 `/status` 查看采用的是哪个托管来源，如果认为该策略需要更改，请咨询您的管理员。
+要关闭这些提示，请让您的管理员更改该托管值。运行 `/status` 查看采用的是哪个托管来源。
 
 #### 命令行在单个会话中覆盖您的文件
 

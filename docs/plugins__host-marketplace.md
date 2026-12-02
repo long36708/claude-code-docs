@@ -287,7 +287,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 
 ### 从用户机器卸载已删除的插件
 
-要从用户机器卸载已删除的插件而不是留下副本，在 `marketplace.json` 的顶级设置 `"forceRemoveDeletedPlugins": true`。没有该字段，已删除的插件保持安装并在会话加载它时报告 `Plugin "<name>" not found in marketplace`。有了它，Claude Code 在每次会话启动时执行以下操作：
+要从用户机器卸载已删除的插件而不是留下副本，在 `marketplace.json` 的顶级设置 `"forceRemoveDeletedPlugins": true`。在用户的市场副本[获取您的更改](#turn-on-auto-update)后，Claude Code 在该用户机器上启动会话时执行以下操作：
 
 1. 比较用户从你的 marketplace 安装的内容与条目和 `renames` 映射，并将既不列出也不重命名的任何插件视为已删除。
 2. 从用户、项目和本地范围卸载每个已删除的插件。仅托管设置安装的插件保持原位。
@@ -311,7 +311,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 | Marketplace `url` 源 | 在 marketplace URL 的源上的存档下载，意味着相同的方案、主机和端口 | 在 marketplace 的 `marketplace.json` 的每次获取之前和在该源上的每次存档下载之前。Claude Code 重用一次运行的输出长达 60 秒 |
 | 插件条目 | 该条目的下载仅 | 仅当用户自己安装或更新该一个插件并 [接受命令](#how-users-accept-a-headershelper-command) 时 |
 
-当两个位置都设置相同名称的标头时，Claude Code 发送条目的值。在一个位置内，命令打印的标头覆盖相同名称列出的标头。
+当两个位置都设置了同名标头时，Claude Code 发送条目中的值。在同一位置内，命令打印的标头会覆盖 `headers` 中列出的同名标头。
 
 ### 向插件条目添加 headersHelper
 
@@ -388,7 +388,7 @@ Claude Code 仅针对它显示的存档 URL 运行它显示的命令。如果条
 | :- | :- |
 | 用户设置、`--settings` 文件或机器上的托管设置文件 | 不询问，包括在后台 marketplace 刷新期间 |
 | 项目的 `.claude/settings.json` 或 `.claude/settings.local.json` | 仅在用户接受该文件夹本身的 [工作区信任对话](https://code.claude.com/docs/zh-CN/permissions.md#what-runs-before-you-trust-a-folder) 后。`-p` 或 SDK 会话不计为接受它，对父文件夹授予的信任也不计 |
-| 服务器托管设置 | 在交互式会话中，仅在用户在 [安全批准对话](https://code.claude.com/docs/zh-CN/server-managed-settings.md#security-approval-dialogs) 中批准交付的设置后 |
+| 服务器托管设置 | 在 Claude Code [请求批准](https://code.claude.com/docs/zh-CN/server-managed-settings.md#security-approval-dialogs)的交互式会话中，仅在用户批准下发的设置后运行。在 Claude Code 跳过该对话框的会话中，不询问直接运行 |
 
 对于这些文件中的 [内联插件条目](https://code.claude.com/docs/zh-CN/settings-reference.md#extraknownmarketplaces)，Claude Code 要求与该文件中 marketplace 级别命令相同的文件夹信任或设置批准，用户也在每次安装或更新时接受条目的命令。
 

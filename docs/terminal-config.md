@@ -125,7 +125,7 @@ Claude Code 可以在任何终端中工作，无需配置。此页面适用于�
 
 * **Claude Code 版本**：状态报告需要 Claude Code v2.1.295 或更高版本。在 shell 中运行 `claude --version` 进行检查。
 * **tmux**：在 tmux 中，Claude Code 会检查 tmux 而非您的终端是否支持该协议，且 [`allow-passthrough`](#configure-tmux) 对此没有影响。请在 tmux 之外启动会话。
-* **后台会话**：[后台会话](https://code.claude.com/docs/zh-CN/agent-view.md)不会向您的终端报告其状态，即使您已连接到该会话也是如此。Agent 视图会改为显示其状态。
+* **后台会话**：[连接到该会话](https://code.claude.com/docs/zh-CN/agent-view.md#attach-to-a-session)以在终端中查看其状态，或在 [Agent 视图](https://code.claude.com/docs/zh-CN/agent-view.md)中查看其所在行。在连接状态下报告状态需要 Claude Code v2.1.326 或更高版本。如果更新后该会话仍在运行较早的版本，请在 shell 中运行 [`claude respawn <id>`](https://code.claude.com/docs/zh-CN/agent-view#manage-sessions-from-the-shell) 以重新启动它。
 * **[`CLAUDE_CODE_DISABLE_TERMINAL_TITLE`](https://code.claude.com/docs/zh-CN/env-vars#variables)**：如果您将此变量设置为 `1`，Claude Code 将不会检查支持情况，也不会报告状态。请取消设置该变量。
 
 在报告支持该协议的终端中，标签页标题不会以状态符号开头。终端会自行显示会话的状态，因此 Claude Code 会省略其在其他终端中置于标题前面的符号。

@@ -52,7 +52,7 @@ Steward 的设计是不批准也不合并 Pull Request。请使用分支保护�
 
 ### 交由 GitHub 分支规则处理的请求
 
-Anthropic 的服务允许诸如以下的请求。在设有规则的分支上，由 GitHub 的分支规则控制这些请求：
+Anthropic 的服务允许此类请求。您可以通过 GitHub 的分支规则来控制这些请求，适用于设有规则的分支：
 
 * **合并、启用自动合并以及强制推送**：在 GitHub 的分支规则生效之前，会对 Claude 运行的命令执行两项检查
 * **推送到 Pull Request 分支以外的分支**：会话可以推送到该仓库中 GitHub 允许 Claude GitHub App 推送的任何分支

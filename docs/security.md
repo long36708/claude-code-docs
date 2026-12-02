@@ -96,14 +96,14 @@
 
 使用[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)时，会实施额外的安全控制。默认情况下，会话在隔离的、由 Anthropic 管理的 VM 中运行其 shell 命令和文件编辑。您的组织路由到[自托管环境](https://code.claude.com/docs/zh-CN/self-hosted-environments)的会话在您自己的基础设施上运行，其中隔离、网络出口和 git 凭据是您部署的责任。在 Anthropic 托管的环境中：
 
-* **网络访问控制**：网络访问默认受限，可以配置为禁用或仅允许特定域
+* **网络访问控制**：会话 VM 的网络访问默认受限，可以配置为禁用或仅允许特定域。有关会话在每个级别可以访问的内容，请参阅[访问级别](https://code.claude.com/docs/zh-CN/cloud-environments.md#access-levels)
 * **凭证保护**：GitHub 凭证在 Anthropic 的服务器上以加密方式存储，永远不会进入会话 VM。VM 持有一个作用域限制于该会话的短期凭证，GitHub 流量通过 [Anthropic proxy](https://code.claude.com/docs/zh-CN/cloud-environments.md#github-proxy) 进行，该代理在服务器端附加 GitHub 凭证。有关如何授予访问权限，请参阅 [GitHub authentication options](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md#github-authentication-options)
 * **推送限制**：[GitHub 代理](https://code.claude.com/docs/zh-CN/cloud-environments.md#github-proxy)会拒绝删除分支，以及推送分支以外的任何内容（例如标签）。GitHub 通过将您仓库的分支保护规则和规则集应用于您所连接的 GitHub 访问权限，来决定会话可以更新哪些分支。该访问权限可以绕过的规则不会阻止会话的推送
 * **审计日志**：云会话中的所有操作都被记录以用于合规和审计目的
 * **自动清理**：会话 VM 在一段时间不活动后被回收
 * **删除**：您可以随时 [delete a session](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md#delete-sessions)。有关 Anthropic 为云会话存储的内容，请参阅 [Cloud execution data flow](https://code.claude.com/docs/zh-CN/data-usage.md#cloud-execution-data-flow-and-dependencies)
 
-有关云执行的更多详情，请参阅 [Use Claude Code in the cloud](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)；要为云会话配置网络访问，请参阅 [Configure cloud environments](https://code.claude.com/docs/zh-CN/cloud-environments.md#network-access)。
+有关云执行的更多详情，请参阅[在云端使用 Claude Code](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)。
 
 [Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md) 会话的工作方式不同：Web 界面连接到在您本地机器上运行的 Claude Code 进程。所有代码执行和文件访问都保持本地，会话流量通过 TLS 上的 Anthropic API 传输；连接时，会话记录存储在 Anthropic 服务器上以跨设备同步对话，如 [Connection and security](https://code.claude.com/docs/zh-CN/remote-control.md#connection-and-security) 中所述。不涉及云 VM 或沙箱。连接使用多个短期的、范围狭窄的凭证，每个凭证限制于特定目的并独立过期，以限制任何单个受损凭证的影响范围。
 

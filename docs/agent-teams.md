@@ -290,7 +290,7 @@ Spawn a teammate using the security-reviewer agent type to audit the auth module
 
 Claude Code 读取您指定的子代理定义，并将其以下部分应用于队友。当某一部分取决于队友的[显示模式](#choose-a-display-mode)时，条目中会加以说明：
 
-* **`tools`**：Claude Code 将队友限制为定义的 `tools` 列表中的工具。对于进程内队友，Claude Code 会将 `SendMessage` 添加到该列表；在[具有 Task 工具的会话](https://code.claude.com/docs/zh-CN/tools-reference.md#task-tool-availability)中，它还会添加 `TaskCreate`、`TaskGet`、`TaskList` 和 `TaskUpdate`。
+* **`tools`**：Claude Code 将队友限制为定义的 `tools` 列表中的工具；当定义启用了[持久记忆](https://code.claude.com/docs/zh-CN/sub-agents.md#enable-persistent-memory)时，还包括 Read、Write 和 Edit。对于进程内队友，Claude Code 会将 `SendMessage` 添加到该列表；在[具有 Task 工具的会话](https://code.claude.com/docs/zh-CN/tools-reference.md#task-tool-availability)中，它还会添加 `TaskCreate`、`TaskGet`、`TaskList` 和 `TaskUpdate`。
 * **`model`**：当您的生成提示词未指定模型时，Claude Code 在任一显示模式中都会使用定义的 `model`。请参阅 [Claude Code 如何选择队友的模型](#specify-teammates-and-models)。
 * **`disallowedTools`**：对于进程内队友，Claude Code 会从队友的工具集中移除定义的 `disallowedTools` 中的工具。即使该列表中列出了 `SendMessage` 以及 Claude Code 添加的 Task 工具，它们仍然可用。
 * **`effort`**：对于进程内队友，Claude Code 按照 [frontmatter effort 规则](https://code.claude.com/docs/zh-CN/model-config.md#set-the-effort-level)应用定义的 [`effort`](https://code.claude.com/docs/zh-CN/sub-agents#supported-frontmatter-fields)。
@@ -324,7 +324,7 @@ Claude Code 读取您指定的子代理定义，并将其以下部分应用于�
 
 #### Agent 之间的消息
 
-当一个 Agent 通过 `SendMessage` 向另一个 Agent 发送消息时，Claude Code 会告知接收方 Agent 该消息来自另一个 Claude 会话，而不是来自您。队友无法批准权限提示或代表您表示同意，被拒绝某项操作的队友也无法将其转交给另一个队友以绕过检查。相同的规则也适用于来自[您的其他 Claude Code 会话](https://code.claude.com/docs/zh-CN/cross-session-messaging.md#how-a-session-treats-an-incoming-message)的消息，即完全来自团队之外的消息。
+队友或[您的其他 Claude Code 会话之一](https://code.claude.com/docs/zh-CN/cross-session-messaging.md#how-a-session-treats-an-incoming-message)通过 `SendMessage` 发送的消息无法代表您回应权限提示。
 
 在[自动模式](https://code.claude.com/docs/zh-CN/permission-modes.md#eliminate-prompts-with-auto-mode)中，分类器对 Agent 之间的消息应用两项检查：
 

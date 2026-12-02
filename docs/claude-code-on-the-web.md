@@ -304,7 +304,7 @@ Claude Code 根据原始 git blob 内容计算这些 diff，因此仓库中配�
 
 #### 使用子代理和 agent team
 
-[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)的工作方式与本地相同。Claude 可以使用 Agent 工具生成子代理，将研究或并行工作分流到单独的上下文窗口中，使主对话更轻量。仓库 `.claude/agents/` 中定义的子代理会自动加载。对于项目，请查看[哪些线程会加载它们](https://code.claude.com/docs/zh-CN/claude-projects.md#what-threads-pick-up-from-your-repositories)。
+Claude 可以使用 Agent 工具生成[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)，将研究或并行工作分流到单独的上下文窗口中，使主对话更轻量。仓库 `.claude/agents/` 目录中定义的子代理会自动加载。对于项目，请查看[哪些线程会加载仓库的子代理](https://code.claude.com/docs/zh-CN/claude-projects.md#what-threads-pick-up-from-your-repositories)。
 
 [Agent teams](https://code.claude.com/docs/zh-CN/agent-teams.md) 默认关闭，但可以通过将 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` 添加到你的[环境变量](https://code.claude.com/docs/zh-CN/cloud-environments.md#set-environment-variables)来启用。
 
@@ -395,9 +395,9 @@ Claude 可能会作为解决审查评论线程的一部分在 GitHub 上回复�
 
 ## 安全和隔离
 
-默认情况下，云端会话在隔离的、Anthropic 管理的 VM 中运行其 shell 命令和文件编辑。您的组织路由到[自托管环境](https://code.claude.com/docs/zh-CN/self-hosted-environments)的会话改为在您自己的基础设施上运行，其中隔离是您的部署的责任。
+默认情况下，云端会话在隔离的、Anthropic 管理的 VM 中运行其 shell 命令和文件编辑。您的组织路由到[自托管环境](https://code.claude.com/docs/zh-CN/self-hosted-environments)的会话改为在您自己的基础设施上运行，其中隔离和网络出口是您的部署的责任。
 
-* **网络访问控制**：在 Anthropic 托管的环境中，网络访问默认受限，可以禁用。请参阅[网络访问](https://code.claude.com/docs/zh-CN/cloud-environments.md#network-access)了解访问级别、[默认允许的域](https://code.claude.com/docs/zh-CN/cloud-environments.md#default-allowed-domains)和不通过允许列表的流量。在自托管环境中，您在自己的网络边界处限制会话出口。当在禁用网络访问的情况下运行时，Claude Code 仍然可以与 Anthropic API 通信，这可能允许数据从 VM 中退出。
+* **网络访问控制**：在 Anthropic 托管的环境中，来自会话 VM 的网络访问默认受限，可以禁用。请参阅[网络访问](https://code.claude.com/docs/zh-CN/cloud-environments.md#network-access)了解访问级别、[默认允许的域](https://code.claude.com/docs/zh-CN/cloud-environments.md#default-allowed-domains)和不通过允许列表的流量。在禁用网络访问的情况下，Claude Code 仍然可以与 Anthropic API 通信，这可能允许数据从 VM 中退出。
 * **凭据保护**：在 Anthropic 托管的环境中，git 凭据和签名密钥保持在沙箱外，代理使用作用域凭据代表会话进行身份验证。在自托管环境中，您的部署提供 git 凭据；请参阅[配置 git](https://code.claude.com/docs/zh-CN/self-hosted-environments-deploy.md#configure-git)
 * **网络密钥**：在 Anthropic 托管的环境中，您[添加到云环境](https://code.claude.com/docs/zh-CN/cloud-environments.md#add-network-secrets)的密钥以相同的方式保持在沙箱外，在请求离开会话后附加到匹配的请求。自托管环境没有网络密钥
 

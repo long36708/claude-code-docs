@@ -123,7 +123,7 @@ Claude Code 读取项目范围配置的目录：settings、hooks、skills、suba
 
 ### Compaction
 
-当[上下文窗口](#context-window)接近其限制时，自动总结您的对话。项目根目录的 CLAUDE.md 和自动记忆在压缩后仍会保留，但仅在对话中给出的指令可能不会保留。运行 `/compact` 手动触发，可选择指定焦点，如 `/compact focus on the API changes`。
+当您的对话接近[自动压缩窗口](https://code.claude.com/docs/zh-CN/model-config.md#context-window-and-auto-compaction)时，自动总结您的对话。项目根目录的 CLAUDE.md 和自动记忆在压缩后仍会保留，但仅在对话中给出的指令可能不会保留。运行 `/compact` 手动触发，可选择指定焦点，如 `/compact focus on the API changes`。
 
 了解更多：[压缩后保留的内容](https://code.claude.com/docs/zh-CN/context-window.md#what-survives-compaction) · [上下文填满时](https://code.claude.com/docs/zh-CN/how-claude-code-works.md#when-context-fills-up) · [Claude Code 何时压缩您闲置的对话](https://code.claude.com/docs/zh-CN/settings-reference.md#idlecompaction)
 
@@ -309,7 +309,7 @@ Skills 是自定义命令的推荐后继。`.claude/commands/deploy.md` 处的�
 
 ### Subagent
 
-一个专门的 AI 助手，在其自己的上下文窗口中运行，具有自定义系统提示词、特定工具访问和独立权限。它处理委派任务并向主对话返回摘要。使用子代理将大型探索保留在主上下文之外或运行并行研究。子代理保持在生成它的会话内。要在您自己运行的单独会话之间传递发现，请使用 [cross-session messaging](https://code.claude.com/docs/zh-CN/cross-session-messaging.md)。
+一个专门的 AI 助手，在其自己的上下文窗口中运行，具有自定义系统提示词、特定工具访问和您的权限规则。它处理委派任务并向主对话返回摘要。使用子代理将大型探索保留在主上下文之外或运行并行研究。子代理保持在生成它的会话内。要在单独的会话之间传递发现，请使用 [cross-session messaging](https://code.claude.com/docs/zh-CN/cross-session-messaging.md)。
 
 内置子代理包括 Explore、Plan 和通用目的。
 
@@ -395,6 +395,6 @@ Claude 在一个 [session](#session) 中的一个完整响应。一个 turn 从�
 | 旧术语 | 现在称为 | 注释 |
 | - | - | - |
 | Headless mode | [Non-interactive mode](#non-interactive-mode) | 相同的 `-p` 标志，相同的行为 |
-| Web session; "Claude Code on the web" as the name for any cloud session | [Cloud session](#cloud-session) | "Claude Code on the web" 现在仅命名 claude.ai/code 处的浏览器界面 |
+| Web session；作为任何云端会话名称的 "Claude Code on the web" | [Cloud session](#cloud-session) | "Claude Code on the web" 现在仅命名 claude.ai/code 处的浏览器使用入口 |
 | Custom commands | [Skills](#skill) | `.claude/commands/` 文件仍然有效 |
-| Slash commands | Commands | "Slash"从产品副本中删除 |
+| Slash commands | Commands | "Slash"已从产品文案中删除 |

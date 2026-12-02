@@ -73,7 +73,7 @@ Claude 仅在它引导运行出错时编辑记录的文件，例如失败的命�
 
 当会话启动时已存在名为 `verify` 或 `simplify` 的 skill，Claude Code 的提交指令会告诉 Claude 在每次提交之前运行它，但对文档或测试的更改除外。这需要 Claude Code v2.1.286 或更高版本。当会话开始时满足以下条件，Claude 会收到该指令：
 
-* **位置**：该 skill 从企业、个人、项目或附加目录[位置](#where-skills-live)加载，或来自具有该名称的 `.claude/commands/` 文件。`/verify` 在您的存储库根目录记录的配方是项目 skill，因此也算在内。随附的 `/verify` 和 `/simplify`、插件 skill 以及来自您 claude.ai 账户的 skill 不算在内。
+* **位置**：该 skill（或同名的 `.claude/commands/` 文件）从企业、个人或项目[位置](#where-skills-live)加载。随附 skill、插件 skill 以及来自您 claude.ai 账户的 skill 不算在内。
 * **调用**：Claude 可以调用该 skill。如果您已[阻止 Claude 调用它](#control-who-invokes-a-skill)，例如使用 `disable-model-invocation: true`，Claude 不会收到该指令。
 * **Git 指令**：您没有关闭 [`includeGitInstructions`](https://code.claude.com/docs/zh-CN/settings-reference#includegitinstructions)。关闭它会将此指令与其余内置提交和 PR 指令一起移除。
 
@@ -424,14 +424,14 @@ Your skill instructions here...
 | `disable-model-invocation` | 否 | 设置为 `true` 可防止 Claude 自动加载此 skill。适用于您希望通过 `/name` 手动触发的工作流。还会阻止该 skill [预加载到子代理中](https://code.claude.com/docs/zh-CN/sub-agents.md#preload-skills-into-subagents)，并在以该 skill 作为提示词的[会话范围定时任务](https://code.claude.com/docs/zh-CN/scheduled-tasks.md)触发时阻止其运行。默认值：`false`。 |
 | `user-invocable` | 否 | 当只有 Claude 应调用该 skill 时设置为 `false`：Claude Code 会将其从 `/` 菜单中隐藏，并且在您输入 `/name` 时不会运行它。适用于用户不应直接调用的背景知识。默认值：`true`。 |
 | `allowed-tools` | 否 | 在调用此 skill 的轮次中，Claude 无需请求权限即可使用的工具。当您发送下一条消息时，该授予即被清除。接受以空格或逗号分隔的字符串，或 YAML 列表。请参阅[为 skill 预先批准工具](#pre-approve-tools-for-a-skill)。 |
-| `disallowed-tools` | 否 | 在此 skill 处于活动状态时，从 Claude 可用工具池中移除的工具。适用于永远不应调用某些工具的自主 skill，例如对后台循环禁用 `AskUserQuestion`。接受以空格或逗号分隔的字符串，或 YAML 列表。当您发送下一条消息时，该限制即被清除。与拒绝规则一样，只要还有其他工具存在，该字段就无法移除 [`EndConversation`](https://code.claude.com/docs/zh-CN/tools-reference#endconversation-tool-behavior)。 |
+| `disallowed-tools` | 否 | 在此 skill 处于活动状态时，从 Claude 可用工具池中移除的工具，例如针对后台循环移除 `AskUserQuestion` 工具。接受以空格或逗号分隔的字符串，或 YAML 列表。在主对话中，当调用该 skill 的轮次结束后，您再发送消息时该限制即被清除。与拒绝规则一样，只要还有其他工具存在，该字段就无法移除 [`EndConversation`](https://code.claude.com/docs/zh-CN/tools-reference#endconversation-tool-behavior) 工具。 |
 | `model` | 否 | 当您[使用 `/name` 运行此 skill](#where-you-write-the-skills-name) 时，该轮次使用的模型。接受 [`/model`](https://code.claude.com/docs/zh-CN/model-config) 的值，或使用 `inherit` 表示当前活动的模型。当由 Claude 运行该 skill 时，会话保留其模型。在计划模式、[自动模式](https://code.claude.com/docs/zh-CN/permission-modes.md#eliminate-prompts-with-auto-mode)下或[模型限制](https://code.claude.com/docs/zh-CN/model-config.md#restrict-model-selection)之下，也可能出现同样的情况。使用 `context: fork` 时，该值为分叉子代理的[单次调用模型](https://code.claude.com/docs/zh-CN/sub-agents.md#choose-a-model)。 |
 | `effort` | 否 | 当前轮次剩余部分的 [effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level)。覆盖会话的 effort 级别，但不会覆盖 [`CLAUDE_CODE_EFFORT_LEVEL`](https://code.claude.com/docs/zh-CN/env-vars#variables) 环境变量。使用 `context: fork` 时，该值改为设置分叉子代理的 effort 级别。对于使用其他模型的分叉，请参阅[子代理和队友的 effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#effort-level-of-subagents-and-teammates)。选项：`low`、`medium`、`high`、`xhigh`、`max`；可用级别取决于模型。 |
 | `context` | 否 | 设置为 `fork` 可在分叉的子代理上下文中运行。请参阅[在子代理中运行 skill](#run-skills-in-a-subagent)。 |
 | `agent` | 否 | 设置 `context: fork` 时使用的子代理类型。 |
 | `background` | 否 | 仅在使用 `context: fork` 时适用。设置为 `false` 可在调用该 skill 的轮次中等待分叉子代理的结果，而不是[在后台运行它](#run-skills-in-a-subagent)。默认值：`true`。 |
-| `hooks` | 否 | Claude Code 在调用该 skill 时注册并在会话剩余时间内持续运行的 hook。有关配置格式、`once` 选项以及 [skill hook 的限制](https://code.claude.com/docs/zh-CN/hooks.md#limits-on-skill-hooks)，请参阅 [skill 和 Agent 中的 hook](https://code.claude.com/docs/zh-CN/hooks.md#hooks-in-skills-and-agents)。 |
-| `paths` | 否 | 用于指定激活此 skill 的文件的 Glob 模式。接受以逗号分隔的字符串或 YAML 列表。模式相对于 Claude 的当前工作目录。在主对话中，通过 `cd` 进入同一 Git worktree 中[主工作目录](https://code.claude.com/docs/zh-CN/permissions.md#working-directories)的某个子目录后，模式仍相对于该主工作目录。模式仅匹配其所相对的目录内的文件。使用与[特定路径规则](https://code.claude.com/docs/zh-CN/memory.md#path-specific-rules)相同的 glob 格式。 |
+| `hooks` | 否 | 以事件名称为键的 YAML 映射形式的 hook 定义，例如 `PreToolUse`。有关配置格式、`once` 选项以及 [skill hook 的限制](https://code.claude.com/docs/zh-CN/hooks.md#limits-on-skill-hooks)，请参阅 [skill 和 Agent 中的 hook](https://code.claude.com/docs/zh-CN/hooks.md#hooks-in-skills-and-agents)。 |
+| `paths` | 否 | 用于指定激活此 skill 的文件的 Glob 模式，形式为以逗号分隔的字符串或 YAML 列表。请使用与[特定路径规则](https://code.claude.com/docs/zh-CN/memory.md#path-specific-rules)相同的格式编写，并相对于您的[主工作目录](https://code.claude.com/docs/zh-CN/permissions.md#working-directories)。[某些情况](#skill-paths-dont-match)下会改为使用 Claude 的当前目录。 |
 | `shell` | 否 | 此 skill 中 `` !`command` `` 和 ` ```! ` 块使用的 shell。接受 `bash`（默认）或 `powershell`。当 [PowerShell 工具](https://code.claude.com/docs/zh-CN/tools-reference.md#powershell-tool)启用时，设置 `powershell` 会通过 PowerShell 运行内联 shell 命令：在没有 Git Bash 的 Windows 上默认启用，对于 claude.ai 和 Console 账户在有 Git Bash 时默认启用，而在 Amazon Bedrock、Google Cloud 的 Agent Platform 和 Microsoft Foundry 会话中以及在 macOS、Linux 和 WSL 上需要设置 `CLAUDE_CODE_USE_POWERSHELL_TOOL=1`。将其设置为 `0` 可关闭该工具。 |
 | `metadata` | 否 | 用于存放您自己的键值数据的自由格式 YAML 映射，例如权益或目录字段，由您自己的工具从 `SKILL.md` 中读取。Claude Code 不会处理其内容，并会丢弃非映射类型的值。请勿将 `paths` 等 frontmatter 字段名用作键。 |
 | `license` | 否 | 适用于该 skill 的许可证。属于 [Agent Skills](https://agentskills.io) 规范的一部分；请参阅[在 Claude Code 之外使用 skill frontmatter](#using-skill-frontmatter-outside-claude-code)。Claude Code 接受该字段，但不会对其进行处理。 |
@@ -651,7 +651,7 @@ allowed-tools: Bash(git add *) Bash(git commit *) Bash(git status *)
 ---
 ```
 
-要在 skill 处于活动状态时从 Claude 的可用工具池中移除工具，请在 skill 的 frontmatter 中的 `disallowed-tools` 里列出这些工具。当您发送下一条消息时，该限制即被清除。与拒绝规则一样，只要还有其他工具存在，该字段就无法移除 [`EndConversation`](https://code.claude.com/docs/zh-CN/tools-reference#endconversation-tool-behavior)。要在所有 skill 和提示词中阻止工具，请在您的[权限设置](https://code.claude.com/docs/zh-CN/permissions.md)中添加拒绝规则。
+要在 skill 处于活动状态时从 Claude 的可用工具池中移除工具，请在 skill 的 `disallowed-tools` 字段中列出这些工具。在主对话中，当调用该 skill 的轮次结束后，您再发送消息时该限制即被清除。与拒绝规则一样，只要还有其他工具存在，该字段就无法移除 [`EndConversation`](https://code.claude.com/docs/zh-CN/tools-reference#endconversation-tool-behavior) 工具。要在所有 skill 和提示词中阻止工具，请在您的[权限设置](https://code.claude.com/docs/zh-CN/permissions.md)中添加拒绝规则。
 
 #### 当托管设置将 hook 限定于插件时
 
@@ -863,7 +863,7 @@ Claude Code 也会等待结果，即使技能没有设置 `background: false`，
 
 #### 示例：使用 Explore 代理的研究技能
 
-这个技能在分叉的 Explore 代理中运行研究。技能内容成为任务，代理提供针对代码库探索优化的只读工具：
+这个 skill 在分叉的 Explore Agent 中进行研究。skill 内容成为任务，Agent 提供针对代码库探索优化的工具：
 
 ```yaml theme={null}
 ---
@@ -1042,13 +1042,23 @@ Skills 可以根据你的受众在不同的范围内分发：
 3. 尝试重新表述你的请求以更接近描述
 4. 如果 skill 是用户可调用的，使用 `/skill-name` 直接调用它
 5. 如果 `/skill-name` 也无法被识别，请检查 Claude Code 是否[拒绝了该 skill 的名称](#characters-a-skill-name-cant-hold)
-6. 如果 skill 设置了 `paths`，请检查 Claude 读取、编辑或写入的文件是否位于[这些模式所相对的目录](#frontmatter-reference)内。对于该目录之外的文件，例如同级 git worktree 中的文件（即使是您使用 `/add-dir` 添加的 worktree），skill 不会激活。要让 skill 对这些文件激活，请在该 worktree 中启动 Claude Code，或[使用 `/cd` 将会话移至该处](https://code.claude.com/docs/zh-CN/permissions#move-the-session-to-another-directory)。
+6. 如果 skill 设置了 `paths` 字段，请参阅 [Skill 路径不匹配](#skill-paths-dont-match)
 
 如果 frontmatter YAML 格式不正确，Claude Code 会加载 skill 主体但元数据为空，所以 `/skill-name` 仍然有效，但 Claude 无法匹配你的 `description`。使用 `--debug` 运行以查看解析错误。
 
 如果 skill 在 plugin 中，你可以在现实提示中测量它触发的频率，而不是逐个检查：使用 [`tool_used: Skill` grader](https://code.claude.com/docs/zh-CN/plugin-evals#create-your-first-eval-suite) 编写一个 eval case，并在每次描述更改后使用 `claude plugin eval` 运行它。
 
 要找到 frontmatter 无法解析的 `SKILL.md` 文件，在 skills 目录上运行 [`claude plugin validate`](https://code.claude.com/docs/zh-CN/plugins/cli-reference#validate-a-directory)，例如对于项目 skills 运行 `claude plugin validate .claude/skills`，或对于个人 skills 运行 `claude plugin validate ~/.claude/skills`。需要 Claude Code v2.1.233 或更高版本。
+
+### Skill 路径不匹配
+
+如果设置了 `paths` 字段的 skill 未激活，请检查其模式是否相对于您的[主工作目录](https://code.claude.com/docs/zh-CN/permissions.md#working-directories)。还要检查 Claude 读取、编辑或写入的文件是否位于该目录内。在以下情况下，请改为对照 Claude 的当前目录进行检查：
+
+* 来自 Agent 工具或工作流的子代理处理这些文件
+* 您不在 Git 仓库中
+* Claude 运行 `cd` 进入了您在主目录之外添加的目录，或进入了嵌套仓库或 worktree
+
+要让 skill 对同级 git worktree 中的文件激活，请在该 worktree 中启动 Claude Code，或[使用 `/cd` 将会话移至该处](https://code.claude.com/docs/zh-CN/permissions#move-the-session-to-another-directory)。如果您使用 `/add-dir` 添加该 worktree，还需要让 Claude `cd` 到那里。
 
 ### Skill 触发过于频繁
 

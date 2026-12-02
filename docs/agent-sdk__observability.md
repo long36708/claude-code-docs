@@ -236,7 +236,7 @@ const options = {
 | `OTEL_LOG_TOOL_CONTENT=1` | `claude_code.tool` 上的[`tool.output` 跨度事件](https://code.claude.com/docs/zh-CN/monitoring-usage#tool-output-span-event)，包含文件内容、Bash 输出以及 MCP 工具、WebFetch 和 WebSearch 返回的内容，默认在 60 KB 处截断，可通过 `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` 配置，需要 Claude Code v2.1.214 或更高版本。来自 MCP 工具、WebFetch 和 WebSearch 的结果需要 Claude Code v2.1.283 或更高版本。需要启用[跟踪](#read-agent-traces)。跨度属性在[其自己的门控](https://code.claude.com/docs/zh-CN/monitoring-usage.md#new-context-gates)下携带工具内容 |
 | `OTEL_LOG_RAW_API_BODIES` | 完整的 Anthropic Messages API 请求和响应 JSON，作为 `claude_code.api_request_body` 和 `claude_code.api_response_body` 日志事件。设置为 `1` 表示内联体，[默认在 60 KB 处截断](https://code.claude.com/docs/zh-CN/monitoring-usage.md#common-configuration-variables)；或设置为 `file:<dir>` 表示磁盘上的未截断体，事件中带有 `body_ref` 路径。体可能包括整个对话历史记录，扩展思考内容会被脱敏。启用此项意味着同意上述三个变量将揭示的所有内容 |
 
-除非您的可观测性管道被批准存储您的代理处理的数据，否则请不要设置这些。有关完整的属性列表和编辑行为，请参阅监控参考中的[安全和隐私](https://code.claude.com/docs/zh-CN/monitoring-usage.md#security-and-privacy)。
+除非您的可观测性管道被批准存储您的代理处理的数据，否则请不要设置这些。有关完整的属性列表和脱敏行为，请参阅监控参考中的[安全和隐私](https://code.claude.com/docs/zh-CN/monitoring-usage.md#security-and-privacy)。
 
 ## 相关文档
 

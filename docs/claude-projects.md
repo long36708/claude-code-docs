@@ -88,7 +88,7 @@
 
 * **计划**：您使用的是 Pro、Max、Ultra 或 Team 计划，或者拥有除 **Lite** 以外的 Enterprise 席位。然后确认您能看到 **New project** 按钮：
   * **Pro、Max 和 Ultra**：在 claude.ai/code 或桌面应用的 Code 标签页中，选择侧边栏中的 **Projects** 并查找该按钮。如果您在侧边栏及其 **More** 菜单中都看不到 **Projects** 项，请[加入候补名单](https://claude.com/form/projects)。
-  * **Team 和 Enterprise**：必须先由 Owner [为您的组织启用 Projects](#turn-projects-on-for-your-organization)。在 claude.ai 聊天或 Cowork 的 **Projects** 页面上，出现 **New project** 按钮并不代表 Projects 已启用，因为该按钮也会创建[经典项目](#classic-projects)。要进行确认，请在浏览器中打开 [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse)。该页面在 Enterprise 的 **Standard** 和 **Chat** 席位上也可以打开。如果您在该页面上看不到 **New project** 按钮，请联系 Owner。
+  * **Team 和 Enterprise**：必须已[为您的组织启用 Projects](#turn-projects-on-for-your-organization)。在 claude.ai 聊天或 Cowork 的 **Projects** 页面上，出现 **New project** 按钮并不代表 Projects 已启用，因为该按钮也会创建[经典项目](#classic-projects)。要进行确认，请在浏览器中打开 [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse)。该页面在 Enterprise 的 **Standard** 和 **Chat** 席位上也可以打开。如果您在该页面上看不到 **New project** 按钮，请联系 Owner。
 * **GitHub（如果项目将处理代码）**：您的代码托管在 github.com 上，而不是 GitHub Enterprise Server、GitLab 或 Bitbucket。您关联的 GitHub 账户对该仓库具有推送权限，并且该仓库已安装 Claude GitHub App。具体步骤请参阅[设置 GitHub 访问权限](#set-up-github-access)。
 * **网络访问、密钥和工具**：对于云端线程，这些来自项目的[云环境](#choose-an-environment-for-threads)。默认环境已经可以访问[常见的包注册表](https://code.claude.com/docs/zh-CN/cloud-environments.md#default-allowed-domains)，因此仅在工作需要其他域、密钥或未预装的工具时检查此项。如果工作需要 MCP 服务器，检查它是否在您的 [claude.ai 连接器](https://claude.ai/customize/connectors)中显示为已连接。
 
@@ -118,7 +118,7 @@
 在您的第一个项目上，除非您先发送消息，否则 Claude 在项目创建后会自己进行一轮。该轮使用您的计划。在其中，Claude 可能会：
 
 * 如果项目中有它可以读取的仓库，则启动一个线程来探索该仓库并提出后续步骤。
-* 发布 **Setup recommendations**：要添加的仓库、要创建的定时任务，以及它可以启动的线程。每个推荐的仓库和定时任务默认处于开启状态。关闭您不需要的项，然后点击 **Update setup** 添加其余项；或者忽略这些推荐，自行描述工作。
+* 发布 **Setup recommendations**：要添加的仓库和要创建的定时任务。每个推荐的仓库和定时任务默认处于开启状态。关闭您不需要的项，然后点击 **Update setup** 添加其余项；或者忽略这些推荐，自行描述工作。
 
 项目现在位于侧边栏中，其对话已打开。[您的第一批](#your-first-batch)涵盖了在您向其发送工作之前要设置的内容。
 
@@ -405,18 +405,17 @@ This project holds p95 latency for the payments API under 200 ms: profiling, que
 | Coordinator | General | 项目对话中 Claude 的模型 |
 | Threads | General | 新线程的模型和 [effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level) |
 | 项目说明 | Memory | [常规规则](#give-a-project-standing-context)每个新线程接收 |
-| 项目代码库 | Environment | 新线程克隆的代码库 |
+| 每个线程中的仓库 | Environment | 新云端线程克隆的仓库 |
 | 云环境 | Environment | 新线程运行的[云环境](#choose-an-environment-for-threads) |
 | Usage | Usage | 按线程的 [token 使用](#usage-and-cost) |
 | Memory | Memory | 项目的[记忆文件](#give-a-project-standing-context) |
 | Continue threads automatically when usage limits reset | General | [因用量限制而停止](#usage-limit-reached)的线程或项目对话是否在限制重置时自行继续。默认开启。 |
 | Restart Claude | Advanced | 当 [Claude 在那里停止响应](#claude-hasnt-responded)时重启项目对话 |
 | Pause | Advanced | 暂停项目；请参阅[暂停、存档或删除项目](#pause-archive-or-delete-a-project) |
-| Archive、Delete | General | 隐藏或删除项目；请参阅[暂停、存档或删除项目](#pause-archive-or-delete-a-project) |
 
 ### 暂停、存档或删除项目
 
-**Pause** 位于 **Project settings > Advanced** 中。**Archive** 和 **Delete** 位于 **General** 的底部：
+使用 **Project settings > Advanced** 中的 **Pause** 按钮，以及项目侧边栏菜单中的 **Archive** 和 **Delete** 选项：
 
 * **暂停**：中断项目对话和每个正在运行的云端线程，并阻止新线程、定时任务运行和消息，直到您恢复项目。在同一位置或在取代项目消息框的横幅上点击**恢复**；之后当您向已暂停的线程发送消息时，该线程会继续运行。
 * **归档**：从侧边栏中隐藏项目并归档其云端线程，这会停止任何正在运行或正在监视 Pull Request 的线程。项目处于归档状态时，其中的定时任务不会运行。要恢复项目，请从项目页面打开它并点击**取消归档**，然后在项目对话中告诉 Claude 要继续哪些工作。

@@ -94,6 +94,8 @@ Turned on voice mode (hold). Hold space to record. Dictation language: en (/conf
 
 三个单词的阈值计算不使用空格书写的语言中的单词。日语、中文和泰语转录计算单个单词，所以它们在点击模式和带有 `autoSubmit` 的保持模式下自动提交。
 
+在 [shell 模式](https://code.claude.com/docs/zh-CN/interactive-mode.md#shell-mode-with-prefix)下，无论是在点击模式下还是开启了 `autoSubmit` 设置时，Claude Code 都会插入听写文本并等待您按 `Enter`。需要 Claude Code v2.1.333 或更高版本。
+
 点击一次即可开始或继续录制，录制也可能无需第二次点击就停止：
 
 * **开始**：当提示词输入为空时，第一次点击会开始录制，因此您在撰写消息时仍然可以正常输入空格。要在已自行停止的录制基础上继续添加内容，请[继续录制](#resume-a-recording-that-stopped-by-itself)。

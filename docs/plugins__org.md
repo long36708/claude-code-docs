@@ -379,7 +379,7 @@ OpenTelemetry 事件和 Analytics API 告诉您您的车队安装和运行什么
 
 ### OpenTelemetry 事件
 
-`claude_code.plugin_installed` 记录每次安装，`claude_code.plugin_loaded` 记录每个启用的插件在会话开始时。除非您设置 `OTEL_LOG_TOOL_DETAILS=1`，否则两个事件都删除或省略第三方插件和市场名称，如[您的后端中的删除插件名称](https://code.claude.com/docs/zh-CN/plugins/measure.md#redacted-plugin-names-in-your-backend)所示。字段列表在[插件已安装事件](https://code.claude.com/docs/zh-CN/monitoring-usage.md#plugin-installed-event)和[插件已加载事件](https://code.claude.com/docs/zh-CN/monitoring-usage.md#plugin-loaded-event)下。
+`claude_code.plugin_installed` 记录每次安装，`claude_code.plugin_loaded` 记录每个启用的插件在会话开始时。除非您设置 `OTEL_LOG_TOOL_DETAILS=1`，否则两个事件都脱敏或省略第三方插件和市场名称，如[您的后端中的脱敏插件名称](https://code.claude.com/docs/zh-CN/plugins/measure.md#redacted-plugin-names-in-your-backend)所示。字段列表在[插件已安装事件](https://code.claude.com/docs/zh-CN/monitoring-usage.md#plugin-installed-event)和[插件已加载事件](https://code.claude.com/docs/zh-CN/monitoring-usage.md#plugin-loaded-event)下。
 
 ### Analytics API
 

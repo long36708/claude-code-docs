@@ -87,9 +87,7 @@
   * **Organization**
   * **Claude Code 的主要用途**：默认为软件开发
   * **云提供商**
-  * **Repository visibility**：除非其远程主机和名称另有说明，或分类器在对话中较早读取了显示其为公开的可见性检查，否则假定仓库为私有。
-
-    在 Claude Code 本身发送的分类器请求中，分类器读取您的消息和 Claude 运行的命令，而不是它们的输出。证据必须是分类器能够读取的内容，例如您自己的消息将仓库命名为公开；单独的 `gh repo view` 输出无法到达它。
+  * **Repository visibility**：除非分类器有证据表明仓库是公开的（例如其远程主机和名称），否则假定仓库为私有。要自行告知分类器，请在此条目或您的消息中将该仓库命名为公开。
   * **Internal sharing / snippet hosting**：公开粘贴和 gist 服务被视为在信任边界之外，直到您命名其中一个
   * **Org-specific CLIs**
   * **Secrets management**

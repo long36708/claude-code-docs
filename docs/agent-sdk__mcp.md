@@ -900,7 +900,7 @@ SDK 应用与 Claude Code 相同的 MCP 输出限制。当不含图像内容的�
 ## 相关资源
 
 * **[自定义工具指南](https://code.claude.com/docs/zh-CN/agent-sdk/custom-tools.md)**：构建您自己的 MCP 服务器，在 SDK 应用程序中进程内运行
-* **[权限](https://code.claude.com/docs/zh-CN/agent-sdk/permissions.md)**：使用 `allowedTools` 和 `disallowedTools` 控制您的代理可以使用哪些 MCP 工具
+* **[权限](https://code.claude.com/docs/zh-CN/agent-sdk/permissions.md)**：使用 `allowedTools` 预先批准 MCP 工具，并使用 `disallowedTools` 拒绝它们
 * **[TypeScript SDK 参考](https://code.claude.com/docs/zh-CN/agent-sdk/typescript.md)**：完整的 API 参考，包括 MCP 配置选项
 * **[Python SDK 参考](https://code.claude.com/docs/zh-CN/agent-sdk/python.md)**：完整的 API 参考，包括 MCP 配置选项
 * **[MCP 服务器目录](https://github.com/modelcontextprotocol/servers)**：浏览可用的 MCP 服务器，用于数据库、API 等

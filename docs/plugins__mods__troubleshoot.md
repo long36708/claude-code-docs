@@ -348,6 +348,16 @@ hooks: ui.render (AbovePrompt) refused: a row past the limits of the band; nothi
 * **VS Code 扩展版本低于 2.1.299**：从[扩展版本](https://code.claude.com/docs/zh-CN/vs-code.md#install-the-extension) 2.1.299 起，聊天面板才会为 mod 进行绘制。请在 VS Code 的扩展视图中检查版本，并在该处更新扩展。
 * **扩展版本低于 2.1.304，且该会话不获取功能标志**：请更新扩展，或改为在 VS Code 的集成终端中运行 `claude`。在 Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry 上的会话会跳过此获取步骤。对于跳过此步骤的其他会话，例如 [Claude apps 网关](https://code.claude.com/docs/zh-CN/claude-apps-gateway)会话，请参阅[需要获取功能标志的功能](https://code.claude.com/docs/zh-CN/env-vars.md#features-that-need-feature-flag-fetching)。
 
+## 音频片段无法播放
+
+如果在桌面应用 Code 标签页的[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)中，[`$.audio.play`](https://code.claude.com/docs/zh-CN/plugins/mods/reference#look-up) 没有发出声音，请检查声音是否已关闭、窗口是否获得焦点，以及调用是否被拒绝：
+
+* **声音已关闭**：应用收到片段后，会话的标题栏中会出现一个扬声器按钮。如果该按钮带有划线，请选择它以打开声音，然后再次触发该片段。
+* **窗口未获得焦点，或有权限提示或问题正在等待**：在此情况下开始播放的片段会被跳过，除非该片段是循环播放的。请在窗口中单击或作出回应，然后再次触发该片段。
+* **调用被拒绝**：捕获该错误并将 `error.message` 传递给 [`$.ui.log`](https://code.claude.com/docs/zh-CN/plugins/mods/api#show-something-without-starting-a-turn)，然后修复其指出的原因。如果消息中包含 `the app that shows this session can't play the clip`，请将该片段转换为不超过 1 MiB 的 PCM WAV 文件。
+
+如果完成这些检查后片段仍然没有声音，或者扬声器按钮缺失，请按照[查明 mod 为何没有任何反应](#find-out-why-a-mod-does-nothing)进行操作。
+
 ## 编辑或值丢失
 
 mod 运行，您所做的更改或它保留的值不存在。

@@ -178,7 +178,7 @@ Claude Code 在命令运行时将命令的输出流式传输到工作文件；�
 
 | 结果 | Claude 获得的内容 |
 | :- | :- |
-| 有效 | 内联最多约 30,000 个字符（默认）；超过该值，为保存到会话目录的文件的路径（文件超过 64 MiB 的部分会被截断），加上最多前 2,000 个字符的预览，Claude 在需要其余部分时读取或搜索该文件 |
+| 有效 | 默认内联最多约 30,000 个字符。超过该值，为保存到会话目录的文件的路径（文件超过 64 MiB 的部分会被截断），加上最多 2,000 个字符的预览。预览显示输出的开头，在某些[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)中则显示其开头和结尾。Claude 在需要其余部分时读取或搜索该文件 |
 | 失败 | 内联最多约 10,000 个字符；超过该值，从读回窗口中切割的该大小的头尾摘录，没有文件路径 |
 
 退出码为 1 的命令仅当 Claude Code 识别退出码 1 为该命令的良性结果时，才计为 Bash 工具的有效结果：`grep`、`rg`、`egrep`、`fgrep`、`find`、`diff`、`test` 和 `[`，加上 `git diff` 和 `git grep`。退出码为 1 的所有其他命令都计为失败，即使退出 1 是良性信息结果：`pgrep` 和 `jq -e` 没有匹配项，`cmp` 的文件不同。
@@ -278,11 +278,9 @@ Claude 使用 `cat` 或 `grep` 等 Bash 命令查看文件后，也可以在不�
 
 ### 非 UTF-8 文件
 
-Claude 无法对不是有效 UTF-8 的文件使用 [NotebookEdit](#notebookedit-tool-behavior)。Edit 也是如此，除非该文件以小端 UTF-16 字节顺序标记开头。当 Claude 尝试时，工具会拒绝更改，并保持文件不变。被拒绝的文件包括以 Windows-1252 或 Shift-JIS 等旧编码保存的非 ASCII 文本、二进制文件，以及包含无效字节序列的 UTF-8 文件。
+Edit、Write 和 [NotebookEdit](#notebookedit-tool-behavior) 工具会拒绝更改既不是有效 UTF-8、也没有小端 UTF-16 字节顺序标记的文件。被拒绝的文件包括以 Windows-1252 或 Shift-JIS 等旧编码保存的非 ASCII 文本、二进制文件，以及包含无效字节序列的 UTF-8 文件。
 
-这些工具之所以拒绝，是因为它们会将整个文件以 UTF-8 保存回去，这会把所有无法解码的字节都替换为替换字符 `U+FFFD`。相反，[Claude 收到的错误](https://code.claude.com/docs/zh-CN/errors.md#file-is-not-valid-utf-8)会告诉它使用一条保留文件编码的 shell 命令来进行更改，或者先询问您是否将文件转换为 UTF-8。
-
-Claude 仍然可以使用 Write 替换此类文件，除非新内容包含 `U+FFFD`，即 Read 在无法解码的字节位置向 Claude 显示的字符。这一防护措施可防止 Claude 将其读取到的乱码文本写回。当 Write 确实替换文件时，它会将新内容保存为 UTF-8，因此文件的原始编码会丢失。
+[错误消息](https://code.claude.com/docs/zh-CN/errors.md#file-is-not-valid-utf-8)会告诉 Claude 使用一条保留文件编码的 shell 命令来进行更改，或者先询问您是否将文件转换为 UTF-8。Claude 仍然可以通过删除被拒绝的文件并使用 Write 重新创建它来替换该文件。新文件为 UTF-8，因此原始编码会丢失。
 
 ## EndConversation 工具行为
 
@@ -456,7 +454,7 @@ NotebookEdit 一次修改一个 Jupyter notebook 单元格，按其 `cell_id` �
 * `insert`：在目标后添加新单元格。没有 `cell_id` 时，新单元格位于 notebook 的开始。需要 `cell_type` 设置为 `code` 或 `markdown`。
 * `delete`：删除目标单元格。
 
-对于无法按 UTF-8 解码的 notebook 文件，NotebookEdit 会依照[与 Edit 相同的规则](#non-utf-8-files)拒绝处理，且不写入任何内容。
+NotebookEdit 会拒绝更改某些[非 UTF-8 文件](#non-utf-8-files)，例如 Windows-1252 编码的 notebook。
 
 权限规则使用 `Edit(...)` 路径格式。像 `Edit(notebooks/**)` 这样的规则涵盖该目录中的 NotebookEdit 调用。
 
@@ -826,7 +824,7 @@ WebSearch 权限规则不需要指定符。`allow` 或 `deny` 中的单独 `WebS
 
 ## Write tool 行为
 
-Write tool 创建一个新文件或用提供的完整内容覆盖现有文件。它不会追加或合并。对于字节无法解码的现有文件，Write 同样会将其覆盖，并将新内容保存为 UTF-8，详见[非 UTF-8 文件](#non-utf-8-files)。
+Write tool 创建一个新文件或用提供的完整内容覆盖现有文件。Write 会拒绝覆盖某些[非 UTF-8 文件](#non-utf-8-files)，例如 Shift-JIS 文本。
 
 Claude 是否必须在当前对话中读取现有文件后才能覆盖它取决于模型和文件：
 

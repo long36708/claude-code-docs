@@ -187,7 +187,7 @@ RUN git config --system --add safe.directory '*'
 
 使用 Anthropic git 代理（也称为 Anthropic 管理的 git）时，运行器镜像无需为会话本身提供 SSH 密钥、凭据助手、`.netrc` 或其他 git 凭据。相反，运行器请求 Anthropic 为其会话提供 git 服务。对于 Anthropic 提供服务的用户会话，运行器的克隆以及会话自身的获取和推送都经过 Anthropic，Anthropic 使用为会话创建者存储的 GitHub OAuth 令牌。[Anthropic 如何为会话提供 git 服务](#how-anthropic-serves-git-for-a-session)介绍了机器人和 Agent 会话的情况。
 
-除非您[启用它](#turn-the-anthropic-git-proxy-on)，否则 git 代理处于关闭状态。使用自身凭据访问您的 git 主机的运行器不需要它，其 git 可与任何 git 主机配合使用。
+使用自身凭据访问您的 git 主机的运行器不需要 git 代理，其 git 可与任何 git 主机配合使用。
 
 作为交换，git 代理会限制运行器支持的内容，并改变运行器的需求：
 
@@ -214,7 +214,7 @@ RUN git config --system --add safe.directory '*'
 
 在使用 `--use-anthropic-git-proxy` 启动运行器之前，请确认运行器主机满足以下每项要求。当容量或 git 要求未满足时，运行器会拒绝启动：
 
-* **Claude Code v2.1.267 或更高版本**：较早的版本接受该标志，但不会报告请求 Anthropic 提供 git 服务，也不会打印 `Registering as opted in` 行，因此 Anthropic 不会为其会话提供服务。
+* **Claude Code v2.1.267 或更高版本**
 * **`--capacity 1`（默认值）**：每个运行器进程一次处理一个会话，因此请运行更多副本以获得并行性。
 * **Git 2.32 或更高版本**：较旧的 git 会忽略运行器为 git 代理设置的按会话 git 配置。
 
@@ -244,7 +244,7 @@ claude self-hosted-runner --environment-secret-file '/etc/claude/environment-sec
 
 对于每个会话，Claude Code v2.1.267 或更高版本的运行器还会记录以下两者之一：当 Anthropic 为会话提供 git 服务时，记录一行包含 `governed git ACTIVE` 的 `[runner:session]` 日志；当不提供服务时，记录一行包含 `the server withheld Anthropic-managed git for this session` 的 `[runner:warn]` 日志。在以下情况中找到您看到的行：
 
-* **既没有 `governed git ACTIVE` 也没有 `withheld` 行**：如果运行器早于 Claude Code v2.1.267，Anthropic 不会为其会话提供服务。请按照[固定版本](#pin-the-version)将运行器更新到 v2.1.267 或更高版本。
+* **既没有 `governed git ACTIVE` 也没有 `withheld` 行**：如果运行器早于 Claude Code v2.1.267，请按照[固定版本](#pin-the-version)更新运行器。
 * **`withheld` 行**：Anthropic 未为该会话提供服务。之前可以正常使用 git 代理的运行器，即使您这边没有任何更改，也可能以这种方式失败。
   * **某个仓库不在 github.com 上**：只要会话中有一个仓库位于其他 git 主机（例如 GitHub Enterprise Server）上，该会话就不会获得服务，其 github.com 仓库也不例外。请为该环境的运行器[关闭 Anthropic git 代理](#turn-the-anthropic-git-proxy-off)。
   * **所有仓库都在 github.com 上**：请将此失败连同 `withheld` 行中的会话 ID 一起报告给[您的 Anthropic 客户团队](#report-an-issue)。Anthropic 会在其一端记录原因。

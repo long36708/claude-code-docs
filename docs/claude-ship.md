@@ -96,7 +96,7 @@ Code Review 已正式发布。PR Steward 和 Claude Approvals 处于公开测试
 2. [关闭 PR Steward](https://code.claude.com/docs/zh-CN/pr-steward-setup.md#turn-off-pr-steward)
 3. [关闭 Code Review](https://code.claude.com/docs/zh-CN/code-review-setup.md#turn-off-code-review-or-remove-a-repository)
 
-这些步骤不会关闭 `/ship` 和 `/steward` 命令。请参阅[如何关闭它们](https://code.claude.com/docs/zh-CN/ship-command.md#turn-off-%2Fship-and-%2Fsteward-for-your-organization)。
+关闭这些 Agent 后，`/ship` 和 `/steward` 命令仍保持启用状态。请参阅[如何关闭它们](https://code.claude.com/docs/zh-CN/ship-command.md#turn-off-%2Fship-and-%2Fsteward-for-your-organization)。
 
 ## 相关资源
 

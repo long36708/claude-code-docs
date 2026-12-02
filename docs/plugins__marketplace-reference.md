@@ -102,7 +102,7 @@ Claude Code 忽略未知的顶级键或插件条目键，而不是拒绝它，�
 
 条目的字段对获取的具有自己的 `.claude-plugin/plugin.json` 的插件和没有的插件的应用方式不同：
 
-* **没有 `plugin.json`**：条目是清单，无论 `strict` 如何。条目中的每个清单字段都适用，包括 [`mcpServers`、`lspServers`、`userConfig` 和 `channels`](https://code.claude.com/docs/zh-CN/plugins/manifest-reference)。
+* **没有 `plugin.json`**：条目是清单，无论 `strict` 如何。[`mcpServers`、`lspServers`、`userConfig` 和 `channels`](https://code.claude.com/docs/zh-CN/plugins/manifest-reference) 等条目字段适用。
 * **`plugin.json` 存在**：`plugin.json` 是清单。[严格模式](#strict-mode) 决定条目的六个组件字段 `commands`、`agents`、`skills`、`hooks`、`outputStyles` 和 `themes` 是与其结合还是作为冲突被拒绝。条目 `mcpServers`、`lspServers`、`userConfig` 和 `channels` 不适用。在 `plugin.json` 中声明它们。
 
 #### 条目中的 Hooks
@@ -412,7 +412,7 @@ marketplace 源说明 Claude Code 从哪里获取 `marketplace.json`。CLI 在�
 | `sparsePaths` | `github`、`git` | 用于稀疏检出的目录数组，如 `[".claude-plugin", "plugins"]`。`claude plugin marketplace add --sparse` 设置它 |
 | `skipLfs` | `github`、`git` | 接受且无效果。请参阅 [保持插件文件不在 Git LFS 中](https://code.claude.com/docs/zh-CN/plugins/host-marketplace.md#keep-plugin-files-out-of-git-lfs) |
 | `name` | `settings` | 必须等于 `extraKnownMarketplaces` 键，不能是 [保留名称](#reserved-names) |
-| `plugins` | `settings` | 内联目录，没有托管文件。每个项采用 `name`、`source`、`description`、`version`、`strict`、`headers` 和 `headersHelper`。将每个项的 `source` 写成对象类型，因为相对路径没有存储库来解析 |
+| `plugins` | `settings` | 内联目录，没有托管文件。每个项接受 `name`、`source`、`description`、`version`、`strict`、[`engines`](#plugin-entries)、`headers` 和 `headersHelper`。请将每个项的 `source` 写成对象类型，因为相对路径没有可供解析的仓库 |
 
 为防止刷新和自动更新使 `github` 或 `git` 市场偏离您已审查的提交，请将 `ref` 设置为该提交的完整 SHA，如下面的源所示：
 

@@ -1260,7 +1260,7 @@ managed:
 | `hooks` | CLI | 组织范围的 [hook](https://code.claude.com/docs/zh-CN/hooks.md) |
 | `managedMcpServers` | CLI | [提供给每位匹配开发者](https://code.claude.com/docs/zh-CN/managed-mcp.md#provide-servers-through-managed-settings)的远程 MCP 服务器，与开发者自行添加的服务器并存，仅限 `http` 和 `sse`。请参阅[策略中的 MCP 服务器](#mcp-servers-in-a-policy)。要求网关服务器和客户端上的 Claude Code 为 v2.1.259 或更高版本。更早的客户端会忽略该键。 |
 
-由于这些设置通过网络到达，CLI 在应用以下设置之前会向每位开发者显示安全批准对话框：
+由于这些设置通过网络到达，CLI 在应用以下这类设置之前会向每位开发者显示安全批准对话框：
 
 * `hooks`
 * 需要开发者批准的 `env` 变量，例如代理和基础 URL 变量
@@ -1286,7 +1286,12 @@ Claude Code 应用某些交付的 `env` 变量时不会向开发者显示批准�
 
 #### 终端会话中的上下文窗口
 
-通过 `/login` 登录的终端会话对 Opus 4.7 及更高版本、Sonnet 5 及更高版本以及 Fable 模型使用 1M 上下文窗口。模型 ID 不需要 `[1m]` 后缀，会话在约 967K token 时压缩。在开发者机器上的 Claude Code v2.1.287 之前，除非模型 ID 以 `[1m]` 结尾，否则 Claude Code 将 Opus 和 Fable 模型视为具有 200K 窗口。
+通过 `/login` 登录的终端会话对 Opus 4.7 及更高版本、Sonnet 5 及更高版本以及 Fable 模型使用 1M 上下文窗口。默认情况下，会话会在[针对该模型调整的自动压缩窗口](https://code.claude.com/docs/zh-CN/model-config.md#compaction-near-400k-on-a-1m-model)附近进行压缩，对于当前模型为 400K token。要在安装了较旧 Claude Code 版本的机器上获得这些默认设置，请让开发者更新：
+
+* **v2.1.334 之前**：使用 1M 窗口的会话在约 967K token 时压缩
+* **v2.1.287 之前**：除非模型 ID 以 `[1m]` 结尾，否则 Claude Code 将 Opus 和 Fable 模型视为具有 200K 窗口
+
+要在这些会话中保留完整窗口，请将[适用于您组织的 `modelSettings` 条目](https://code.claude.com/docs/zh-CN/model-config#compaction-near-400k-on-a-1m-model)放入策略的 `cli` 块中。
 
 要让终端会话改为在 200K 边界处压缩，请在策略的 `env` 中设置[自动压缩窗口](https://code.claude.com/docs/zh-CN/model-config.md#set-the-auto-compact-window)：
 

@@ -113,7 +113,7 @@ Claude 会在两个位置查找该文件，并使用找到的第一个文件。
 | `.claude/loop.md` | 项目级。两个文件都存在时优先使用。 |
 | `~/.claude/loop.md` | 用户级。适用于任何未定义自己的文件的项目。 |
 
-该文件是纯 Markdown，没有必需的结构。像直接输入 `/loop` 提示词一样编写即可。以下示例用于保持发布分支的健康状态：
+使用纯 Markdown 编写 `loop.md` 文件，如以下用于保持发布分支健康状态的示例所示：
 
 ```markdown title=".claude/loop.md" theme={null}
 Check the `release/next` PR. If CI is red, pull the failing job log,

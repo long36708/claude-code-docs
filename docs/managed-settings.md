@@ -91,7 +91,7 @@ Jamf、Iru、Intune 和组策略的入门模板在[MDM 示例存储库](https://
 * **运行会话**：大多数更改在[交付机制表](#choose-a-delivery-mechanism)中的计划上到达运行会话，无需重启。
   * 对 [`forceRemoteSettingsRefresh`](https://code.claude.com/docs/zh-CN/settings-reference#forceremotesettingsrefresh)、[`requiredMinimumVersion`](https://code.claude.com/docs/zh-CN/settings-reference#requiredminimumversion) 和[某些用户可编辑密钥](https://code.claude.com/docs/zh-CN/settings.md#when-edits-take-effect)的更改在下一个会话启动时生效。
   * 新的或更改的 [`policyHelper`](https://code.claude.com/docs/zh-CN/settings-reference#policyhelper) 条目在下一次启动时生效。如果服务器托管设置在该启动时遮蔽了助手，助手会在获取报告这些设置被删除时立即运行。
-* **需要批准的更改**：除了[等待下一次启动的更新](https://code.claude.com/docs/zh-CN/server-managed-settings.md#fetch-and-caching-behavior)，对需要[批准](https://code.claude.com/docs/zh-CN/server-managed-settings.md#security-approval-dialogs)的设置（如钩子或 `env` 变量）的服务器托管更改等待开发者在交互式会话中接受对话，并在 IDE 扩展或 Agent SDK 托管的会话中应用当前运行。其他服务器托管更改在下一次轮询时应用。
+* **需要批准的更改**：[需要批准](https://code.claude.com/docs/zh-CN/server-managed-settings.md#security-approval-dialogs)的服务器托管更改（例如 hook 或 `env` 变量）会在 Claude Code 请求批准时等待开发者批准。在 Claude Code 跳过该对话框的交互式会话中，此类更改会直接应用而不询问；在由 IDE 扩展或 Agent SDK 托管的会话中，此类更改会直接应用于当前运行。在每种情况下，[某些更新](https://code.claude.com/docs/zh-CN/server-managed-settings.md#fetch-and-caching-behavior)都会等到下一次启动。
 * **长期会话**：保持打开数周的会话仍然可能滞后于推出。[`requiredMinimumVersion`](https://code.claude.com/docs/zh-CN/settings-reference#requiredminimumversion)阻止过时的二进制文件启动，不会结束已经运行的会话。
 
 ### 每个机制存储策略的位置

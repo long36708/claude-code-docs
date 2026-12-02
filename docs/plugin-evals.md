@@ -342,9 +342,9 @@ mock 文件的正文和 frontmatter 接受这些选项：
 
 运行永远不会停下来请求权限。需要授予但您没有授予的内置工具，例如 `Bash`、`Write`、`Edit`、`WebFetch` 和 `WebSearch`，会从会话中移除，所以 Claude 根本无法调用它们。
 
-运行会预先批准用例在 `allowed_tools` 中列出的只读工具（范围为 `Read`、`Glob`、`Grep`、`NotebookRead`、`Skill`、`AskUserQuestion`、`Agent`、`TodoWrite` 以及任务工具 `TaskCreate`、`TaskGet`、`TaskList`、`TaskUpdate` 和 `TaskStop`），加上您使用 `--allow-tools` 授予的任何工具。该授予适用于运行中的每个用例。
+运行会预先批准用例在 `allowed_tools` 中列出的只读工具，范围为 `Read`、`Glob`、`Grep`、`Skill`、`Agent`、`TodoWrite` 以及任务工具 `TaskCreate`、`TaskGet`、`TaskList`、`TaskUpdate` 和 `TaskStop`。
 
-要让用例使用 `Bash`、`Write`、`Edit`、`WebFetch` 或 `WebSearch`，请使用 `--allow-tools` 授予它们：
+要让用例使用 `Bash`、`Write`、`Edit`、`WebFetch` 或 `WebSearch`，请使用 `--allow-tools` 授予它们，该授予适用于运行中的每个用例：
 
 ```bash theme={null}
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"

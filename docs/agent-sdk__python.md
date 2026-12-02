@@ -1151,12 +1151,12 @@ class AgentDefinition:
 | :- | :- | :- |
 | `description` | 是 | 何时使用此 Agent 的自然语言描述 |
 | `prompt` | 是 | Agent 的系统提示词 |
-| `tools` | 否 | 允许的工具名称数组。如果省略，继承[子代理可用的每个工具](https://code.claude.com/docs/zh-CN/sub-agents.md#available-tools) |
+| `tools` | 否 | 此 Agent 可用的工具名称数组。如果省略，继承[子代理可用的每个工具](https://code.claude.com/docs/zh-CN/sub-agents.md#available-tools) |
 | `disallowedTools` | 否 | 要从 Agent 的工具集中移除的工具名称数组。也接受 MCP 服务器级别的模式：`mcp__server` 或 `mcp__server__*` 移除该服务器的每个工具，`mcp__*` 移除任何服务器的每个 MCP 工具 |
 | `model` | 否 | 此 Agent 的模型覆盖。接受别名如 `"sonnet"`、`"opus"`、`"haiku"` 或 `"inherit"`，或完整模型 ID。当您省略它时，Claude Code 按[子代理模型顺序](https://code.claude.com/docs/zh-CN/sub-agents.md#choose-a-model)选择模型 |
 | `skills` | 否 | 启动时预加载到 Agent 上下文中的 skill 名称列表。未列出的 skill 仍可通过 Skill 工具调用 |
 | `memory` | 否 | 此 Agent 的记忆源：`"user"`、`"project"` 或 `"local"` |
-| `mcpServers` | 否 | 此 Agent 可用的 MCP 服务器。每个条目是服务器名称或内联 `{name: config}` 字典 |
+| `mcpServers` | 否 | 在此 Agent 继承的 MCP 服务器之外额外添加的 MCP 服务器。每个条目是服务器名称或内联 `{name: config}` 字典 |
 | `initialPrompt` | 否 | 当此 Agent 作为主线程 Agent 运行时，自动提交为第一个用户轮次 |
 | `maxTurns` | 否 | Agent 停止前的最大 Agent 轮次数 |
 | `background` | 否 | 调用时将此 Agent 作为非阻塞后台任务运行 |
@@ -1854,9 +1854,9 @@ class ConversationResetMessage:
 
 | 字段 | 类型 | 描述 |
 | :- | :- | :- |
-| `new_conversation_id` | `str` | 新对话的不透明标识符。不是后续消息的 `session_id`；从下一条消息读取 |
+| `new_conversation_id` | `str` | 新对话的不透明标识符，与新的 `session_id` 相互独立 |
 | `uuid` | `str` | 唯一消息标识符 |
-| `session_id` | `str` | 被重置的会话的 ID。重置后的消息携带新的 `session_id` |
+| `session_id` | `str` | 被重置的会话的 ID。请从 `/clear` 轮次的 `ResultMessage` 中读取新的 `session_id` |
 
 ### `TaskStartedMessage`
 

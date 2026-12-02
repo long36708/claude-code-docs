@@ -33,7 +33,7 @@
 
 * **CLI 流程（例如 `/web-setup`）**：为您创建 **Default**
 * **Pro、Max 和 Ultra 上的网页引导**：自动为您提供 **Default**
-* **Team 和 Enterprise 上的网页引导**：显示 **Create your first cloud environment** 表单，除非所有者已启用[快速设置](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md#quick-setup-for-team-and-enterprise)；保持表单的默认值并点击 **Create & finish** 以获得相同的 **Default** 环境
+* **Team 和 Enterprise 上的网页引导**：在某些组织中，claude.ai/code 会为您创建 **Default**。如果您看到的是 **Create your first cloud environment** 表单，请保持表单的默认值并点击 **Create & finish** 按钮，以创建相同的 **Default** 环境
 
 **Default** 本身不带有任何配置：
 
@@ -202,11 +202,11 @@ Agent 代理永远不会将您添加的机密附加到以下请求：
 
 要更改环境的网络访问，[打开它进行编辑](#configure-your-environment)并在对话框中使用 **Network access** 选择器。[共享环境](#organization-shared-environments)在那里以只读方式打开，因此 Owner 改为从[管理设置](https://claude.ai/admin-settings)中的 **Cloud environments** 页面更改其网络访问。打开选择器的控件出现在[Default 环境](#the-default-environment)下列出的应用使用入口上，以及[云端定时任务编辑器](https://code.claude.com/docs/zh-CN/routines.md#environments-and-network-access)中。
 
-当您更改 Anthropic 托管环境的网络访问时，其现有会话在约一分钟内遵循新设置，用于通过会话的[网络允许列表](#access-levels)的请求。您无需启动新会话。
-
 > [!NOTE]
 >
 > 您在会话或定时任务上启用的 MCP 连接器无需将其主机添加到 **Allowed domains**，因为连接器流量通过 Anthropic 的服务器而不是会话的网络传输。这依赖于[安全性和隔离](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md#security-and-isolation)下提到的同一条通往 Anthropic 的通道。关闭任何您不需要的连接器，以限制 Claude 可以访问的工具。
+
+当您更改 Anthropic 托管环境的网络访问时，对于 `curl` 等命令通过 [Agent 代理](#add-network-secrets)发送的请求，现有会话会在约一分钟内遵循新设置。如果在此之后请求仍被阻止，请启动新会话。
 
 ### 访问级别
 
@@ -284,7 +284,7 @@ Anthropic 托管环境中的云端会话在 HTTP/HTTPS 网络代理后面运行�
 >
 > [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward-pull-requests.md#save-pr-steward-instructions-for-everyone-in-a-repository) 会话和 [Approvals 分类器运行](https://code.claude.com/docs/zh-CN/approvals-classifiers.md#what-a-classifier-run-can-read-and-change)加载的内容也更少。
 
-云端会话从您仓库的全新克隆开始。您提交到仓库的任何内容都可用。您只在自己机器上安装或配置的任何内容在会话中都不可用。您组织的策略通过[服务器托管设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)单独到达。
+云端会话从您仓库的全新克隆开始。您组织的策略通过[服务器托管设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)单独到达。
 
 | | 在云端会话中可用 | 原因 |
 | :- | :- | :- |

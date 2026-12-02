@@ -167,7 +167,7 @@ Claude Code 以 300ms 对更新进行防抖，因此快速更改会批处理在�
 
 为避免某一行被截断并显示 `…`，请使其宽度至少比终端窄四列。这四列为 Claude Code 在两侧添加的间距留出空间。
 
-以下 Bash 示例计算输出的最大宽度：
+以下 Bash 示例从终端宽度中减去这四列：
 
 ```bash theme={null}
 max_width=$((COLUMNS - 4))

@@ -114,7 +114,7 @@ Enterprise 管理员可以限制哪些权限模式可用。有关详细信息，
 
 ### 预览您的应用
 
-Claude 可以启动开发服务器并在浏览器窗格中打开它以验证其更改。这适用于前端 Web 应用以及后端服务器：Claude 可以测试 API 端点、查看服务器日志，并迭代它发现的问题。在大多数情况下，Claude 在编辑项目文件后自动启动服务器。您也可以随时要求 Claude 进行预览。默认情况下，Claude [自动验证](#auto-verify-changes)每次编辑后的更改。
+Claude 可以启动开发服务器并在浏览器窗格中打开它以验证其更改。这适用于前端 Web 应用以及后端服务器：Claude 可以测试 API 端点、查看服务器日志，并迭代它发现的问题。您可以随时要求 Claude 进行预览。
 
 在本地会话中，点击聊天中的 HTML、PDF 或视频路径，即可在浏览器窗格中打开它。在 SSH 或 WSL 会话中，您可以[预览 HTML 文件](#preview-html-files-in-ssh-and-wsl-sessions)。
 
@@ -301,7 +301,7 @@ Code 选项卡围绕可以以任何布局排列的窗格构建：聊天、diff�
 
 默认情况下，您在文件窗格中的编辑会自动保存，因此窗格中不显示 **Save** 按钮。要自行保存编辑，请在窗格的 **⋮** 菜单中取消勾选 **Auto save**。关闭 **Auto save** 后，更改文件后点击 **Save** 来写入您的编辑，或点击 **Cancel** 来撤销编辑。
 
-如果窗格警告文件已在磁盘上更改，请点击 **Override** 用您的编辑覆盖磁盘上的版本，或点击 **Discard** 放弃您的编辑。
+如果窗格警告文件已在磁盘上更改，请在该警告中选择是用您的编辑覆盖该版本，还是放弃您的编辑。
 
 ### 在其他应用中打开文件
 
@@ -462,6 +462,29 @@ Claude 首次需要使用某个应用时，您的会话中会出现一个权限�
 
 在分屏视图中，您最后打开或点击的窗格具有焦点，另一个窗格会变暗。要更改某个窗格显示的会话，请在该窗格中点击使其获得焦点，然后点击侧边栏中的会话。要将具有焦点的会话移出分屏视图，请在 macOS 上按 **Cmd+Ctrl+W** 或在 Windows 上按 **Ctrl+Alt+W**。
 
+#### 请 Claude 打开另一个会话
+
+在本地会话中，您可以请 Claude 在分屏视图中显示另一个本地或 SSH 会话。例如，输入"Open auth-fix in split view."。需要 Claude Desktop v8.23656.0 或更高版本。
+
+您会先看到一张批准卡片，但从此会话启动的会话，或此会话处于某些[权限模式](#choose-a-permission-mode)时除外：
+
+* **从此会话启动的会话**，例如[建议的任务](#start-a-task-that-claude-suggests)：通常不会出现卡片，除非此会话处于 Plan 模式。
+* **其他会话**：当此会话处于 Auto 或 Bypass permissions 模式时，Claude 通常会在不显示卡片的情况下打开该会话。在某些情况下您仍会看到卡片，例如此会话处于 Auto 模式而另一个会话处于 Bypass permissions 模式时。
+
+在您自行打开会话时会恢复的工作，在 Claude 打开该会话时也会恢复，并以该会话的权限模式运行。例如，因退出 Desktop 而中断的轮次。
+
+要阻止本地会话中的 Claude 在屏幕上打开会话，请将以下[拒绝规则](https://code.claude.com/docs/zh-CN/permissions.md#manage-permissions)添加到 `~/.claude/settings.json` 或您组织的[托管设置](#managed-settings)中：
+
+```json theme={null}
+{
+  "permissions": {
+    "deny": ["mcp__ccd_window__open_session_in"]
+  }
+}
+```
+
+如果您的组织设置了 [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/zh-CN/settings-reference#allowmanagedpermissionrulesonly)，请让管理员将该规则添加到托管设置中。
+
 #### 在独立的 worktree 中运行会话
 
 在作为 Git 仓库的项目中，请在开始会话之前启用 **Worktree**，以便在其专属的 [Git worktree](https://code.claude.com/docs/zh-CN/worktrees.md)（项目的一个隔离副本）中运行该会话。默认情况下，**Worktree** 处于关闭状态，Claude 直接在项目文件夹本身中工作。在[当前布局](#check-which-layout-you-have)中，请在[提示词输入框下方的一行](#start-a-session)中启用 **Worktree**。
@@ -492,17 +515,18 @@ Worktree 默认存储在 `<project-root>/.claude/worktrees/` 中。要改为将�
 
 ### 存档会话
 
-在存档 worktree 中有未提交更改的会话之前，请参阅[存档会话时保留未提交的更改](#keep-uncommitted-changes-when-a-session-is-archived)。要存档会话，请将鼠标悬停在侧边栏中的该会话上，打开其菜单，然后选择 **Archive**。该会话会移至您的[已存档会话](#organize-and-find-sessions)。
+在存档带有 worktree 的会话之前，请参阅[存档会话时保留未提交的更改](#keep-uncommitted-changes-when-a-session-is-archived)。要存档会话，请将鼠标悬停在侧边栏中的该会话上，打开其菜单，然后选择 **Archive**。该会话会移至您的[已存档会话](#organize-and-find-sessions)。
 
 要让会话在其 Pull Request 合并或关闭时自动存档，请在 **Settings > Code** 或 **Settings > Claude Code** 中打开 **Auto-archive after PR merge or close**。云端会话和仍在运行的会话不会自动存档。
 
 #### 存档会话时保留未提交的更改
 
-会话被存档时，该会话 worktree 中未提交的更改可能会丢失，因此请先提交您想保留的内容：
+会话被存档时，该会话 worktree 中的工作可能会丢失，因此请先保存您想保留的内容：
 
-* **如果 Desktop 询问这些更改**：选择 **Archive anyway** 以丢弃它们，或取消并提交它们
+* **如果您需要被 Git 忽略的文件（例如 `.env`）**：请在会话被存档之前将它们复制到 worktree 之外的文件夹中。它们不算作更改，因此 Desktop 可能会删除该 worktree
+* **如果 Desktop 询问未提交的更改**：选择 **Archive anyway** 以丢弃它们，或取消并提交它们
 * **如果更改仅为未跟踪的文件**：请在 Claude 于该会话中创建的 Pull Request 合并之前，提交您想保留的文件，因为届时 Desktop 可能会在不询问的情况下删除它们
-* **其他任何情况**：worktree 及其更改会保留在磁盘上。对于本地会话，Desktop 会在会话被存档或您最后一次打开它（以较晚者为准）约 30 天后将两者一并删除。要保留这些更改，请从 [**Archived** 选项卡](#organize-and-find-sessions)打开该会话并选择 **Unarchive**
+* **存在未提交更改的其他任何情况**：worktree 及其更改会保留在磁盘上。对于本地会话，Desktop 会在会话被存档或您最后一次打开它（以较晚者为准）约 30 天后将两者一并删除。要保留这些更改，请从 [**Archived** 选项卡](#organize-and-find-sessions)打开该会话并选择 **Unarchive**
 
 ### 整理和查找会话
 
@@ -553,14 +577,15 @@ Claude Code 在跨会话时应用三项安全行为：
 
 ### 启动 Claude 建议的任务
 
-当 Claude 注意到当前任务之外值得修复的问题时，会将该工作作为任务提出建议。在[当前布局](#check-which-layout-you-have)的本地和 SSH 会话中，该建议是聊天中的一张卡片，其按钮可以启动该任务，或将其保留在此会话中：
+当 Claude 注意到您当前工作之外值得修复的问题时，会在聊天中建议该工作。如果您希望完成这项工作，可以选择在单独的会话中运行它，还是在此会话中运行。
 
-* **Start**：在另一个会话中启动该任务。默认情况下，该任务在当前会话的环境中运行。随后卡片会显示已启动会话的状态，[侧边栏](#work-in-parallel-with-sessions)会在当前会话下方列出已启动的会话。
-* **Do it here**：将该任务作为消息发送到当前会话
-* **Options**：在点击 **Start** 之前，查看或更改环境、模型、[worktree](#run-a-session-in-its-own-worktree) 和权限等设置
-* **Start all**：当卡片列出多个任务时，在各自的会话中启动每个任务，无需等待一个任务完成后再启动下一个
+在[当前布局](#check-which-layout-you-have)的本地、SSH 和云端会话中，从建议中启动该工作：
 
-在云端会话中，以及在早期布局的本地和 SSH 会话中，该建议是一张 **Suggested task** 卡片。要按卡片主按钮所示的方式启动任务（例如 **Send to cloud** 或 **Start with worktree**），请点击该按钮。点击主按钮旁边的下拉箭头可查看启动任务的其他方式，包括 **Do it here**。
+* **在单独的会话中运行**：点击 **Start session** 按钮。要更改环境、模型、[worktree](#run-a-session-in-its-own-worktree) 或权限，请先点击 **Options** 按钮。从本地或 SSH 会话启动时，新会话默认使用此会话的环境，并显示在[侧边栏](#work-in-parallel-with-sessions)中此会话的下方。
+* **并行运行多个任务**：当 Claude 同时建议多个任务时，点击 **Start all** 按钮，为每个任务分配各自的会话。
+* **在此会话中处理**：点击 **Do it here** 按钮，将该工作作为消息发送给 Claude。
+
+在早期布局中，点击 **Suggested task** 卡片上的主按钮（例如 **Send to cloud** 或 **Start with worktree**），即可按按钮标签所示的位置运行该工作。如需其他选项（包括 **Do it here**），请点击该按钮旁边的下拉箭头。
 
 ### 在云端运行长时间运行的任务
 
@@ -721,7 +746,7 @@ Claude 自动检测你的开发服务器设置并将配置存储在启动会话�
 }
 ```
 
-禁用时，预览工具仍然可用，你可以随时要求 Claude 验证。自动验证使其在每次编辑后自动进行。
+禁用时，预览工具仍然可用，您可以随时要求 Claude 进行验证。
 
 #### 配置字段
 
@@ -1381,7 +1406,7 @@ Windows 远程计算机的测试少于 Linux 远程计算机。在依赖它之�
 
 在 Windows 远程计算机上，预计会有以下限制（包括但不限于）：
 
-* **终端**：在文件夹为 Windows 路径（例如 `C:/projects/app`）的会话中，[终端](#run-commands-in-the-terminal)不会打开
+* **终端**：如果在文件夹为 Windows 路径（例如 `C:/projects/app`）的会话中[终端](#run-commands-in-the-terminal)无法打开，请让 Claude 运行您的命令，或在您自己的终端中使用 `ssh`
 * **沙箱**：Claude Code 在那里以原生 Windows 方式运行，在此环境下它运行命令时不使用沙箱。请参阅[沙箱在何处运行](https://code.claude.com/docs/zh-CN/sandboxing.md)。
 * **插件**：如果插件包含 Windows 无法存储的文件或文件夹名称（例如含有 `:` 的名称），Desktop 不会复制该插件。会话会列出 Desktop 遗漏的插件。
 * **断开连接时的 MCP 服务器**：要[在 Desktop 断开连接时](#limits-while-desktop-is-disconnected)使用您计算机的 `claude_desktop_config.json` 中的 MCP 服务器，请使用 Claude Desktop v6.6395.0 或更高版本[通过 OpenSSH 客户端连接](#use-your-ssh-configuration)。否则，在任务使用这些服务器时，请保持 Desktop 连接。
@@ -1619,7 +1644,7 @@ Desktop 通过用户的 SSH 连接，经由 `~/.claude/remote/run/` 下辅助程
 
 要结束单个会话的 Claude Code 进程，请在 Desktop 连接到远程机器时，在 Desktop 中[归档该会话](#archive-a-session)。该进程在其任务完成后以及您退出 Desktop 后都会继续运行。
 
-在归档 worktree 中有未提交更改的会话之前，请参阅[在会话被归档时保留未提交的更改](#keep-uncommitted-changes-when-a-session-is-archived)。
+在归档带有 worktree 的会话之前，请参阅[在会话归档时保留未提交的更改](#keep-uncommitted-changes-when-a-session-is-archived)。
 
 ##### 查看进程以哪个用户身份运行
 
@@ -1716,9 +1741,9 @@ Desktop 不会将您的 `~/.claude/skills/` 文件夹，或 `~/.claude/settings.
 
 #### 在 SSH 会话中不运行的插件 hook
 
-Desktop 在将插件副本放到远程机器上时，并不总会一并发送插件的 [hook](https://code.claude.com/docs/zh-CN/hooks.md)，而被省略的 hook 不会运行。当您的计算机或远程机器运行 Windows 时，Desktop 会省略它们。当两者都运行 macOS 或 Linux 时，您也可能得不到它们：
+当 Desktop 将插件复制到远程机器时，有时会省略该插件的 [hook](https://code.claude.com/docs/zh-CN/hooks.md)，这些 hook 就不会运行。当您的计算机或远程机器运行 Windows 时，Desktop 会省略它们。当两者都运行 macOS 或 Linux 时，您也可能得不到它们：
 
-* **使用 Claude 账户时**：Anthropic 仅为部分用户的账户启用了发送 hook 的功能，而您无法查询是哪些账户，因此不要依赖它们作为防护措施。
+* **使用 Claude 账户时**：Desktop 只为部分账户发送 hook，而您无法查询是哪些账户，因此不要依赖它们作为防护措施。
 * **使用[第三方提供商](https://code.claude.com/docs/zh-CN/third-party-integrations.md)时**：关于 Desktop 何时发送它们，请参阅 [Plugin hooks on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions#plugin-hooks-on-the-remote-host)。
 
 会话中出现插件“runs without its hooks”的消息即可确认 Desktop 省略了它们，但并非每个会话都会显示该消息。如果消息显示的是某个 hook“gave no usable answer”，请直接跳到[修复未给出可用答复的 hook](#fix-a-hook-that-gave-no-usable-answer)。
@@ -1727,11 +1752,11 @@ Desktop 在将插件副本放到远程机器上时，并不总会一并发送插
 
 * **消息提示在远程机器上安装插件**：请参阅[在远程机器上安装插件](#install-a-plugin-on-the-remote-machine)
 * **“runs without its hooks”消息指明了某个步骤**：执行该步骤，然后启动一个新会话。如果该步骤是询问您的管理员，请将本节其余内容交给他们处理。
-* **该消息未指明步骤或再次出现，或者 hook 未运行且会话未显示任何消息**：在远程机器上定义该 hook
+* **该消息再次出现，或出现其他任何情况**：在远程机器上定义该 hook
 
 ##### 在远程机器上定义插件的 hook
 
-若要让插件的 hook 在 SSH 会话中运行（无论 Desktop 是否发送它），请在远程机器上的[设置](https://code.claude.com/docs/zh-CN/hooks.md#hook-locations)中定义相同的 hook。请在用户连接的每台机器上执行此操作。
+若要让插件的 hook 在 SSH 会话中运行（无论 Desktop 是否发送它），请在用户连接的每台远程机器上的[设置](https://code.claude.com/docs/zh-CN/hooks.md#hook-locations)中定义相同的 hook。
 
 **1. 复制 hook 的脚本**
 
@@ -1758,7 +1783,7 @@ Desktop 在将插件副本放到远程机器上时，并不总会一并发送插
 将防护措施放在托管设置中，将供您自己使用的 hook 放在您的用户设置中：
 
 * **防护措施**：将该 hook 添加到该机器上的[托管设置文件或策略](https://code.claude.com/docs/zh-CN/managed-settings.md#where-each-mechanism-stores-the-policy)中，并确保该 hook 适用的每个人都能读取该文件。不要将该 hook 放入[服务器托管设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)中，因为这些设置还会下发到用户登录您组织的其他计算机上，而那些计算机上没有它的脚本。
-* **供您自己使用**：将该 hook 添加到远程机器上的 `~/.claude/settings.json` 中。如果您的组织限制了 hook，例如通过 [`allowManagedHooksOnly`](https://code.claude.com/docs/zh-CN/settings-reference#allowmanagedhooksonly) 和 [`strictPluginOnlyCustomization.hooks`](https://code.claude.com/docs/zh-CN/settings-reference#strictpluginonlycustomization-hooks)，请改为让管理员将其添加到托管设置中。无论该限制设置在何处（您的计算机上、远程机器上或[服务器托管设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)中），都请询问管理员。
+* **供您自己使用**：将该 hook 添加到远程机器上的 `~/.claude/settings.json` 中。如果您的组织限制了 hook，例如通过 [`allowManagedHooksOnly`](https://code.claude.com/docs/zh-CN/settings-reference#allowmanagedhooksonly) 和 [`strictPluginOnlyCustomization.hooks`](https://code.claude.com/docs/zh-CN/settings-reference#strictpluginonlycustomization-hooks)，请让管理员改为将其添加到托管设置中。
 
 例如，假设插件的 `hooks/hooks.json` 在每个 Bash 命令之前运行 `"${CLAUDE_PLUGIN_ROOT}/scripts/guard.sh"`，并且您已将插件的 `scripts` 文件夹复制到 `/opt/claude-hooks/`。
 
@@ -1802,13 +1827,13 @@ Desktop 在将插件副本放到远程机器上时，并不总会一并发送插
 2. 尝试一个新 hook 会阻止或更改的无害操作，以及一个它不会干预的操作
 3. 检查两个结果，并检查该文件是否存在
 
-测试通过后，撤销对脚本的更改并删除该文件。如果新 hook 没有起作用，请再次检查前两个步骤中的变量、权限和程序。关于 Claude Code 何时会跳过托管设置文件，请参阅 [Claude Code 如何组合托管来源](https://code.claude.com/docs/zh-CN/managed-settings.md#how-claude-code-combines-managed-sources)。关于其他原因，请参阅 [Hook 未触发](https://code.claude.com/docs/zh-CN/hooks-guide.md#hook-not-firing)。
+测试通过后，撤销对脚本的更改并删除该文件。如果新 hook 没有起作用，请重新检查前两步中的变量、权限和程序。关于其他原因，请参阅 [Hook not firing](https://code.claude.com/docs/zh-CN/hooks-guide.md#hook-not-firing)。
 
 如果您之后开始下发服务器托管设置或针对 Claude Code 的 MDM 策略，请重新执行上一步并再次测试该 hook。
 
 **5. 在 hook 失败时阻止操作**
 
-对于防护措施，请在新 hook 中的 `"command"` 旁边添加 `"onFailure": "block"`，这样当 hook 本身失败时，Claude Code 会阻止该操作。请仅在测试通过后再添加它，因为有了它之后，损坏的 hook 也会阻止操作。若要测试该设置，请按照[在 hook 失败时阻止操作](https://code.claude.com/docs/zh-CN/hooks.md#block-the-action-when-a-hook-fails)操作。
+对于防护措施，测试通过后，请在 `"command"` 旁边添加 `"onFailure": "block"`，这样当 hook 本身失败时，Claude Code 会阻止该操作。然后[测试该设置](https://code.claude.com/docs/zh-CN/hooks.md#block-the-action-when-a-hook-fails)。
 
 如果 Desktop 也发送了插件的 hook，两个副本都可能运行。如果您看到某个非防护措施的 hook 起作用了两次，请移除设置中的副本。
 
@@ -1823,6 +1848,15 @@ Desktop 在将插件副本放到远程机器上时，并不总会一并发送插
 如果会话显示 `A hook of the "<plugin>" plugin gave no usable answer, so it didn't check this action`，说明该 hook 在远程机器上失败了。请检查 hook 命令调用的程序（例如 `python3` 或 `jq`）是否已安装在该机器上。关于其他原因，请参阅[输出中的 hook 错误](https://code.claude.com/docs/zh-CN/hooks-guide.md#hook-error-in-output)。
 
 若要在 hook 失败时阻止操作，请在该 hook 上设置 [`onFailure: "block"`](https://code.claude.com/docs/zh-CN/hooks#block-the-action-when-a-hook-fails)。
+
+#### 限制 SSH 会话中的 hook
+
+若要限制在 SSH 会话中运行的 hook，请在远程机器（而不是您的计算机）上的[托管设置](#managed-settings)中将以下其中一个键设置为 `true`：
+
+* **[`allowManagedHooksOnly`](https://code.claude.com/docs/zh-CN/settings-reference#allowmanagedhooksonly)**：只有[您的组织部署的 hook](https://code.claude.com/docs/zh-CN/settings-reference.md#what-runs-under-allowmanagedhooksonly) 会运行。Desktop 复制的插件中的 hook 不会运行
+* **[`disableAllHooks`](https://code.claude.com/docs/zh-CN/settings-reference#disableallhooks)**：禁用所有已配置的 hook，包括托管 hook
+
+在之前没有托管设置的机器上，还需将 [`parentSettingsBehavior`](https://code.claude.com/docs/zh-CN/settings-reference#parentsettingsbehavior) 设置为 `"merge"`。如果您下发了服务器托管设置或针对 Claude Code 的 MDM 策略，请参阅[检查托管设置如何组合](#define-a-plugins-hook-on-the-remote-machine)。然后启动新会话，并检查被该键禁用的 hook 是否不再运行。
 
 #### 通过链接打开 SSH 会话
 
@@ -2452,8 +2486,6 @@ claude.app
 ```text theme={null}
 anthropic.com
 api.anthropic.com
-a-api.anthropic.com
-a-cdn.anthropic.com
 s-cdn.anthropic.com
 assets-proxy.anthropic.com
 claude.ai
@@ -2468,6 +2500,8 @@ sso.claude.com
 *.claudeusercontent.com
 *.claudemcpcontent.com
 ```
+
+无论使用哪个列表，还需允许 `hcaptcha.com` 和 `*.hcaptcha.com`，用于登录时的 [hCaptcha](https://www.hcaptcha.com) 检查。如果您阻止 hCaptcha 主机，登录可能会失败，并显示 "couldn't verify your browser" 消息。
 
 如果您的组织为 Claude 启用了[IP 允许列表](https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting)，请通过与 `claude.ai` 和 `api.anthropic.com` 相同的代理出口路由 `bridge.claudeusercontent.com`。如果您无法以这种方式路由它，请将您的代理用于该主机的出口地址添加到您的组织的 IP 允许列表，但仅当该地址专用于您的组织时：共享代理出口范围也允许代理供应商的其他客户。
 
@@ -2495,6 +2529,23 @@ Desktop 可以通过企业部署工具分发：
 有关需要在防火墙中加入允许列表的域，请参阅上面的[网络访问要求](#network-access-requirements)。有关代理设置、自定义证书颁发机构和 LLM 网关，请参阅[网络配置](https://code.claude.com/docs/zh-CN/network-config.md)。
 
 有关完整的企业配置参考，请参阅[企业配置指南](https://support.claude.com/en/articles/12622667-enterprise-configuration)。
+
+#### 在 Windows 虚拟桌面 (VDI) 上运行 Code 选项卡
+
+Code 选项卡中的[本地、云端和 SSH 会话](#environment-configuration)在 Windows 虚拟桌面上不需要嵌套虚拟化。[Cowork](https://claude.com/docs/cowork/overview) 和 [WSL 会话](https://code.claude.com/docs/zh-CN/desktop-wsl.md)需要嵌套虚拟化，以运行各自在虚拟桌面内使用的虚拟机。您无需嵌套虚拟化即可安装和启动 Desktop。
+
+要部署 Desktop，请将其添加到您的基础镜像中，并持久保存其数据：
+
+* **基础镜像**：使用管理员权限运行[预配命令](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows)，将 MSIX 包添加到镜像中
+* **用户数据**：在非持久性虚拟桌面上，持久保存每个用户的 Windows 配置文件。如果您使用漫游配置文件，请添加配置文件容器或其他可持久保存 `%LOCALAPPDATA%` 的工具，因为漫游配置文件默认会排除该文件夹。请确保您的工具持久保存 `%LOCALAPPDATA%` 下的所有这些文件夹：`Claude-Data`、`Claude-3p` 和 `Packages\Claude_pzs8sxrjxfjjc`。如果您使用 FSLogix，请检查[它保留的内容](https://claude.com/docs/third-party/claude-desktop/data-storage#virtual-desktops)。
+
+如果没有这些文件夹，用户每次登录 Windows 时都会丢失 Desktop 的数据。例如，他们需要重新登录其 Claude 帐户，会丢失本地和 SSH 会话列表，并需要重新添加自己的 SSH 连接。Desktop 也无法[重新加入](#reopen-a-session-after-you-quit-desktop)仍在远程机器上运行的任务。
+
+要在远程机器上而不是在虚拟桌面上运行 Code 选项卡会话，请[关闭本地会话并分发 SSH 连接](#turn-off-local-sessions-and-distribute-ssh-connections)。
+
+> [!NOTE]
+>
+> 有关 Cowork 在没有嵌套虚拟化时显示的内容，请参阅[为 Windows 部署 Claude Desktop](https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows)。
 
 ## 来自 CLI？
 
@@ -2668,6 +2719,56 @@ Desktop 应用会将 `claude_desktop_config.json` 中的 MCP 服务器加载到�
 ### MCP servers 在 Windows 上不工作
 
 如果 MCP server 切换不响应或服务器在 Windows 上连接失败，检查服务器在你的设置中是否正确配置，重启应用，验证服务器进程在任务管理器中运行，并查看服务器日志以获取连接错误。
+
+### 在 SSH 主机上登录 MCP 服务器
+
+当 MCP 服务器在 Linux 远程机器上等待浏览器登录时，请在您的计算机上打开其登录链接，然后将结果传回远程机器。
+
+如果 SSH 会话中有一行显示某个服务器在远程机器上 `didn’t start in time on`，请检查是否为此原因。在输入框中输入 `/mcp`，在 **MCP servers** 对话框中选择该服务器，然后选择 **View details**。如果服务器输出中出现 `Authentication required. Waiting for authorization...` 或 `Another instance is running the sign-in for this server` 之类的行，即可确认是此原因。
+
+#### 从终端完成 `mcp-remote` 登录
+
+如果远程机器运行 Linux，并且您计算机上 `claude_desktop_config.json` 中该服务器的条目运行 [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) 且没有 `env` 块，例如 `npx mcp-remote https://mcp.example.com/mcp`，请按照以下步骤操作：
+
+**1. 停止等待同一登录的进程**
+
+在远程机器上的终端中，列出您的 `mcp-remote` 进程：
+
+```bash theme={null}
+pgrep -u "$(id -un)" -af '^[^ ]*node [^ ]*/mcp-remote '
+```
+
+如果该命令没有输出任何内容，请转到下一步。对于每一行包含您服务器 URL 的输出，运行 `kill <pid>`，其中 `<pid>` 是该行开头的进程 ID。如果该机器上您用户账户下的另一个会话使用同一服务器，该服务器在那个会话中会停止，直到 [Claude Code 再次启动它](https://code.claude.com/docs/zh-CN/mcp.md#stdio-servers-that-exit-or-fail-to-start)。
+
+如果您让其中某个进程继续运行，下一步中的命令可能会输出 `Another instance is running the sign-in for this server`，而不显示登录链接。
+
+**2. 运行服务器的命令**
+
+在同一终端中，运行服务器条目中的命令和参数，并保持该命令运行：
+
+```bash theme={null}
+npx mcp-remote https://mcp.example.com/mcp
+```
+
+该命令会在 `Please authorize this client by visiting:` 下方输出登录链接。
+
+**3. 在您的计算机上批准登录**
+
+在您计算机上的浏览器中打开该链接并批准登录。随后浏览器会跳转到以 `http://localhost:` 开头的地址，该页面可能无法加载。从地址栏复制完整地址。
+
+**4. 将地址发送到远程机器**
+
+在远程机器上的第二个终端中，运行此命令，粘贴您复制的地址，然后按 **Enter**：
+
+```bash theme={null}
+read -r url && printf 'url = "%s"\n' "$url" | curl --noproxy localhost -K -
+```
+
+输出中包含 `Authorization successful!`，第一个终端会输出 `Connected to remote server`。
+
+**5. 在 Desktop 中重新连接服务器**
+
+在第一个终端中按 `Ctrl+C` 停止 `mcp-remote`，它已将登录信息保存在远程机器上的 `~/.mcp-auth` 下。然后再次在输入框中输入 `/mcp`，并在该服务器所在行中选择 **Reconnect**。服务器连接成功后，该按钮的位置会显示一个对勾。
 
 ### SSH host key verification failed
 

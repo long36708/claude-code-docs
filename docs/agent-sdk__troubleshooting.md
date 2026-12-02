@@ -78,8 +78,8 @@ SDK 在已解析的路径处找到了一个文件，但无法启动它。Python 
 | 消息 | SDK | 它告诉您什么 |
 | - | - | - |
 | `Failed to start Claude Code: <detail>` | Python | 消息的其余部分是操作系统自己的错误 |
-| `Claude Code executable at <path> exists but failed to launch` | TypeScript | 配置路径处的脚本无法运行 |
-| `Claude Code native binary at <path> exists but failed to launch` | TypeScript | 二进制文件无法运行，消息后附加了 libc 建议 |
+| `Claude Code executable at <path> exists but failed to launch` | TypeScript | 配置路径处的脚本无法运行，或 [`cwd`](https://code.claude.com/docs/zh-CN/agent-sdk/typescript#options) 目录不存在 |
+| `Claude Code native binary at <path> exists but failed to launch` | TypeScript | 二进制文件无法运行（消息后附加了 libc 建议），或 `cwd` 目录不存在 |
 | `Failed to spawn Claude Code process: <detail>` | TypeScript | 任何其他启动失败 |
 
 在两个 SDK 中，通常的原因是已解析的路径指向无法运行的内容，例如文本文件、目录或没有执行权限的文件。将原生二进制消息的 libc 建议作为一个可能的原因来阅读。
@@ -87,6 +87,7 @@ SDK 在已解析的路径处找到了一个文件，但无法启动它。Python 
 要在任一 SDK 中修复它：
 
 * 确认配置的路径指向 `claude` 可执行文件本身，并且该文件具有执行权限。
+* 在 TypeScript 中，检查您在 `cwd` 选项中设置的目录是否存在。
 * 如果您不需要自定义路径，请在 Python 中删除 `cli_path` 或在 TypeScript 中删除 `pathToClaudeCodeExecutable`，以便 SDK 自己找到 CLI，优先使用其捆绑的副本。
 * 当失败的二进制文件是容器镜像中 SDK 的捆绑副本时，在镜像构建期间重新安装 SDK，以便捆绑的二进制文件与容器的平台匹配，或为其运行的架构重建镜像。通常的原因是与容器架构或 libc 不匹配的二进制文件，或在镜像构建中失去执行权限的二进制文件。
 

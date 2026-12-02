@@ -341,12 +341,12 @@ use a subagent to review the rate limiter diff against SPEC.md, check every requ
 }
 ```
 
-保存之后，询问 Claude `.env` 中有什么将会失败，无论是通过 `Read` 工具还是通过 `cat .env`。
+要检验这些 `deny` 规则，请让 Claude 使用 `Read` 工具打开 `.env`。Claude Code 会阻止该调用。
 
 规则匹配的是工具调用，而不是意图，因此值得了解其边界在哪里：
 
-* `Read` 规则*确实*能拦截 `cat .env`，因为 Claude Code 能识别[常见的文件读取命令](https://code.claude.com/docs/zh-CN/permissions.md#read-and-edit)。
-* 它无法拦截打开该文件的脚本。
+* Claude Code 还会将 `Read` 规则应用于[某些 Bash 命令](https://code.claude.com/docs/zh-CN/permissions.md#what-read-and-edit-rules-cover)，例如 `cat .env`。
+* 该规则不适用于打开该文件的脚本。
 * 针对某个域名的 `WebFetch` 拒绝规则对指向同一域名的 `curl` 不起作用，除非启用了沙箱。
 
 要对文件系统或网络访问进行操作系统级的限制，请在会话中使用 `/sandbox` 启用[沙箱](https://code.claude.com/docs/zh-CN/sandboxing.md)。它会在 macOS、Linux 和 WSL2 上限制 Claude 的 shell 命令，并且还会[采纳您的 `Read` 拒绝规则和 `WebFetch(domain:...)` 规则](https://code.claude.com/docs/zh-CN/sandboxing#permission-rules)，因此对于任何与安全相关的事项，您需要两者兼用。
@@ -487,7 +487,7 @@ and report only the gaps that affect correctness. Skip style.
 
 ### 控制成本和上下文
 
-由于大多数当前模型拥有 1M token 的窗口，并且在接近上限时进行压缩，您很少会用完上下文。不过，您仍然可能为不需要的上下文*付费*。每个请求都会发送整个对话，因此一个累积了三个无关任务的会话，在处理第四个任务的每个轮次时都会重新读取前三个。在[缓存有效期间会有折扣](https://code.claude.com/docs/zh-CN/costs.md#why-usage-climbs-in-a-long-session)，而缓存过期后则按全价计费。
+由于大多数当前模型拥有 1M token 的窗口，并且会在窗口填满之前进行[自动压缩](https://code.claude.com/docs/zh-CN/model-config.md#default-auto-compact-thresholds)，您很少会用完上下文。不过，您仍然可能为不需要的上下文*付费*。每个请求都会发送整个对话，因此一个累积了三个无关任务的会话，在处理第四个任务的每个轮次时都会重新读取前三个。在[缓存有效期间会有折扣](https://code.claude.com/docs/zh-CN/costs.md#why-usage-climbs-in-a-long-session)，而缓存过期后则按全价计费。
 
 [`/usage`](https://code.claude.com/docs/zh-CN/costs) 是首先要查看的地方。在 Pro、Max、Ultra、Team 和 Enterprise 上，它会按 skill、子代理、插件和 MCP 服务器细分您的用量。当长上下文或频繁缓存未命中等模式之一超过您用量的 10% 时，它也会标记出来。常见的解决方法有：
 
