@@ -111,7 +111,7 @@ Worktree 是一个新的检出，因此请在那里初始化您的开发环境�
 
 同样的强制措施也适用于 Claude 从隔离会话中生成的每个子代理。无论会话是交互式的还是在[后台](https://code.claude.com/docs/zh-CN/agent-view.md#how-file-edits-are-isolated)启动的，这些措施都适用。[在自己的 worktree 中运行的子代理](#isolate-subagents-with-worktrees)也会执行相同的检查。
 
-Claude Code 应用四个检查：
+Claude Code 应用以下检查：
 
 * **文件编辑**：Claude Code 阻止针对主检出中的路径的 `Edit`、`Write` 或 `NotebookEdit`。要更改主检出中的文件，请自行编辑，或在那里启动交互式会话。
 * **命令工作目录**：Claude Code 阻止其工作目录解析为主检出的 Bash、PowerShell 或 Monitor 命令，或其工作目录它无法验证保持在其外的命令。
@@ -358,7 +358,7 @@ Claude Code 在创建 worktree 时跳过存储库自己的过滤驱动程序，�
 
 要获取真实文件，请在 worktree 内运行 `git lfs pull`。
 
-如果 worktree 创建因以下错误之一而失败，请将错误与其修复匹配：
+worktree 创建可能因以下错误而失败，每个错误都有各自的修复方法：
 
 * **`Could not read the repository git config to neutralize filter drivers`**：Claude Code 无法读取存储库的 `.git/config`，例如因为其权限。修复它并重试。
 * **`The repository git config defines a filter driver whose name cannot be neutralized (contains "=" or a newline)`**：在 `.git/config` 中重命名或删除该过滤驱动程序并重试。

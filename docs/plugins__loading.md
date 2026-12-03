@@ -247,7 +247,7 @@ Claude Code 在一个插件根目录下保存插件文件和状态记录，该�
 
 Claude Code 根据插件的来源，从您保存它们的位置就地加载某些插件，并将其余的复制到缓存中：
 
-* **`--plugin-dir` 和技能目录插件**：目录就地加载，永远不会被复制。`--plugin-url` 存档或 `--plugin-dir` `.zip` 首先被提取到会话临时目录中
+* **`--plugin-dir` 和技能目录插件**：在您的机器上，目录就地加载。`--plugin-url` 存档或 `--plugin-dir` `.zip` 首先被提取到会话临时目录中
 * **您从本地路径添加的市场中的相对路径插件**：插件从市场文件夹内的其路径就地加载。您对源目录的编辑在下次会话启动或 `/reload-plugins` 时生效，您不需要增加版本。插件的 hook 进程以及 MCP 和 LSP 服务器接收指向源目录的 `CLAUDE_PLUGIN_ROOT`。有关其 Node.js 包依赖项，请参阅[依赖项安装何时运行](#when-the-dependency-install-runs)
 * **[链接模式](https://code.claude.com/docs/zh-CN/plugins/marketplace-reference.md#command-plugin-source)中的 `command` 源插件**：命令打印的目录通过缓存条目中的链接就地加载
 * **每个其他市场插件**：Claude Code 在安装时将插件复制到 `cache/<marketplace>/<plugin>/<version>/` 中，并从该副本加载。插件目录外的文件不会被复制，因此当复制的插件内的脚本读取插件根目录上方的路径（如 `../shared`）时，它找不到它们
@@ -430,7 +430,7 @@ Claude Code 在以下情况下跳过 `name@marketplace` 安装之前的刷新：
    * **已安装的市场插件**：无声替换。`claude plugin list` 仍然显示市场行为已启用，因为该行反映您的设置。仅当您使用 `--debug` 启动时 Claude Code 在 `~/.claude/debug/` 下写入的日志记录 `Plugin "<name>" from --plugin-dir overrides installed version`
    * **技能目录插件**：替换为 `/plugin` **Errors** 选项卡行，读取 `Not loaded — the name "<name>" is already taken by a session-only plugin (--plugin-dir / --plugin-url), which takes precedence`
 3. 已安装的市场插件。同名的技能目录插件获得相同的 `Not loaded` 行，命名已安装的插件
-4. 技能目录插件。在这两者之间，`~/.claude/skills/` 下的副本加载，项目的 `.claude/skills/` 副本被删除，带有一行说明哪个路径遮蔽了它
+4. skill 目录插件。在这两者之间，`~/.claude/skills/` 下的副本加载，项目的 `.claude/skills/` 副本不被加载，并带有一行说明哪个路径遮蔽了它
 5. [从 claude.ai 同步的](#synced-plugins)插件。当来自任何其他来源的已启用插件与其名称匹配时，Claude Code 加载该插件并报告同步副本未加载。要改为使用 claude.ai 副本，请禁用您自己的副本
 
 因为顺序比较清单名称，名为 `hello-plugin` 的 `--plugin-dir` 插件在该插件的清单也说 `"name": "hello-plugin"` 时替换 `hello@example-marketplace`。

@@ -8,7 +8,9 @@
 
 [`/ship`](https://code.claude.com/docs/zh-CN/ship-command) 是一个 Claude Code 命令，它会为您的更改打开一个 GitHub Pull Request，并让 Claude 对其进行审查。随后，Claude 会在您的会话中继续处理该 Pull Request。这项持续的工作称为监视（watch）。`/steward` 会对已经打开的 Pull Request 启动监视。
 
-在第一列中查找所发生的情况，或搜索 Claude Code 所打印消息中的文字：
+要查找 Claude Code 打印的消息，请在此页面中搜索其中的文字。
+
+下表列出了 `/ship` 和 `/steward` 的问题以及涵盖每个问题的章节：
 
 | 发生的情况 | 前往 |
 | :- | :- |
@@ -43,7 +45,7 @@
 
 ### /ship 或 /steward 打印了一条消息且未启动
 
-查找消息的开头文字：
+下表按开头文字列出了 `/ship` 或 `/steward` 在未启动时打印的消息，以及相应的处理方法：
 
 | 消息 | 处理方法 |
 | :- | :- |
@@ -130,7 +132,7 @@
 | :- | :- |
 | 在 GitHub 上，该分支没有 Pull Request，而 `/steward` 不会打开 Pull Request | 请参阅 [/ship 未提交或推送任何内容](#%2Fship-committed-or-pushed-nothing) |
 | 此会话中未检出该 Pull Request 的分支 | 检出该分支 |
-| 该 Pull Request 带有 [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward.md) 的某个标签，例如 `claude-pr-steward-watching` | 要接管，请按照 Claude 消息所述，移除该标签并拉取该分支 |
+| 该 Pull Request 带有 [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward.md) 的某个标签，例如 `claude-pr-steward-watching` | 要接管该 Pull Request，请[停止 PR Steward](https://code.claude.com/docs/zh-CN/pr-steward-pull-requests.md#start-or-stop-pr-steward-on-one-pull-request) 并拉取该分支 |
 
 ### 会话设置阻止了监视
 
@@ -170,7 +172,7 @@
 
 要重新启动监视，请输入该行给出的命令（如果有的话）。要检查监视是否仍在运行，请在 Claude 空闲时在 Claude Code 提示符处输入 [`/tasks`](https://code.claude.com/docs/zh-CN/ship-command#check-whether-a-watch-is-running)。
 
-查找该行中 "because" 之后的文字：
+下表中的每个原因都可能出现在 `Stopped watching` 行中的 "because" 之后：
 
 | 原因 | 发生的情况 |
 | :- | :- |
@@ -195,7 +197,7 @@
 
 ### 监视所依赖的文件已更改
 
-当有操作更改了 `gh`、`git` 或 `/steward` 所依赖的文件时，监视会结束。以下文件属于此类：
+当有操作更改了 `gh`、`git` 或 `/steward` 所依赖的文件时，监视会结束。请检查以下这类文件是否有更改：
 
 * **Git 的设置**：`git push -u`、`git branch -u` 和 `git remote add` 会更改它们。VS Code 等编辑器在打开仓库或您切换回仓库时，也可能会向 `.git/config` 添加设置
 * **`.claude/settings.local.json`**：当您对权限提示选择 "Yes, and don't ask again" 时，Claude Code 会写入此文件

@@ -993,7 +993,7 @@ Hook 已配置但从不执行。
 
 ### Hook 输出中的错误
 
-你在成绩单中看到类似"PreToolUse hook error: ..."的消息。
+您在会话记录中看到类似 `PreToolUse:Bash hook failed` 或 `PreToolUse:Bash hook error: ...` 的消息。
 
 * 你的脚本意外以非零代码退出。通过管道传递示例 JSON 来手动测试它：
   ```bash theme={null}
@@ -1069,10 +1069,10 @@ fi
 
 按 `Ctrl+O` 打开会话记录视图，查找 hook 的结果：
 
-* **成功**：您看不到任何内容，除非 hook 的 JSON 显示了某些内容，例如 `systemMessage` 或 Stop hook 反馈。
+* **成功**：在[会显示 `systemMessage` 的事件](https://code.claude.com/docs/zh-CN/hooks#json-output)上，查找您的 hook 返回的任何 `systemMessage` 文本。对于 `Stop` hook 的 `additionalContext` 字段，请查找 `Stop hook says` 行。
   * 要确认 hook 已运行，请检查其效果，例如被重新格式化的文件
 * **阻止错误**：在大多数事件上，您会看到随阻止一起返回的消息，例如 `Blocked: rm commands are not allowed`。在少数事件上，例如 `ConfigChange` 和 `Elicitation`，您不会看到消息。[退出码 2](https://code.claude.com/docs/zh-CN/hooks.md#exit-code-2) 介绍了该消息的来源。
-* **非阻止错误**：带有 `Failed with non-blocking status code:` 的 `<hook name> hook error` 通知表示您的 hook 没有阻止该操作。当 `Notification` 等事件上的命令 hook 失败时，您不会看到此通知。
+* **非阻止错误**：如果您看到 `PreToolUse:<tool> hook failed` 通知，其下方显示您的 hook 的 stderr，说明您的 hook 没有阻止该调用。在某些事件上（例如 `Notification`），命令 hook 失败时您不会看到通知。
 
 要查询 `PreToolUse` 等事件上退出码与 stdout 组合对应的结果，请参阅参考文档中的[退出码输出](https://code.claude.com/docs/zh-CN/hooks.md#exit-code-output)。对于具有自身退出码规则的事件（例如 `WorktreeCreate`），也请查看同一部分。
 

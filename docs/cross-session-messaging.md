@@ -280,7 +280,7 @@ Claude Code 会为每个启用了跨会话消息传递的会话绑定一个收�
 }
 ```
 
-设置此项后，Claude Code 在 Claude 的消息到达超出此机器的会话之前要求您的批准，即使在 `bypassPermissions` 模式中，它跳过普通权限提示。任何设置范围中的 `true` 适用，因此签入的项目文件可以打开要求但不关闭。Claude Code 不提示同一机器上的会话之间的消息。
+设置此项后，Claude 发往本机以外会话的消息在发出之前，Claude Code 都会请求您的批准，即使在会跳过普通权限提示的 `bypassPermissions` 模式下也是如此。任何设置作用域中的 `true` 都会生效，因此签入的项目文件可以开启此要求，但无法将其关闭。
 
 ### 关闭跨会话消息传递
 
@@ -312,7 +312,7 @@ Claude Code 会为每个启用了跨会话消息传递的会话绑定一个收�
 
   要停止会话接收它们，设置 [`crossSessionInbound`](#turn-off-cross-session-messaging) 为 `refuse`。
 
-* **超出此机器的会话**：Claude 从连接到远程控制的会话找到您的[网络上的 Claude Code](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md) 会话和您在其他机器上的会话，这需要 claude.ai 登录作为此会话的活跃身份验证和其他[远程控制要求](https://code.claude.com/docs/zh-CN/remote-control.md#requirements)。Claude 无法在 Amazon Bedrock、Claude Platform on AWS、Google Cloud 的 Agent Platform 和 Microsoft Foundry 上使用 API 密钥或找到这些会话。
+* **超出此机器的会话**：Claude 从连接到 Remote Control 的会话找到您的[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)和您在其他机器上的会话，这需要 claude.ai 登录作为此会话的活跃身份验证和其他 [Remote Control 要求](https://code.claude.com/docs/zh-CN/remote-control.md#requirements)。使用 API 密钥时，或在 Amazon Bedrock、Claude Platform on AWS、Google Cloud 的 Agent Platform 和 Microsoft Foundry 上，Claude 无法找到这些会话。
 
 要检查会话，输入 `/list-agents`，也可用作 `/peers`。结果将没有该功能的会话与更窄的东西阻止消息的会话分开，如缺少 `SendMessage` 工具或拒绝的发送：
 

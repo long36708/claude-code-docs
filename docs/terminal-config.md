@@ -219,7 +219,7 @@ Claude Code 会监视 `~/.claude/themes/`，并在添加或更改文件时重新
 > | `inactive` | 次要文本，例如提示、时间戳和禁用项 |
 > | `subtle` | 淡色边框、分隔线和符号 |
 > | `suggestion` | 自动补全建议以及选择器中的选中高亮 |
-> | `permission` | 对话框边框，包括权限提示和选择器 |
+> | `permission` | 权限提示边框 |
 > | `remember` | 记忆和 `CLAUDE.md` 指示器 |
 >
 > #### 状态颜色
@@ -240,7 +240,7 @@ Claude Code 会监视 `~/.claude/themes/`，并在添加或更改文件时重新
 > | Token | 控制内容 |
 > | :- | :- |
 > | `promptBorder` | 输入框边框 |
-> | `planMode` | 计划模式强调色、计划消息和计划模式对话框 |
+> | `planMode` | 计划模式强调色和计划消息 |
 > | `autoAccept` | 接受编辑模式强调色 |
 > | `bashBorder` | 输入 `!` shell 命令时的输入框边框 |
 > | `ide` | IDE 连接指示器 |

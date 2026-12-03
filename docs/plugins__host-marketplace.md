@@ -86,7 +86,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 
 ## 通过组织设置分发
 
-在 Team 或 Enterprise 计划上，你也可以通过 claude.ai 上的 [**组织设置 > 插件和技能**](https://claude.ai/admin-settings/skills?tab=inventory) 分发 marketplace，而不是在用户自己添加的地方托管它。组织同步通过你的组织在 claude.ai 上的 GitHub 或 GitLab 连接读取仓库，因此你的用户的 git 凭证不涉及。
+在 Team 或 Enterprise 计划上，您也可以通过 [**组织设置 > 插件和 skill**](https://claude.ai/admin-settings/skills?tab=marketplaces)（在较新的布局中为 **Marketplaces** 页面）分发市场。组织同步通过您的组织在 claude.ai 上的 GitHub 或 GitLab 连接读取仓库，因此不涉及您的用户的 git 凭据。
 
 组织同步对仓库的要求比 `/plugin marketplace add` 更严格：
 
@@ -113,7 +113,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 
 对于 GitHub Enterprise Server 主机，用户需要从他们的机器访问该主机的 git 访问权限。有关每个 Claude Code 表面需要到达 GHES 托管的 marketplace 的内容，请参阅 [GHES 上的插件 marketplace](https://code.claude.com/docs/zh-CN/github-enterprise-server.md#plugin-marketplaces-on-ghes)。
 
-如果您改为通过 claude.ai 上的 [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) 进行分发，则不涉及用户的 git 凭据。请参阅[通过组织设置分发](#distribute-through-organization-settings)。
+如果您改为在 claude.ai 上[通过组织设置分发](#distribute-through-organization-settings)，则不涉及用户的 git 凭据。
 
 ### 为没有 git 主机账户的用户提供服务
 
@@ -394,12 +394,7 @@ Claude Code 仅针对它显示的存档 URL 运行它显示的命令。如果条
 
 ## 依赖和推荐其他插件
 
-条目可以声明对其他插件的依赖。
-
-* **版本范围**：依赖可以携带 semver 范围。
-* **跨 marketplace 依赖**：来自另一个 marketplace 的依赖仅在你的 marketplace 在 `allowCrossMarketplaceDependenciesOn` 中列出该 marketplace 时安装。
-
-对于版本范围、它们解析的 `<plugin>--v<version>` git 标签约定和跨 marketplace 信任，请参阅 [插件依赖](https://code.claude.com/docs/zh-CN/plugins/dependencies.md)。
+条目可以声明对其他插件的依赖。有关版本范围、它们解析所依据的 `<plugin>--v<version>` git 标签约定，以及对另一个市场中插件的依赖，请参阅[插件依赖](https://code.claude.com/docs/zh-CN/plugins/dependencies.md)。
 
 要在项目匹配时让 Claude Code 建议某个插件，请向条目添加 `relevance` 块，其中包含用于识别该项目的信号。仅当管理员在 `pluginSuggestionMarketplaces` 中列出您的市场时，用户才会看到这些建议。有关信号和启用步骤，请参阅[插件相关性](https://code.claude.com/docs/zh-CN/plugins/relevance.md)。
 

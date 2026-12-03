@@ -6,7 +6,7 @@
 
 > 在代理执行的关键点使用 hooks 拦截和自定义代理行为
 
-Hooks 是回调函数，用于响应代理事件（如工具被调用、会话启动或执行停止）运行您的代码。使用 hooks，您可以：
+Hook 是回调函数，用于响应 Agent 事件（如工具被调用或执行停止）运行您的代码。使用 hook，您可以：
 
 * **阻止危险操作**在执行前进行，如破坏性 shell 命令或未授权的文件访问
 * **记录和审计**工具调用，用于合规性、调试或分析
@@ -798,7 +798,7 @@ for await (const message of query({
 * 检查您的匹配器模式是否与工具名称完全匹配
 * 确保 hook 在 `options.hooks` 中的正确事件类型下
 * 对于支持匹配器的非工具 hook，如 `Notification` 和 `SubagentStop`，匹配器匹配不同的字段，而 `Stop` 完全忽略匹配器（请参阅[匹配器模式](https://code.claude.com/docs/zh-CN/hooks.md#matcher-patterns)）
-* 当 Agent 达到 [`max_turns`](https://code.claude.com/docs/zh-CN/agent-sdk/python#claudeagentoptions) 限制时，hook 可能不会触发，因为会话在 hook 可以执行前结束
+* 当 Agent 达到 [`max_turns`](https://code.claude.com/docs/zh-CN/agent-sdk/python#claudeagentoptions) 限制时，hook 可能不会触发
 
 ### 匹配器未按预期过滤
 
@@ -817,7 +817,7 @@ const myHook: HookCallback = async (input, toolUseID, { signal }) => {
 
 ### Hook 超时
 
-Claude Code 运行每个回调时都有超时限制，您可以在其 `HookMatcher` 上使用 `timeout` 字段（以秒为单位）设置。当您未设置时，Claude Code 使用事件的默认值：大多数事件为 600 秒，`UserPromptSubmit`、`PreModelSwitch` 和 `PostModelSwitch` 为 30 秒，`MessageDisplay` 为 10 秒。Claude Code 在关闭期间运行 `SessionEnd` 回调时使用较短的 [SessionEnd 超时预算](https://code.claude.com/docs/zh-CN/hooks.md#sessionend-input)，默认为 1.5 秒。
+Claude Code 运行每个回调时都有超时限制，您可以在其 `HookMatcher` 上使用 `timeout` 字段（以秒为单位）设置。当您未设置时，Claude Code 使用事件的默认值：大多数事件为 600 秒，`UserPromptSubmit`、`PreModelSwitch` 和 `PostModelSwitch` 为 30 秒，`MessageDisplay` 为 10 秒。Claude Code 在较短的 [SessionEnd 超时预算](https://code.claude.com/docs/zh-CN/hooks.md#sessionend-input)下运行 `SessionEnd` 回调，默认为 1.5 秒。
 
 当回调超过其超时时间时，Claude Code 会取消它并丢弃其输出。在以下事件上，Claude Code 随后会阻止该操作，或在没有该回调的情况下继续：
 
@@ -887,7 +887,7 @@ const options = {
 
 ### 子代理的递归 hook 循环
 
-生成子代理的 `UserPromptSubmit` hook 如果这些子代理触发相同的 hook，可能会创建无限循环。要防止这种情况：
+生成子代理的 `UserPromptSubmit` hook 如果这些子代理触发相同的 hook，可能会创建无限循环。您可以通过以下方式防止这种循环：
 
 * 使用共享变量或会话状态来跟踪您是否已在子代理内
 * 将 hook 限定为仅对顶级 Agent 会话运行

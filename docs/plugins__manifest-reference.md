@@ -671,7 +671,7 @@ plugin 根目录处的 `CLAUDE.md` 不作为上下文加载，`claude plugin val
 
 条目要么充当 manifest，要么向其添加组件，要么与其冲突：
 
-* **没有 `plugin.json`**：条目是 manifest，无论 `strict` 如何。条目 `hooks` 仅以内联对象形式加载。对于文件路径或数组，`/plugin` **Errors** 选项卡显示 `not yet supported in a marketplace entry` 错误
+* **没有 `plugin.json`**：条目是 manifest，无论 `strict` 字段如何。请将条目的 `hooks` 字段写为内联对象。如果改为写入文件路径或数组，`/plugin` **Errors** 选项卡会显示诸如 `not yet supported in a marketplace entry` 之类的错误
 * **`plugin.json` 存在，`strict` 未设置或 `true`**：Claude Code 加载 manifest 并将条目的 `commands`、`agents`、`skills`、`outputStyles` 和 `themes` 附加到它。对于 `hooks`，条目对事件的匹配器替换 manifest 对该相同事件的匹配器，仅 manifest 声明的事件保留其
 * **`plugin.json` 存在，`strict: false`**：声明 `commands`、`agents`、`skills`、`hooks`、`outputStyles` 或 `themes` 的条目是冲突，plugin 加载失败，出现 `Plugin <name> has conflicting manifests`
 

@@ -165,12 +165,12 @@ Claude Code 可以将页面的完整源代码保存到本地文件，Claude 可�
 
 ## 收集工件上的评论
 
-要让组织中的人员对 Artifact 发表评论，请打开[共享对话框](#share-an-artifact)并为他们分配 **Commenter** 角色。您可以让 Claude 读取他们的评论并进行回复。您需要 Claude Code v2.1.221 或更高版本。Claude 在两种情况下读取评论：
+要让组织中的人员对 Artifact 发表评论，请打开[共享对话框](#share-an-artifact)并为他们分配 **Commenter** 角色。您可以让 Claude 读取他们的评论并进行回复。您需要 Claude Code v2.1.221 或更高版本。要让 Claude 读取评论，请执行以下操作之一：
 
-* **您要求 Claude 读取评论**：向 Claude 提供 Artifact 的 URL 并要求查看评论。
-* **可以编辑工件的人向 Claude 发送评论**：在页面上的线程中，他们使用**发送给 Claude**发送评论，或在其中提及 `@claude`。无论哪种方式，他们都会激活该线程。
+* **要求 Claude 读取评论**：向 Claude 提供 Artifact 的 URL 并要求查看评论。
+* **向 Claude 发送评论**：在页面上的线程中，选中 **Send to Claude** 复选框后发送评论，或在评论中提及 `@claude`。无论哪种方式，您都会激活该线程。只有可以编辑该 Artifact 的人才能向 Claude 发送评论。
 
-Claude 只能回复或解决已激活的线程。其他线程保持打开状态，直到某人在页面上解决它们。阅读线程的人会在来自您会话的回复上看到您的名字，显示为 `Claude · via <your name>`。
+Claude 只能回复或解决您激活的线程。无人激活的线程会保持打开状态，直到有人在页面上解决它们。阅读线程的人会在来自您会话的回复上看到您的名字，显示为 `Claude · via <your name>`。
 
 如果您公开共享工件，只有其公开链接访问权限的人看不到其评论，也无法添加任何评论。现有评论线程保留在工件上，您和其编辑者仍然可以读取和回复它们。
 
@@ -184,17 +184,19 @@ Read the comments on https://claude.ai/code/artifact/5fbea6f3-... and make the c
 
 ### 让 Claude 自动回复评论
 
-在您的会话发布 Artifact 后，Claude Code 会监视该 Artifact 的评论。当可以编辑 Artifact 的人向 Claude 发送评论时，它会立即到达您的会话，Claude 可以读取线程并回复，而无需您询问。
+在您的会话发布 Artifact 后，Claude Code 会监视该 Artifact 的评论。当您就该 Artifact 向 Claude 发送评论时，评论会立即到达您的会话，Claude 可以读取线程并回复，而无需您询问。
 
 您需要 Claude Code v2.1.228 或更高版本。
 
-您的[权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md)决定了当发送的评论到达时 Claude 的行为：
+您的[权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md)决定了当您向 Claude 发送评论时 Claude 的行为：
 
-* **Claude 自动回复**：如果您所处的权限模式允许 Claude 在不询问您的情况下发布回复，Claude 会读取线程并回复。您会看到类似 `Auto-replied to comment thread on Artifact: <name>` 的通知。
-* **Claude 等待您**：在计划模式之外，当发布回复[需要您的批准](#when-claude-code-asks-before-publishing)时，您会看到 `Comments are waiting on Artifact: <name>`。Claude 然后要求您批准读取线程，再次批准发布回复。
-* **Claude 在计划模式中暂停**：您会看到 `Comments are waiting on Artifact: <name>`，Claude 不会回复，直到您离开计划模式并要求它读取和回复。
+* **Claude 自动回复**：如果您所处的权限模式允许 Claude 在不询问您的情况下发布回复，Claude 会读取线程并回复。
+* **Claude 等待您**：在计划模式之外，当发布回复[需要您的批准](#when-claude-code-asks-before-publishing)时，您会看到 `Comments are waiting on Artifact: <name>`。Claude 然后要求您批准读取线程，再次批准发布回复。如果后续评论没有出现通知，请要求 Claude 读取并回复。
+* **Claude 在计划模式中暂停**：您会看到 `Comments are waiting on Artifact: <name>`，Claude 不会回复，直到您离开计划模式并要求它读取和回复。您可能不会在每条评论时都看到该通知。
 
-如果 Claude 在一小时内处理了某个 Artifact 上的 60 条已发送评论或线程激活，它也会停止自动回复该 Artifact。您会看到一次 `Comments are waiting on Artifact: <name>`，当该小时内的评论过期后，Claude 会重新开始。
+当其他编辑者向 Claude 发送评论时，该评论也可能到达您计算机上的会话，Claude 可以读取该线程而无需您询问。一旦您自己在该线程中向 Claude 发送了评论，Claude 就可以在该线程中作答。
+
+如果其他编辑者在一小时内对某个 Artifact 发送了 60 条评论或线程激活，Claude 会跳过他们在该 Artifact 上的新评论，直到该小时内的评论过期。
 
 运行 `/tasks` 查看您的会话正在监视的 Artifact。`/tasks` 会将 Claude Code 自行启动的监视归入 **System tasks** 行下。在该行上按 `Enter` 即可列出它们。
 
@@ -363,7 +365,7 @@ Claude Docs 作为 claude.ai [连接器](https://code.claude.com/docs/zh-CN/mcp.
 /design-sync Acme DS
 ```
 
-如果该仓库之前没有同步过，Claude 会请您确认名称，创建一个新的 Artifact，并给出其链接。首次同步会验证每个组件，在大型仓库上可能需要几个小时。在您[共享它](#share-an-artifact)之前，新的 Artifact 仅对您可见。要持续同步到同一个 Artifact：
+如果该仓库之前没有同步过，Claude 会请您确认名称，创建一个新的 Artifact，并给出其链接。首次同步会验证每个组件，在大型仓库上可能需要几个小时。在您[共享它](#share-an-artifact)之前，新的 Artifact 仅对您可见。要持续同步到同一个 Artifact，请执行以下操作：
 
 * **在代码中更改设计系统**：同步后 Artifact 的页面为只读，因此请编辑代码并再次运行 `/design-sync`。
 * **提交 `.design-sync/artifact.json`**：Claude 会在此文件中记录 Artifact 的链接，这样您和您的团队成员在之后的同步中会更新同一个 Artifact。
@@ -453,9 +455,9 @@ Artifacts 需要以下所有条件。当不满足其中一个时，Claude 写入
 
 一旦您在 [`--settings`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 文件中或使用 `CLAUDE_CODE_DISABLE_ARTIFACT` 关闭 artifacts，或您的管理员在[托管设置](https://code.claude.com/docs/zh-CN/server-managed-settings.md)中关闭它们，任何设置文件都无法将其重新打开。
 
-您也可以在项目的 `.claude/settings.json` 或 `.claude/settings.local.json` 中设置 `"enableArtifact": false` 来为该项目中的会话关闭 artifacts。任何文件中的 `"enableArtifact": true` 都不会将其重新打开。在项目和本地设置中支持此键需要 Claude Code v2.1.242 或更高版本。
+您也可以在项目的 [`.claude/settings.json` 或 `.claude/settings.local.json`](https://code.claude.com/docs/zh-CN/settings#where-claude-code-looks-for-each-file) 中设置 `"enableArtifact": false`，为加载该文件的会话关闭 artifacts。这两个文件中任一文件里的 `"enableArtifact": true` 都不会将其重新打开。在项目和本地设置中支持此键需要 Claude Code v2.1.242 或更高版本。
 
-如果您添加了没有 `domain:` 部分的 `WebFetch` deny 或 ask 规则，它不会关闭 artifacts 或阻止 artifact 读取。[`permissions` 中 `deny` 或 `ask` 中的 `WebFetch(domain:claude.ai)` 规则确实适用于 artifact 读取](https://code.claude.com/docs/zh-CN/permissions#allow-or-deny-every-fetch)。
+如果您添加了没有 `domain:` 部分的 `WebFetch` deny 或 ask 规则，它不会关闭 artifacts 或阻止 artifact 读取。[`deny` 或 `ask` 中的 `WebFetch(domain:claude.ai)` 规则确实适用于 artifact 读取](https://code.claude.com/docs/zh-CN/permissions#allow-or-deny-every-fetch)。
 
 ## 管理组织的 Artifact
 

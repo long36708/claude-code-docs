@@ -65,7 +65,7 @@ Claude 根据您的更正和偏好为自己编写的笔记，按 git 仓库存�
 
 ### Bare mode
 
-使用 `--bare` 时，Claude Code 启动时不加载您的 hook、skill、自定义命令、子代理、已安装的插件、MCP 服务器、自动记忆或 CLAUDE.md，但通过 `--add-dir` 传入的目录中的 skill 除外。建议用于 CI 和脚本调用。
+使用 `--bare` 时，Claude Code 启动时不加载您的 hook、skill、自定义命令、子代理、MCP 服务器、自动记忆或 CLAUDE.md，但通过 `--add-dir` 传入的目录中的 skill 除外。建议用于 CI 和脚本调用。
 
 了解更多：[使用 bare mode 更快启动](https://code.claude.com/docs/zh-CN/headless.md#start-faster-with-bare-mode)
 
@@ -255,7 +255,7 @@ Hook 配置有三个级别：
 
 ### Project trust
 
-一个对话框，在 Claude Code 加载其配置之前接受目录。接受情况按项目目录保存，除了您的主目录，其中信任仅在当前会话中保持，并在每次启动时重新显示提示。在您信任目录之前，Claude Code 会暂不加载其存储库提供的某些内容，例如来自 `.claude/settings.json` 的项目允许规则和市场。[在您信任文件夹之前运行的内容](https://code.claude.com/docs/zh-CN/permissions.md#what-runs-before-you-trust-a-folder)列出了每种内容，包括 `-p` 会话在没有对话框的情况下运行的内容。
+您在[工作区信任对话框](https://code.claude.com/docs/zh-CN/security.md#additional-safeguards)中对某个目录给予的批准。在您信任某个目录之前，Claude Code 会暂不加载其仓库提供的某些内容，例如来自 `.claude/settings.json` 的项目允许规则和市场。要了解 Claude Code 暂不加载哪些内容，以及 `-p` 会话在没有该对话框的情况下会运行哪些内容，请阅读[在您信任文件夹之前运行的内容](https://code.claude.com/docs/zh-CN/permissions.md#what-runs-before-you-trust-a-folder)。
 
 了解更多：[`.claude` directory](https://code.claude.com/docs/zh-CN/claude-directory)
 

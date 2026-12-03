@@ -10,7 +10,7 @@
 
 ## 查看审查进行到了哪一步
 
-在您的 Pull Request 上找到 **Claude Code Review** 检查运行，然后将其标题与以下常见标题之一进行对照：
+下表列出了您的 Pull Request 上 **Claude Code Review** 检查运行的常见标题的含义，以及相应的处理方法：
 
 | 检查运行标题 | 含义 | 处理方法 |
 | :- | :- | :- |
@@ -45,11 +45,11 @@
 
 当您组织的预算不足以支付一次审查时，Code Review 会跳过该审查，Claude 会在 Pull Request 上发布一条以 "⚠️ Code review skipped" 开头的评论。在其中某些情况下，还会出现标题为 **Code review declined** 的检查运行。
 
-该评论会链接到 [claude.ai/admin-settings/usage](https://claude.ai/admin-settings/usage)，管理员可在此恢复预算。评论的措辞会告诉您达到了哪项限额：
+评论的措辞会告诉您审查被跳过的原因：
 
 * **"has reached its monthly code review spending cap"**：已达到 [Code Review 的每月支出限额](https://code.claude.com/docs/zh-CN/code-review-costs.md#limit-your-spend)。审查将在下一个计费周期开始时恢复。如需更早恢复，请让管理员提高该限额。
-* **"has no extra usage available to pay for this review"**：您组织的[使用额度](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans)余额已用完，或已达到其总体每月支出限额。请让管理员添加使用额度或提高该限额。
-* **"is too low to start another review"**：剩余的预算或余额低于一次审查的预计费用。请让管理员提高限额或添加使用额度。
+* **"has no extra usage available to pay for this review"**：您组织的[使用额度](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans)余额已用完，或已达到其总体每月支出限额。请让管理员[添加使用额度或提高该限额](https://code.claude.com/docs/zh-CN/code-review-costs.md#limit-your-spend)。
+* **"is too low to start another review"**：剩余的预算或余额低于一次审查的预计费用。请让管理员[提高限额或添加使用额度](https://code.claude.com/docs/zh-CN/code-review-costs.md#limit-your-spend)。
 
 预算恢复后，在 Pull Request 上评论 `@claude review` 即可获得之前被跳过的审查。[评论命令的条件](https://code.claude.com/docs/zh-CN/code-review-pull-requests.md#comment-commands)同样适用，因此评论者需要拥有写入权限。
 

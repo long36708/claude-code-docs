@@ -65,7 +65,7 @@ Per-component (rounded)
 
 如果你维护插件，这些更改会减少它添加到每个会话的内容。如果你只是使用它，你的选择是禁用或卸载它；请参阅[管理已安装的插件](https://code.claude.com/docs/zh-CN/plugins/install.md#manage-installed-plugins)。
 
-always-on 数字计算每个组件的名称加上其 `description` 和 `when_to_use` frontmatter。要降低它：
+always-on 数字计算每个组件的名称加上其 `description` 和 `when_to_use` frontmatter。您可以通过以下方式降低它：
 
 * 缩短 skill 和 agent 描述。
 * 分割大型插件，以便用户只安装他们需要的组件。

@@ -76,7 +76,9 @@ Claude Code 还可以在其他编辑器和容器中运行：
 
 **2. 登录**
 
-首次打开面板时，会显示登录界面。点击 **Sign in**，然后在浏览器中完成授权。
+首次打开面板时，会显示登录界面。选择一种登录方式，然后在浏览器中完成授权。
+
+如需[无需创建 API 密钥](https://code.claude.com/docs/zh-CN/authentication.md#sign-in-without-an-api-key)即可使用您的 Console 账户，请在登录界面提供该选项时选择 **Anthropic Console (no API key)** 按钮。需要 Claude Code v2.1.324 或更高版本。
 
 如果之后看到 **Not logged in · Please run /login**，扩展会自动重新打开登录界面。如果登录界面没有出现，请在命令面板中通过 **Developer: Reload Window** 重新加载窗口。
 
@@ -100,7 +102,7 @@ Claude Code 还可以在其他编辑器和容器中运行：
 
 查看输入框底部显示的[权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md#which-mode-a-session-starts-in)：
 
-* 在 Auto 或 Edit automatically 模式下，Claude 会直接编辑工作区中的[大多数文件](https://code.claude.com/docs/zh-CN/permission-modes.md#protected-paths)，而不会询问。
+* 在 Auto 或 Accept edits 模式下，Claude 会直接编辑工作区中的[大多数文件](https://code.claude.com/docs/zh-CN/permission-modes.md#protected-paths)，而不会询问。
 * 在 Manual 模式下，当 Claude 想要编辑文件时，会并排显示原始内容与建议的更改，然后请求权限。您可以接受、拒绝，或告诉 Claude 改为执行其他操作。如果您在接受之前直接在 diff 视图中编辑了建议的内容，Claude 会被告知您已修改该内容，因此不会假定文件与其原始建议一致。
 
   ![VS Code 显示 Claude 建议更改的 diff，以及询问是否进行编辑的权限提示](https://mintcdn.com/claude-code/FVYz38sRY-VuoGHA/images/vs-code-edits.png?fit=max\&auto=format\&n=FVYz38sRY-VuoGHA\&q=85\&s=e005f9b41c541c5c7c59c082f7c4841c)
@@ -131,7 +133,7 @@ Claude Code 还可以在其他编辑器和容器中运行：
     * `/plan`：切换到计划模式。如果已处于计划模式，则改为显示当前计划。
     * 带任务的 `/plan`，例如 `/plan fix the auth bug`：切换到计划模式并开始为该任务制定计划。
     * `/plan open`：已处于计划模式时，在编辑器中打开计划文件。
-  * **Edit automatically**：Claude 直接进行编辑，不会询问。
+  * **Accept edits**：Claude 会直接编辑您工作区中的[大多数文件](https://code.claude.com/docs/zh-CN/permission-modes.md#protected-paths)，不会询问。
 * **模型**：从命令菜单中选择 **Switch model**，即可在会话中途更换模型。您也可以点击输入框底部的模型名称来打开同一个选择器。在 Claude Code v2.1.284 或更高版本中，在输入框中单独输入 `/model` 也会打开该选择器。
 
   当前模型支持 [effort 级别](https://code.claude.com/docs/zh-CN/model-config.md#adjust-effort-level)时，选择器还会显示 **Effort** 行，模型名称按钮也会显示所选级别。当您选择 `max` 以外的级别时，Claude Code 会将其保存为当前模型的默认值，存储在用户设置的 [`modelSettings`](https://code.claude.com/docs/zh-CN/settings-reference#modelsettings) 下；`max` 仅适用于当前会话。模型名称按钮和 **Effort** 行需要 Claude Code v2.1.257 或更高版本。
@@ -182,10 +184,10 @@ Claude Code 还可以在其他编辑器和容器中运行：
 
   当文件路径指向某个网络主机时，该文件会显示为无法点击的完整路径，例如 `\\server\share\report.md`。Claude Code 不会为该文件提供链接，因为打开它会连接该主机，并且在 Windows 上[可能会将您的 Windows 凭据发送到该主机](https://code.claude.com/docs/zh-CN/permissions.md#read-only-commands)。
 * **上下文指示器**：当用量超过 [`contextUsageThreshold`](#extension-settings)（默认为 50%）时，输入框会显示您已使用了多少 Claude 上下文窗口。Claude 会在需要时自动压缩，您也可以手动运行 `/compact`。
-* **提示缓存时钟**：输入框中的时钟图标会估算对话的[提示缓存](https://code.claude.com/docs/zh-CN/prompt-caching.md)在过期前还剩多少时间。它从缓存的五分钟或一小时[生命周期](https://code.claude.com/docs/zh-CN/prompt-caching.md#cache-lifetime)开始倒计时，每次使用缓存的回复都会重新开始倒计时。除压缩外，[使缓存失效的操作](https://code.claude.com/docs/zh-CN/prompt-caching.md#actions-that-invalidate-the-cache)不会重置时钟，因此在您切换模型后它仍可能显示剩余的分钟数。
+* **提示缓存时钟**：输入框中的时钟图标会估算对话的[提示缓存](https://code.claude.com/docs/zh-CN/prompt-caching.md)在过期前还剩多少时间。它从缓存的五分钟或一小时[生命周期](https://code.claude.com/docs/zh-CN/prompt-caching.md#cache-lifetime)开始倒计时，每次使用缓存的回复都会重新开始倒计时。除压缩外，[使缓存失效的操作](https://code.claude.com/docs/zh-CN/prompt-caching.md#actions-that-invalidate-the-cache)不会重置该时钟，因此在您切换模型后，它仍可能显示剩余分钟数。
   * 在倒计时结束之前，图标会显示剩余分钟数，例如 **12m**。
-  * 倒计时结束后，分钟数会消失，图标变为红色（或您主题的错误颜色），直到下一条回复。此时缓存很可能已经过期，因此在缓存重建期间，您下一条消息得到的回复会更慢、成本更高。如果五分钟的生命周期总是在您发送消息之间耗尽，请参阅[自行选择 TTL](https://code.claude.com/docs/zh-CN/prompt-caching.md#choose-the-ttl-yourself)。
-  * 对话刚被[压缩](https://code.claude.com/docs/zh-CN/prompt-caching.md#compacting-the-conversation)后，图标同样会变为红色且不显示分钟数，直到下一条回复，因为缓存尚未覆盖压缩后的对话。
+  * 倒计时结束后，分钟数会消失，图标会变为红色（或您的主题的错误颜色），直到下一次回复。此时缓存很可能已过期，因此在缓存重建期间，对您下一条消息的回复可能会更慢且成本更高。如果五分钟的生命周期总是在您发送消息的间隔中耗尽，请参阅[自行选择 TTL](https://code.claude.com/docs/zh-CN/prompt-caching.md#choose-the-ttl-yourself)。
+  * 在对话被[压缩](https://code.claude.com/docs/zh-CN/prompt-caching.md#compacting-the-conversation)后，图标也会立即变为红色且不显示分钟数，直到下一次回复，因为缓存尚未覆盖压缩后的对话。
 * **Agent 地图**：当对话包含[子代理](https://code.claude.com/docs/zh-CN/sub-agents.md)时，输入框底部会出现 Agent 计数，例如 **2 agents**。其圆点表示是否有子代理正在工作或正在等待您授予权限。
 
   点击 Agent 计数即可打开 Agent 地图，它以树状结构在主 Agent 下绘制对话中的子代理，每个子代理都附带其状态、已用时间和 token 数。点击某个子代理即可查看其提示词和工具调用、打开其只读会话记录，或在其运行时将其停止。需要 Claude Code v2.1.269 或更高版本。
@@ -282,6 +284,12 @@ Claude Code 还会从您粘贴到输入框中的文本以及您发送的任何�
 
 当您选择并复制包含已排版公式的文本时，得到的是以 `$…$` 或 `$$…$$` 分隔符包裹的公式 TeX 源码，而不是绘制出的符号。[**Copy response**](#use-the-prompt-box) 和 `/copy` 会按 Claude 所写的原样提供回复，包括 TeX 源码。
 
+### 回复中的 Mermaid 图表
+
+要在聊天面板中将 Claude 回复中的 `mermaid` 代码块显示为图表，请打开[新外观](#turn-the-new-look-on-or-off)，该功能默认处于关闭状态。图表需要 2.1.334 或更高版本的扩展。
+
+如果您看到 `This diagram couldn’t be drawn. Showing its source.`，请让 Claude 修复或缩短该图表，或改用其他图表类型，例如流程图。在 VS Code 的屏幕阅读器模式下，`mermaid` 代码块会显示其源码，直到您点击 **Show diagram**。
+
 ### 恢复过去的对话
 
 点击 Claude Code 面板顶部的 **Session history** 按钮即可访问您的对话历史记录。您可以按关键字搜索或按时间浏览。
@@ -294,14 +302,14 @@ Claude Code 还会从您粘贴到输入框中的文本以及您发送的任何�
 
 默认情况下，14 天内没有活动的会话会自动移至 **Archived sessions**，除非它处于打开状态、未读或位于某个[分组](#organize-sessions-into-groups)中。自动归档需要 Claude Code v2.1.265 或更高版本。要更改期限或将其关闭，请打开 [Archive Inactive Sessions 设置](vscode://settings/claudeCode.archiveInactiveSessions)，并选择天数或 **Never**。
 
-要恢复已归档的会话：
+您可以恢复单个已归档会话，也可以一次性恢复所有已归档会话：
 
 * **单个会话**：展开 **Archived sessions** 并点击 **Unarchive session**。
 * **一次性恢复所有已归档会话**：将鼠标悬停在活动栏会话列表中的 **Archived sessions** 标题上，然后点击其取消归档图标。需要 Claude Code v2.1.277 或更高版本。
 
 在 v2.1.257 之前，该操作是 **Delete session**，它会隐藏会话且无法恢复。升级后，您当时删除的会话会出现在 **Archived sessions** 下。
 
-当您恢复的对话以计划模式结束时，Claude Code 会恢复计划模式。需要 Claude Code v2.1.246 或更高版本。在以下情况下，Claude Code 不会恢复计划模式：
+当您恢复的对话以计划模式结束时，Claude Code 会恢复计划模式。需要 Claude Code v2.1.246 或更高版本。在以下情况下，仅当您是在 2.1.335 或更高版本的扩展中切换到计划模式时，Claude Code 才会恢复计划模式：
 
 * 扩展根据 `claudeCode.initialPermissionMode` 或从之前对话沿用的选择来[选择初始权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md#switch-permission-modes)
 * 您配置了 `claudeCode.claudeProcessWrapper`
@@ -413,6 +421,22 @@ Claude 面板使用 VS Code 的聊天字体设置，与 VS Code 内置聊天视�
 
 若要将整个 VS Code 与 Claude 面板一起缩放，请在 Mac 上按 `Cmd+=` 或在 Windows 和 Linux 上按 `Ctrl+=` 缩放窗口。
 
+### 开启或关闭新外观
+
+若要在 VS Code 中使用 Claude Code 的新外观，或恢复到之前的外观，请更改 New Look 设置并重新加载窗口。需要 Claude Code v2.1.333 或更高版本。
+
+**1. 在 User 标签页上打开该设置**
+
+打开 [New Look 设置](vscode://settings/claudeCode.newLook)，或在 VS Code 设置中搜索 `claudeCode.newLook`。请选择 **User** 标签页，因为扩展会忽略 **Workspace** 标签页中的值。
+
+**2. 开启或关闭该设置**
+
+勾选该复选框以使用新外观，或取消勾选以使用之前的外观。在 v2.1.335 之前，请从该设置的下拉菜单中选择 **On**（`true`）或 **Off**（`false`）。
+
+**3. 重新加载窗口**
+
+在每个打开的窗口中，从命令面板运行 **Developer: Reload Window**。随后聊天面板和会话列表会显示您所选的外观。如果新外观未出现，请更新 VS Code 和扩展，然后再次重新加载。
+
 ### 重新加载后继续对话
 
 在运行 **Developer: Reload Window** 或重启 VS Code 后，请查看对话原先打开的位置：
@@ -426,7 +450,7 @@ Claude 面板使用 VS Code 的聊天字体设置，与 VS Code 内置聊天视�
 
 如果重新加载在 Claude 执行某个步骤的过程中将其中断，对话恢复后 Claude 会继续该步骤，并在聊天中显示一条通知来标记此次继续。需要 Claude Code v2.1.274 或更高版本。如果该步骤是在一小时以前被中断的，或者该会话在其他地方打开，对话恢复后将处于空闲状态。
 
-当聊天中的通知包含 `plan mode is now off, so Claude did not continue on its own` 时，表示该步骤是在计划模式下被中断的。若要继续制定计划，请在发送下一条消息之前，在模式指示器中选择 **Plan**。
+如果聊天中的通知提示计划模式现已关闭，则表示 Claude 未继续被中断的步骤。若要继续制定计划，请在发送下一条消息之前，在模式指示器中选择 **Plan**。
 
 #### 关闭重新加载后的继续执行
 
@@ -676,11 +700,11 @@ Claude Code 使用 [NotebookEdit 工具](https://code.claude.com/docs/zh-CN/tool
 
 | 命令 | 快捷键 | 描述 |
 | - | - | - |
-| Focus Input | `Cmd+Esc` (Mac) / `Ctrl+Esc` (Windows/Linux) | 在编辑器和 Claude 之间切换焦点 |
+| Focus Input | `Cmd+Esc` (Mac) / `Alt+Y` (Windows) / `Ctrl+Esc` (Linux) | 在编辑器和 Claude 之间切换焦点。在 Windows 上，请查看[版本要求](#toggle-focus-and-open-tabs-on-windows) |
 | Focus Last Message | - | 将键盘焦点移至对话中的最新消息或正在等待的权限提示，以便您从该位置使用键盘或屏幕阅读器进行阅读。在[终端模式](#switch-to-terminal-mode)下不可用。需要 Claude Code v2.1.268 或更高版本 |
 | Open in Side Bar | - | 在侧边栏中打开 Claude。要在 Claude Code v2.1.330 或更高版本中预先填充新对话，请将某个按键绑定到 `claude-vscode.sidebar.open`，并设置 `"args": { "prompt": "Review this file" }` |
 | Open in Terminal | - | 以终端模式打开 Claude |
-| Open in New Tab | `Cmd+Shift+Esc` (Mac) / `Ctrl+Shift+Esc` (Windows/Linux) | 以编辑器标签页的形式打开新对话 |
+| Open in New Tab | `Cmd+Shift+Esc` (Mac) / `Shift+Alt+Y` (Windows) / `Ctrl+Shift+Esc` (Linux) | 以编辑器标签页的形式打开新对话。在 Windows 上，请查看[版本要求](#toggle-focus-and-open-tabs-on-windows) |
 | Open in New Window | - | 在单独的窗口中打开新对话 |
 | New Session | `Cmd+N` (Mac) / `Ctrl+N` (Windows/Linux) | 开始新对话。需要 Claude 处于焦点状态，并将 `enableNewConversationShortcut` 设置为 `true` |
 | Reopen Closed Session | `Cmd+Shift+T` (Mac) / `Ctrl+Shift+T` (Windows/Linux) | 重新打开最近关闭的 Claude 会话标签页。如果最后关闭的标签页不是 Claude 会话，则回退到 VS Code 的常规"重新打开已关闭的编辑器"功能。可通过 `enableReopenClosedSessionShortcut` 禁用 |
@@ -696,6 +720,12 @@ Claude Code 使用 [NotebookEdit 工具](https://code.claude.com/docs/zh-CN/tool
 | `claude-vscode.toggleDictation` | `Cmd+D` (Mac) / `Ctrl+D` (Windows/Linux) | 开始或停止[语音听写](https://code.claude.com/docs/zh-CN/voice-dictation.md)。该快捷键需要 Claude 处于焦点状态。此命令不在命令面板中 |
 | Show Logs | - | 查看扩展调试日志 |
 | Logout | - | 注销您的 Anthropic 账户 |
+
+### 在 Windows 上切换焦点和打开标签页
+
+要使用 `Alt+Y` 切换焦点或使用 `Shift+Alt+Y` 打开新标签页，需要 Claude Code v2.1.335 或更高版本。如果扩展视图中显示的是较早的[扩展版本](#install-the-extension)，请在该视图中更新扩展。
+
+当 Windows 上的 VS Code 连接到 WSL、SSH 主机或开发容器时，请使用相同的两个快捷键。
 
 ### 从其他工具启动 VS Code 标签页
 
@@ -767,6 +797,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 | `initialPermissionMode` | - | 控制新对话的批准提示：`default`、`plan`、`acceptEdits` 或 `bypassPermissions`。`manual` 是 `default` 的别名，会选择模式指示器中标记为 **Manual** 的模式。未设置时，扩展会按照[切换权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md#switch-permission-modes)中所述选择起始权限模式。 |
 | `preferredLocation` | `panel` | Claude 的打开位置：`sidebar`（右侧）或 `panel`（新标签页） |
 | `lockEditorGroups` | `true` | [锁定 Claude 为其标签页启动的编辑器组](#choose-where-claude-lives)，这样在 Claude 标签页获得焦点时打开的文件会进入另一个编辑器组。需要 Claude Code v2.1.274 或更高版本 |
+| `openSessionsInActiveGroup` | `false` | 当没有任何编辑器组包含 Claude 标签页时，将活动编辑器组用于您从会话列表中打开的标签页。需要 Claude Code v2.1.335 或更高版本 |
 | `autosave` | `true` | 在 Read、Edit 和 Write 工具运行之前自动保存文件 |
 | `attachOpenFile` | `true` | 将编辑器中打开的文件添加到您的消息中，并在输入框中显示。关闭时，仅在您选中文本时才随之添加该文件。需要 Claude Code v2.1.271 或更高版本 |
 | `attachSelection` | `true` | 将您在编辑器中选中的文本添加到您的消息中，并在输入框中显示。关闭时，您仍然可以[将选区作为 @-mention 添加](#automatic-context-from-your-selection-and-open-file)。需要 Claude Code v2.1.300 或更高版本 |
@@ -785,6 +816,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 | `continueAfterReload` | `true` | 窗口重新加载后，Claude 会在恢复的会话中[继续被中断的步骤](#continue-conversations-after-a-reload)。需要 Claude Code v2.1.274 或更高版本 |
 | `hideOnboarding` | `false` | 隐藏入门清单（学士帽图标） |
 | `focusView` | `false` | 将工具调用、工具结果和思考内容隐藏在可展开的行中，仅保留您的提示词和 Claude 的回复。Claude 最新的待办事项列表保持可见；这需要 Claude Code v2.1.225 或更高版本。您也可以从命令菜单中切换 Focus view。需要 Claude Code v2.1.221 或更高版本 |
+| `newLook` | `false` | [在 VS Code 中使用 Claude Code 的新外观](#turn-the-new-look-on-or-off)。需要重新加载窗口，并需要 Claude Code v2.1.333 或更高版本 |
 | `respectGitIgnore` | `true` | 在文件搜索和[选区上下文](#selected-text-from-excluded-or-ignored-files)中排除 .gitignore 模式 |
 | `usePythonEnvironment` | `true` | 运行 Claude 时激活工作区的 Python 环境。需要 Python 扩展。 |
 | `environmentVariables` | `[]` | 为 Claude 进程设置环境变量。如需共享配置，请改用 Claude Code 设置。[`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/zh-CN/env-vars) 条目仅在其值为绝对路径时生效；扩展不会展开 `~`，并会忽略相对路径值。 |
@@ -843,8 +875,6 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 
 在 Claude 工作期间，屏幕阅读器会读出一个文本标签，以代替进度指示器的动画。
 
-当您重新打开会话或切换到其他会话时，扩展不会播报任何内容：恢复的历史记录、待处理的权限提示和进行中的状态都会保持静默，直到有新情况发生。
-
 ### 通过键盘使用聊天面板
 
 会话记录中的每个轮次都以一个视觉上隐藏的标题开始，该标题以开启该轮次的提示词命名。使用屏幕阅读器的标题导航功能即可在轮次之间跳转。
@@ -858,7 +888,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 
 由于扩展将会话记录公开为一个带标签的区域，您也可以使用 `Tab` 将焦点移至会话记录本身，并按自己的节奏阅读。如果要将焦点移至最新消息或等待中的权限提示，请从[命令面板](#vs-code-commands-and-shortcuts)运行 **Claude Code: Focus Last Message**。
 
-当某个权限提示选项会保存权限规则或目录访问权限时，其标签会注明批准的保存位置，例如"all projects"或"this session"。要更改保存位置：
+当某个权限提示选项会保存权限规则或目录访问权限时，其标签会注明批准的保存位置，例如"all projects"或"this session"。您可以通过键盘或点击来更改保存位置：
 
 * 在该选项获得焦点时，按 `Left` 或 `Right` 方向键。移动到每个保存位置时，扩展都会进行播报。方向键功能需要 Claude Code v2.1.268 或更高版本。
 * 点击标签中的保存位置。
@@ -979,7 +1009,9 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 
 ## 修复常见问题
 
-登录、网络和启动错误在安装故障排除页面和错误参考页面中有各自的条目。请在下表中找到您看到的内容，然后点击对应链接。
+登录、网络和启动错误在安装故障排除页面和错误参考页面中有各自的条目。
+
+下表将消息和症状链接到对应的条目：
 
 | 您看到的内容 | 前往位置 |
 | - | - |
@@ -1044,7 +1076,7 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 }
 ```
 
-该文件位于您的 Claude Code 配置目录中，除非您已通过 `CLAUDE_CONFIG_DIR` 移动该目录，否则该目录为 `~/.claude`。请查看该目录，并根据您发现的情况执行相应步骤：
+该文件位于您的 Claude Code 配置目录中，除非您已通过 `CLAUDE_CONFIG_DIR` 移动该目录，否则该目录为 `~/.claude`。请在该目录中创建该文件，或更新您已有的文件：
 
 * **尚无 `keybindings.json`**：创建该文件，内容与示例完全相同
 * **`keybindings.json` 中没有 `Chat` 块**：将示例中的 `Chat` 块添加到顶层 `bindings` 数组中，位置不限
@@ -1124,7 +1156,9 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 }
 ```
 
-保存 `settings.json`，然后开始录音或再次点击 **Reconnect**。如果错误再次出现，请通过 **Claude Code: Show Logs** 打开输出频道，并在其中搜索 `use the CA certificates file`。此类警告会说明扩展无法使用您的文件的原因，并指出它从何处读取该路径。然后在下表中找到您设置 `NODE_EXTRA_CA_CERTS` 的每个位置，并按照对应行的说明操作：
+保存 `settings.json`，然后开始录音或再次点击 **Reconnect**。如果错误再次出现，请通过 **Claude Code: Show Logs** 打开输出频道，并在其中搜索 `use the CA certificates file`。此类警告会说明扩展无法使用您的文件的原因，并指出它从何处读取该路径。
+
+下表列出了在各个设置 `NODE_EXTRA_CA_CERTS` 的位置应如何操作：
 
 | 设置位置 | 操作 |
 | - | - |

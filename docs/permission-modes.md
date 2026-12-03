@@ -12,7 +12,7 @@
 
 ## 可用的模式
 
-每种模式在便利性和监督之间做出不同的权衡。下表显示了在每种模式下 Claude 无需权限提示即可执行的操作。手动模式显示在其配置值 `default` 下。
+每种模式在便利性和监督之间做出不同的权衡。下表显示了在您的计算机上，每种模式下 Claude 无需权限提示即可执行的操作。手动模式显示在其配置值 `default` 下。关于云端会话，请参阅[切换权限模式](#switch-permission-modes)。
 
 | 模式 | 无需询问即可运行的内容 | 最适合 |
 | :- | :- | :- |
@@ -204,7 +204,7 @@ VS Code 扩展启动的对话遵循[切换权限模式](#switch-permission-modes
 > | UI 标签 | 模式 |
 > | :- | :- |
 > | Manual | `default` |
-> | Edit automatically | `acceptEdits` |
+> | Accept edits | `acceptEdits` |
 > | Plan | `plan` |
 > | Auto | `auto` |
 > | Bypass permissions | `bypassPermissions` |
@@ -212,7 +212,7 @@ VS Code 扩展启动的对话遵循[切换权限模式](#switch-permission-modes
 > **作为默认值**：要固定对话启动的权限模式，请在您的 VS Code 用户设置中将 `claudeCode.initialPermissionMode` 设置为 `default`、`manual`、`acceptEdits`、`plan` 或 `bypassPermissions`。该设置不接受 `auto`；要以 Auto 启动，请将其保留未设置并从模式指示器中选择**Auto**一次，如下面的第 2 项所述。扩展在以下第一个适用的中启动每个新对话：
 >
 > 1. `claudeCode.initialPermissionMode`
-> 2. 您从模式指示器最后选择的模式，如果它是 Manual、Edit automatically 或 Auto。选择 Plan 或 Bypass permissions 仅适用于该对话
+> 2. 您从模式指示器最后选择的模式，如果它是 Manual、Accept edits 或 Auto。选择 Plan 或 Bypass permissions 仅适用于该对话
 > 3. 来自[托管设置](https://code.claude.com/docs/zh-CN/managed-settings.md)或 `~/.claude/settings.json` 的 `permissions.defaultMode`
 > 4. 您的计划、提供商和组织设置的[内置默认值](#which-mode-a-session-starts-in)
 >
@@ -249,9 +249,9 @@ VS Code 扩展启动的对话遵循[切换权限模式](#switch-permission-modes
 
 > [tab] Web and mobile
 >
-> 在 [claude.ai/code](https://claude.ai/code) 上，使用输入框下方那一行中的模式下拉菜单。在移动应用中，点击输入框中的 **+** 按钮，然后点击 **Permission**。云端会话和 Remote Control 会话提供不同的权限模式：
+> 在 [claude.ai/code](https://claude.ai/code) 上，使用输入框下方那一行中的模式下拉菜单。在移动应用中，点击输入框中的 **+** 按钮，然后点击 **Permission** 行。如果您没有看到该行，请先点击 **More** 行。云端会话和 Remote Control 会话提供不同的权限模式：
 >
-> * **[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)**：Accept edits、Plan 和 Auto。Accept edits 对应于 `default` 模式：云端会话预先批准文件编辑，无论模式如何，因此下拉菜单显示 Accept edits 而不是 Manual。云端会话仍然遵守设置中的 `defaultMode: "acceptEdits"`。除非您的组织将其关闭，否则自动模式会出现；在 claude.ai/code 上，如果所选模型不[支持该模式](#eliminate-prompts-with-auto-mode)，它会显示为灰色。Bypass permissions 不可用。
+> * **[云端会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md)**：Accept edits、Plan 和 Auto。在 Accept edits 模式下，在大多数云端会话中，Claude 无需询问即可运行大多数 shell 命令并进行大多数文件编辑。云端会话遵守设置中的 `defaultMode: "acceptEdits"`。除非您的组织将其关闭，否则自动模式会出现；在 claude.ai/code 上，如果所选模型不[支持该模式](#eliminate-prompts-with-auto-mode)，它会显示为灰色。Bypass permissions 不可用。
 > * 您本地机器上的 **[Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md) 会话**：Manual、Accept edits、Plan 和 Auto（对于您自己启动的会话），您无法从应用中选择 Bypass permissions。要使用 Auto，会话必须满足自动模式的[可用性要求](#eliminate-prompts-with-auto-mode)。对于在您的计算机上运行的项目线程，请参阅[在您自己的计算机上运行线程](https://code.claude.com/docs/zh-CN/claude-projects.md#run-a-thread-on-your-own-computer)。
 >   * 除了 Bypass permissions，下拉菜单显示本地会话所在的权限模式，包括从终端设置的模式。它在应用或终端中权限模式更改时更新。
 >   * 由[桌面应用](https://code.claude.com/docs/zh-CN/desktop.md)或 [VS Code 扩展](https://code.claude.com/docs/zh-CN/vs-code.md)托管的会话在权限模式更改时向 claude.ai 报告，与在终端中托管的会话相同。
@@ -264,7 +264,7 @@ VS Code 扩展启动的对话遵循[切换权限模式](#switch-permission-modes
 
 ## 使用 acceptEdits 模式自动批准文件编辑
 
-`acceptEdits` 模式让 Claude 在您的工作目录中创建和编辑文件而无需提示。当此模式处于活动状态时，状态栏显示 `⏵⏵ accept edits on`。
+`acceptEdits` 模式让 Claude 在您的工作目录中创建和编辑文件而无需提示。当此模式处于活动状态时，状态栏显示 `⏵⏵ accept edits on`。本节介绍在您计算机上运行的会话。对于云端会话，请参阅[切换权限模式](#switch-permission-modes)。
 
 除了文件编辑外，`acceptEdits` 模式还自动批准常见的文件系统 Bash 命令：`mkdir`、`touch`、`rm`、`rmdir`、`mv`、`cp` 和 `sed`。除 `touch` 外，当这些命令带有安全环境变量（如 `LANG=C` 或 `NO_COLOR=1`）或进程包装器（如 `timeout`、`nice` 或 `nohup`）作为前缀时，也会自动批准。与文件编辑一样，自动批准仅适用于工作目录或 `additionalDirectories` 内的路径。
 
@@ -394,7 +394,7 @@ claude --permission-mode plan
 
 默认情况下，分类器请求会发送到 Claude Sonnet 5。如果 `/status` 将 `Auto mode server` 显示为 `Enabled`，则仅针对[服务器审查](#server-side-classifier-review)范围之外的调用发送这些请求。
 
-在下表中找到与您的会话匹配的第一行。您将使用该行的模型，而不是 Sonnet 5。
+下表列出了分类器模型可能与 Sonnet 5 不同的部分会话。如果有多行匹配，则以第一行为准。
 
 | 您的会话 | 分类器模型 |
 | - | - |
@@ -918,7 +918,9 @@ This command could not be checked for dangerous rm operations: the shell may rea
 
 #### 会出现挂载驱动器提示的路径
 
-将递归 `rm` 或 `/*` 移除的目标与以下路径形式进行匹配，其中每个占位符（如 `<drive>` 或 `<name>`）恰好代表一个路径段：
+下表列出了作为递归 `rm` 或 `/*` 移除的目标时会触发挂载驱动器提示的路径形式。
+
+每个占位符（如 `<drive>` 或 `<name>`）恰好代表一个路径段：
 
 | 位于 | 会出现提示的路径形式 | 示例 |
 | :- | :- | :- |

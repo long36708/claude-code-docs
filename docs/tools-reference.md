@@ -116,7 +116,7 @@ Agent tool 在单独的上下文窗口中生成一个子代理。子代理自主
 
 * **两个字段都未设置**：子代理继承每个 [tool available to subagents](https://code.claude.com/docs/zh-CN/sub-agents.md#available-tools)。
 * **仅 `tools`**：子代理获得列出的 tools。启用 [`memory`](https://code.claude.com/docs/zh-CN/sub-agents#enable-persistent-memory) 后，它还会获得 Read、Write 和 Edit。
-* **仅 `disallowedTools`**：子代理获得除列出的 tools 之外的每个父 tool。
+* **仅 `disallowedTools`**：子代理无法使用列出的 tools。
 * **两者都设置**：`disallowedTools` 优先。同时列在两者中的 tool 被移除。
 
 在任何情况下，解析的集合都限于 [tools available to subagents](https://code.claude.com/docs/zh-CN/sub-agents.md#available-tools)：不可用于子代理的 tool 永远不会被授予，即使在 `tools` 中列出。在 `SubagentHandback` tools-table 条目中的条件成立的地方，Claude Code 也会给子代理该 tool，即使您将其排除在 `tools` 之外或在 `disallowedTools` 中列出它。
@@ -125,7 +125,7 @@ Agent tool 在单独的上下文窗口中生成一个子代理。子代理自主
 
 启动子代理本身不会提示权限。Claude Code 在运行时根据您的权限规则检查子代理自己的 tool 调用。
 
-您看到子代理权限提示的位置取决于它是在前台还是后台运行。Claude Code 默认在后台运行子代理，除了 [cases that run in the foreground](https://code.claude.com/docs/zh-CN/sub-agents.md#run-subagents-in-foreground-or-background)。
+您看到子代理权限提示的位置取决于它是在前台还是后台运行。Claude Code 默认在后台运行子代理，但[在前台运行的情况](https://code.claude.com/docs/zh-CN/sub-agents.md#run-subagents-in-foreground-or-background)除外。
 
 * **前台子代理**显示您在主对话中会看到的相同权限提示，在每个 tool 调用发生时。
 * **后台子代理**在您的主会话中显示权限提示。提示会注明是哪个子代理在请求，按 Esc 会拒绝该单个 tool 调用而不停止子代理。
@@ -329,6 +329,9 @@ Glob 工具通过名称模式查找文件。在 Windows 上，它是默认工具
 * 您在启动会话时在 [`--tools` 或 `--allowedTools`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 中指定 `Glob` 或 `Grep`，或在等效的 [Agent SDK](https://code.claude.com/docs/zh-CN/agent-sdk/overview.md) 选项中指定。使用 `--tools` 时，您会获得列出的工具；在 `--allowedTools` 中指定任一工具会恢复两者。设置文件中的允许规则没有这种效果。
 * 权限 [拒绝规则](https://code.claude.com/docs/zh-CN/permissions.md#match-all-uses-of-a-tool)、`--disallowedTools` 标志或 [`--restricted`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 从会话中移除 `Bash`。
 * [子代理](https://code.claude.com/docs/zh-CN/sub-agents.md#available-tools) 在其 `tools` 字段中列出 `Glob` 或 `Grep` 并排除 `Bash`。列出的工具仅对该子代理恢复；当它通过 [`--agent`](https://code.claude.com/docs/zh-CN/sub-agents#invoke-subagents-explicitly) 或 `agent` 设置作为主会话 Agent 运行时，则对整个会话恢复。
+* 您使用 [Code Mode](https://code.claude.com/docs/zh-CN/code-mode.md)，在该模式下，Claude 编写的代码默认可以调用这两个工具。如果您通过 `Bash` 规则或 hook 检查搜索，请[为这两个工具添加检查](https://code.claude.com/docs/zh-CN/code-mode.md#check-file-searches-from-code)。
+
+### Glob 模式和结果
 
 Glob 支持标准 glob 语法，包括用于递归目录匹配的 `**`：
 
@@ -339,6 +342,8 @@ Glob 支持标准 glob 语法，包括用于递归目录匹配的 `**`：
 结果按修改时间排序，最多限制 100 个文件。如果达到上限，Claude 会在结果中看到截断标志，可以缩小模式范围。
 
 Glob 默认不遵守 `.gitignore`，因此它会找到被 gitignore 的文件和跟踪的文件。这与 [Grep](#grep-tool-behavior) 不同，后者会跳过被 gitignore 的文件。要使 Glob 遵守 `.gitignore`，请在启动 Claude Code 前设置 `CLAUDE_CODE_GLOB_NO_IGNORE=false`。
+
+### Glob 权限和输入检查
 
 Claude Code 在检查搜索目录是否存在之前决定 Glob 调用的权限。它仍然对 [工作目录](https://code.claude.com/docs/zh-CN/permissions.md#working-directories) 之外的缺失 `path` 运行读取权限检查，因此针对某个路径的权限提示并不意味着该路径存在。
 
@@ -698,7 +703,7 @@ Claude 使用 WebFetch 在网页上查找信息。URL 可以来自您，也可�
 
 ### 修复意外的 WebFetch 提示和拒绝
 
-如果获取被阻止或拒绝，或者您看到了意料之外的权限提示，或根本没有看到提示，请在第一列中查找您看到的情况。
+下表列出了针对获取被阻止或拒绝的情况，以及出现意料之外的权限提示或未出现预期权限提示的情况的修复方法。
 
 | 症状 | 处理方法 |
 | :- | :- |
@@ -712,7 +717,7 @@ Claude 使用 WebFetch 在网页上查找信息。URL 可以来自您，也可�
 
 ### 修复失败的 WebFetch 请求
 
-如果 Claude 说它无法获取某个页面，请在第一列中查找发生的情况。
+以下修复方法适用于 Claude 表示无法获取某个页面的情况。
 
 | 症状 | 处理方法 |
 | :- | :- |

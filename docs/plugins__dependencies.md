@@ -86,7 +86,7 @@
 
 默认情况下，Claude Code 不会从与声明 plugin 自身不同的市场安装依赖，除非用户已经在同一范围内安装并启用了该依赖。此默认值防止一个市场从用户未审查的源中静默安装 plugin。
 
-要允许安装，请将目标市场的名称添加到根市场的 `marketplace.json` 中的 `allowCrossMarketplaceDependenciesOn`。根市场是托管用户正在安装的 plugin 的市场。仅根市场的允许列表适用。
+要允许安装，请将目标市场的名称添加到根市场的 `marketplace.json` 中的 `allowCrossMarketplaceDependenciesOn` 允许列表。根市场是托管用户正在安装的插件的市场。
 
 以下 `marketplace.json` 允许 `deploy-kit` 依赖来自 `your-shared-marketplace` 的 plugin：
 
@@ -107,7 +107,10 @@
 }
 ```
 
-如果 `allowCrossMarketplaceDependenciesOn` 缺失或不包含目标市场，Claude Code 不会安装依赖。当依赖在市场条目中声明时，安装本身会被拒绝，消息以 `Dependency "audit-logger@your-shared-marketplace" (required by deploy-kit@your-marketplace) is in marketplace "your-shared-marketplace", which is not in the allowlist` 开头，并命名要设置的字段。当它在 `plugin.json` 中声明时，安装完成但没有依赖，你的 plugin 随后无法加载。
+如果您未将 `your-shared-marketplace` 加入此允许列表，而用户安装了 `deploy-kit`，Claude Code 不会为其安装 `audit-logger`：
+
+* **依赖在市场条目中声明**：`claude plugin install` 会拒绝安装，并显示包含 `Dependency "audit-logger@your-shared-marketplace" (required by deploy-kit@your-marketplace) is in marketplace "your-shared-marketplace", which is not in the allowlist` 的消息，并指出要设置的字段
+* **依赖在 `plugin.json` 中声明**：安装完成但不包含 `audit-logger`，随后 `deploy-kit` 无法加载
 
 允许列表检查不适用于已启用的依赖。如果用户首先从 `your-shared-marketplace` 自己安装 `audit-logger`，在同一范围内，`deploy-kit` 随后安装时无需对允许列表进行任何更改。
 
@@ -169,7 +172,7 @@ claude plugin tag --push
 
 对于 `npm`、`archive` 和 `command` 源，检查的版本是依赖的 `plugin.json` 中的 `version`。在约束该依赖之前在那里设置一个，因为不设置版本的 `plugin.json` 不满足任何约束。
 
-Claude Code 永远不会自己安装具有 `command` 源的依赖，所以用户 [首先安装它](https://code.claude.com/docs/zh-CN/plugins/marketplace-reference.md#command-plugin-source)。它也永远不会运行依赖的 [`headersHelper`](https://code.claude.com/docs/zh-CN/plugins/host-marketplace#authenticate-archive-downloads)，所以用户也在安装你的 plugin 之前安装其市场条目设置的依赖。
+Claude Code 永远不会自己安装具有 `command` 源的依赖，所以用户 [首先安装它](https://code.claude.com/docs/zh-CN/plugins/marketplace-reference.md#command-plugin-source)。它也永远不会运行依赖的 [`headersHelper`](https://code.claude.com/docs/zh-CN/plugins/host-marketplace#authenticate-archive-downloads)，所以对于市场条目设置了该项的依赖，用户也需要在安装你的 plugin 之前先安装它。
 
 ### 依赖何时自动安装
 

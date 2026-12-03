@@ -16,7 +16,7 @@
 
 ## 查找您的错误
 
-将您看到的消息与下面的部分相匹配。
+下表列出了错误消息以及每条消息对应的章节或步骤。
 
 | 消息 | 部分 |
 | :- | :- |
@@ -51,6 +51,7 @@
 | `the prompt to confirm went unanswered · nothing was sent`，自 v2.1.324 起 | [用量限制](#the-prompt-to-confirm-went-unanswered) |
 | `Claude stopped here · send a message to be asked again` | [用量限制](#the-prompt-to-confirm-went-unanswered) |
 | `Claude stopped here because <model> now requires usage credits` | [用量限制](#the-prompt-to-confirm-went-unanswered) |
+| `Usage limit reached · wrapping up` | [达到用量限制后短暂继续工作](https://code.claude.com/docs/zh-CN/interactive-mode.md#keep-working-briefly-past-a-usage-limit) |
 | `Server is temporarily limiting requests` | [使用限制](#server-is-temporarily-limiting-requests) |
 | `Request rejected (429)` | [使用限制](#request-rejected-429) |
 | `Credit balance is too low` | [使用限制](#credit-balance-is-too-low) |
@@ -76,6 +77,7 @@
 | `This organization has been disabled` | [身份验证](#this-organization-has-been-disabled) |
 | `Your organization has disabled API key authentication` | [身份验证](#your-organization-has-disabled-api-key-authentication) |
 | `Your organization has disabled Claude subscription access` | [身份验证](#your-organization-has-disabled-claude-subscription-access) |
+| `Claude Code can't use your Claude subscription, usually because a payment is past due` | 按照消息中的修复方法操作。 |
 | `Scheduled tasks are off for your organization` | [身份验证](#routines-are-disabled-by-your-organizations-policy) |
 | `Routines are off for your organization` | [身份验证](#routines-are-disabled-by-your-organizations-policy) |
 | `Remote Control is only available when using Claude via api.anthropic.com` | [身份验证](#remote-control-requires-the-anthropic-api) |
@@ -98,7 +100,7 @@
 | `Session failed: program not found:` | [Remote Control 故障排除](https://code.claude.com/docs/zh-CN/remote-control.md#program-file-is-gone) |
 | `Session failed: spawn error:` 后跟一条 `ENOENT` 消息 | [Remote Control 故障排除](https://code.claude.com/docs/zh-CN/remote-control.md#program-file-is-gone) |
 | `Remote Control disconnected:` 后跟提及 `share link` 的原因 | [Remote Control](https://code.claude.com/docs/zh-CN/remote-control.md#what-connected-devices-see) |
-| `OAuth token revoked` / `OAuth token has expired` | [身份验证](#oauth-token-revoked-or-expired) |
+| `OAuth token revoked` / `API Error: 401 OAuth` 后接 `token has expired` | [身份验证](#oauth-token-revoked-or-expired) |
 | `Failed to authenticate: OAuth token revoked` | [身份验证](#oauth-token-revoked-or-expired) |
 | `Your account does not have access to Claude. Please login again or contact your administrator.` | [身份验证](#oauth-token-revoked-or-expired) |
 | `API Error: 401 Invalid authentication credentials` | [身份验证](#api-error-401-invalid-authentication-credentials) |
@@ -403,6 +405,7 @@
 | `Skipping connection (recent failure cached; retries automatically in 15 min, or edit the plugin config to retry now)` | [Plugin 错误](#skipping-connection-recent-failure-cached) |
 | `is not added on this machine, so your organization's marketplace policy keeps its plugins off` | [添加市场](https://code.claude.com/docs/zh-CN/plugins/install.md#add-a-marketplace) |
 | `A mod's http.fetch hook stopped this request` | [启用或关闭 mod](https://code.claude.com/docs/zh-CN/plugins/mods/overview.md#turn-mods-on-or-off) |
+| `Subagent spawn denied by a plugin` / `Workflow agent spawn denied by a plugin` | [启用或关闭 mod](https://code.claude.com/docs/zh-CN/plugins/mods/overview.md#turn-mods-on-or-off) |
 | `hook was skipped. "<mod>" runs first and sent the event on past it.` | 如果您在用户设置的 [`prependPlugins`](https://code.claude.com/docs/zh-CN/settings-reference#prependplugins) 中列出了引号中的 mod，请修改该 mod。否则，请询问您的管理员。 |
 | `<file>: changed while it was read` | 如果这是 `claude plugin validate` 打印的，请重新运行它。否则，请重启会话。 |
 | `installed mods are off for now` | [检查 mod 能否加载](https://code.claude.com/docs/zh-CN/plugins/mods/troubleshoot.md#check-whether-mods-can-load) |
@@ -591,7 +594,6 @@
 | `Denying Bash also turns off the PowerShell tool, so Claude has neither` | [配置警告](#denying-bash-also-turns-off-the-powershell-tool) |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT is set, but the 200K limit isn't enforced` | [配置警告](#the-200k-limit-isnt-enforced) |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" reads as <N> tokens, so Claude Code treats it as the 100k minimum` | [`CLAUDE_CODE_AUTO_COMPACT_WINDOW` 的值和警告](https://code.claude.com/docs/zh-CN/model-config#claude_code_auto_compact_window-values) |
-| `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" is too large, so Claude Code treats it as the 1M maximum` | [`CLAUDE_CODE_AUTO_COMPACT_WINDOW` 的值和警告](https://code.claude.com/docs/zh-CN/model-config#claude_code_auto_compact_window-values) |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" isn't a usable size, so Claude Code ignores it` | [`CLAUDE_CODE_AUTO_COMPACT_WINDOW` 的值和警告](https://code.claude.com/docs/zh-CN/model-config#claude_code_auto_compact_window-values) |
 | `Model "<model>" isn't recognized · context assumed to be <N> tokens` / `Claude Code doesn't recognize the model "<model>", so it assumes a context window of <N> tokens` | [为网关或自定义模型 ID 更正窗口](https://code.claude.com/docs/zh-CN/model-config.md#correct-the-window-for-a-gateway-or-custom-model-id) |
 | `Model "<model>" isn't recognized · did you mean "<suggestion>"?` / `Claude Code doesn't recognize the model "<model>". Did you mean "<suggestion>"?` | [修正拼写错误的模型名称](https://code.claude.com/docs/zh-CN/model-config.md#fix-a-mistyped-model-name) |
@@ -1025,7 +1027,7 @@ Claude Code 会阻止进一步的请求，直到消息中显示的重置时间�
 
 ### Usage credits required for 1M context
 
-所选模型使用 1M token 扩展上下文窗口，而您的套餐仅通过使用额度包含它。
+您的请求需要 1M token 扩展上下文窗口，而您的套餐仅通过使用额度包含它。
 
 ```text theme={null}
 API Error: Usage credits required for 1M context · run /usage-credits to turn them on (they take effect after you restart Claude Code), or /model to switch to standard context
@@ -1035,9 +1037,9 @@ API Error: Usage credits required for 1M context · run /usage-credits to turn t
 
 这是权限检查，而非配额耗尽。即使您的会话和周额度有剩余容量，它也会触发。有关哪些套餐直接包含 1M 上下文以及哪些需要使用额度的信息，请参阅 [Extended context](https://code.claude.com/docs/zh-CN/model-config.md#extended-context)。
 
-当此错误因上下文增长超过 200K token 而在对话中途出现时，Claude Code 会自动将对话压缩回标准上下文限制以下，并在之后将会话保持在该限制，因此无需采取任何操作。在 v2.1.172 之前的版本中，错误会在每个后续请求（包括 `/compact`）上重复；在这些版本上运行 `/clear` 以恢复。以下步骤适用于您明确选择 `[1m]` 模型的情况。
-
 **要做什么：**
+
+以下步骤适用于您明确选择 `[1m]` 模型的情况。
 
 * 运行 `/model` 并选择不带 `[1m]` 后缀的变体以回退到标准上下文窗口
 * 在消息命名 `/usage-credits` 的地方，运行它以在 Pro、Max 和 Ultra 上为 1M 变体启用按量计费，或在 Team 和 Enterprise 上向您的管理员请求使用额度。启用使用额度后，重启 Claude Code 或启动新会话，按消息所说的进行。在此之前，会话保持在标准上下文限制。
@@ -1045,6 +1047,8 @@ API Error: Usage credits required for 1M context · run /usage-credits to turn t
 * 要从模型选择器中完全删除 1M 变体，请设置 [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](https://code.claude.com/docs/zh-CN/env-vars)
 
 在 v2.1.268 之前，消息以 `run /usage-credits to turn them on, or /model to switch to standard context` 结尾，没有提及重启。
+
+在 v2.1.172 之前的版本中，错误会在每个后续请求（包括 `/compact`）上重复；在这些版本上运行 `/clear` 以恢复。
 
 ### The prompt to confirm went unanswered
 
@@ -1073,7 +1077,7 @@ API 应用了与您的套餐配额无关的短期限流。
 API Error: Server is temporarily limiting requests (not your usage limit)
 ```
 
-Claude Code 通过真实限制响应所携带的统一配额标头的缺失来区分这些。从 v2.1.199 开始，无论您如何进行身份验证，此错误在显示之前都会以退避方式[自动重试](#automatic-retries)。在早期版本中，使用 claude.ai 订阅登录的会话在第一次出现时即使轮次失败；只有 API 密钥和 Enterprise 登录会重试它。
+Claude Code 通过真正的限制响应所携带的统一配额标头是否缺失，来区分这种情况与您的套餐限制。从 v2.1.199 起，无论您使用哪种身份验证方式，此错误在显示之前都会以退避方式[自动重试](#automatic-retries)。在更早的版本中，使用 claude.ai 订阅登录的会话在首次出现此错误时，当前轮次就会直接失败；只有使用 API 密钥和 Enterprise 登录时才会重试。
 
 **要做什么：**
 
@@ -1379,13 +1383,13 @@ Your organization has disabled API key authentication · Sign in again with your
 
 ### 您的组织已禁用 Claude 订阅访问
 
-您的 Claude 组织不允许使用订阅登录来登录 Claude Code。使用同一账户再次运行 `/login` 会返回相同的错误。
+此消息表示 API 不接受您所在 Claude 组织的订阅登录：
 
 ```text theme={null}
 Your organization has disabled Claude subscription access for Claude Code · Use an Anthropic API key instead, or ask your admin to enable access
 ```
 
-这是服务器端的组织设置，因此无法通过本地设置、环境变量或 CLI 标志覆盖。
+您无法通过本地设置、环境变量或 CLI 标志重新开启订阅访问。
 
 Agent SDK 和 `-p` 非交互模式会将其呈现为 `oauth_org_not_allowed` 错误代码。
 
@@ -1524,14 +1528,14 @@ Remote Control stopped — the app running this session is signed out of Claude.
 
 ```text theme={null}
 OAuth token revoked · Please run /login
-Please run /login · API Error: 401 OAuth token has expired ...
+Please run /login · API Error: 401 OAuth access token has expired ...
 ```
 
 在[非交互模式](https://code.claude.com/docs/zh-CN/headless.md)（`-p`）和 [Agent SDK](https://code.claude.com/docs/zh-CN/agent-sdk/overview.md) 中，消息如下，结构化错误代码为 `authentication_failed`：
 
 ```text theme={null}
 Failed to authenticate: OAuth token revoked. Please log in again or contact your administrator.
-Failed to authenticate. API Error: 401 OAuth token has expired ...
+Failed to authenticate. API Error: 401 OAuth access token has expired ...
 ```
 
 在 v2.1.287 之前，非交互模式和 Agent SDK 中的撤销消息为 `Your account does not have access to Claude. Please login again or contact your administrator.`
@@ -2553,7 +2557,7 @@ Context limit reached · /compact or /clear to continue
 Context limit reached · /compact or /clear to continue · auto-compact is off · /config to turn it on
 ```
 
-`/config` 中的**自动压缩**切换将 `autoCompactEnabled` 写入用户设置。该提示仅在 `/config` 更改会生效时出现。例如，当 [`DISABLE_AUTO_COMPACT`](https://code.claude.com/docs/zh-CN/env-vars) 或 [`DISABLE_COMPACT`](https://code.claude.com/docs/zh-CN/env-vars) 关闭自动压缩时，它不会出现。当更高优先级的作用域（如项目或托管设置）将 `autoCompactEnabled` 设置为 `false` 时，它也不会出现。在 v2.1.235 之前，该行没有自动压缩提示。
+`/config` 中的 **Auto-compact** 切换将 `autoCompactEnabled` 写入用户设置。该提示仅在 `/config` 更改会生效时出现。例如，当 [`DISABLE_AUTO_COMPACT`](https://code.claude.com/docs/zh-CN/env-vars) 或 [`DISABLE_COMPACT`](https://code.claude.com/docs/zh-CN/env-vars) 关闭自动压缩时，它不会出现。当更高优先级的作用域（如项目或托管设置）将 `autoCompactEnabled` 设置为 `false` 时，它也不会出现。在 v2.1.235 之前，该行没有自动压缩提示。
 
 Amazon Bedrock 将此条件报告为 `Input is too long for requested model.`，Claude Code 以相同方式处理。在 v2.1.217 之前，Claude Code 不识别 Bedrock 的措辞，因此自动压缩从不在其上触发，`/compact` 失败并显示相同错误。
 
@@ -2574,7 +2578,9 @@ Prompt is too long · automatic compaction failed: <the underlying error>
 
 当它将转发的内容不包含模型回复且您自己的文本少于约 1,000 个 token（如在超大粘贴后发送的短重试）时，Claude Code 会跳过此恢复。运行 `/clear` 以重新开始。在 v2.1.269 之前，每当压缩无法总结完整交换时就会失败，因此处于该状态的会话在每一轮都会再次遇到此错误。
 
-单交换对话没有更早的轮次可总结。当自动压缩会在其上运行时，Claude Code 会跳过尝试并解释请求中填充的内容。当 API 在其错误中不报告 token 计数时，消息读取：
+单次交流的对话没有可供总结的较早轮次。在本应对此类对话运行自动压缩时，您会看到以下消息之一。
+
+当 API 未在错误中报告 token 数量时，消息会在 `the provider said:` 之后引用提供商的错误，或显示为：
 
 ```text theme={null}
 Prompt is too long · this conversation is a single exchange and cannot be compacted — the request size comes mostly from system prompt, tool definitions, or attachments.
@@ -4382,7 +4388,7 @@ Claude Code couldn't restart. Your conversation is saved. Start Claude Code agai
 
 您在会话中运行了 [`/desktop`](https://code.claude.com/docs/zh-CN/desktop#coming-from-the-cli) 或其别名 `/app`，或在 shell 中运行了 [`claude --desktop`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags)，而 Claude Code 用于打开 Claude Desktop 的系统命令失败了。运行 `/desktop` 后，会话会留在终端中；`claude --desktop` 会输出不带 `Error:` 前缀的消息，并以状态 1 退出。
 
-括号中的文本指明了失败的命令，如果该命令产生了退出状态和错误输出，还会附上其退出状态和错误输出的第一行。在 macOS 上该命令是 `open`，如下例所示；在 Windows 上是 `rundll32`：
+失败的命令显示在括号中，如以下 macOS 示例所示：
 
 ```text theme={null}
 Error: Couldn't open Claude Desktop (`open` exited 1: LSOpenURLsWithRole() failed for the URL claude://resume?session=<session-id> with error -10814). Open Claude Desktop and try again.
@@ -4391,7 +4397,9 @@ Error: Couldn't open Claude Desktop (`open` exited 1: LSOpenURLsWithRole() faile
 **解决方法：**
 
 * 手动打开 Claude Desktop，然后再次运行 `/desktop` 或 `claude --desktop`
-* 要查看失败命令的完整错误输出，请使用 `/debug` 启用调试日志并再次运行 `/desktop`，或运行 `claude --desktop --debug-file <path>`，然后查看调试日志
+* 如需在 macOS 或 Windows 上查看失败命令的完整错误输出，请在开启调试日志的情况下重试，然后查看调试日志：
+  * 在会话中，先运行 `/debug`，再运行 `/desktop`
+  * 在 shell 中，运行 `claude --desktop --debug-file <path>`
 
 在 v2.1.285 之前，消息以 `Open Claude Desktop and run /desktop again.` 结尾。在 v2.1.275 之前，消息为 `Failed to open Claude Desktop. Please try opening it manually.`，且不会说明失败的内容。
 
@@ -4787,7 +4795,7 @@ Claude Code 不会保存任何内容，插件保持启用状态。
 
 **解决方法：**
 
-* 请您的 claude.ai 组织的管理员在 claude.ai 上更改该插件的必需状态
+* 请您的 claude.ai 组织的所有者在 [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) 中更改该插件的必需状态
 
 ### Plugin was not uninstalled
 
@@ -5548,8 +5556,8 @@ Can't open MCP settings while no terminal is attached to this background session
 
 **解决方法：**
 
-* 从 agent view 连接到该会话，然后再次运行该命令
-* 或者使用消息中指明的形式，例如 `/mcp reconnect <server>`、`/mcp enable` 或 `/mcp disable`，这些形式无需连接即可使用
+* 从 agent view [连接到该会话](https://code.claude.com/docs/zh-CN/agent-view.md#attach-to-a-session)，然后再次运行该命令
+* 要在不连接的情况下管理服务器，请从 [peek 面板](https://code.claude.com/docs/zh-CN/agent-view.md#peek-and-reply)发送 `/mcp reconnect <server>`、`/mcp enable <server>` 或 `/mcp disable <server>`
 
 ### Write or command blocked because the path cannot be safely resolved
 
@@ -5607,7 +5615,7 @@ This session is isolated in the worktree /path/to/worktree, but this command eva
 This session has no saved transcript — it was stopped before its first response finished. If it was backgrounded from another conversation, that one is still intact; `claude respawn <id>` starts this one fresh.
 ```
 
-在 [agent view](https://code.claude.com/docs/zh-CN/agent-view.md) 中打开同一会话的行时，列表下方会改为显示 `Press enter again to restart this session fresh`，在该行上再次按 `Enter` 会以空对话重新启动该会话。
+在 [agent view](https://code.claude.com/docs/zh-CN/agent-view.md) 中打开同一会话的行时，列表下方会改为显示 `Press Enter again to restart this session fresh`，在该行上再次按 `Enter` 会以空对话重新启动该会话。
 
 **解决方法：**
 
@@ -5952,7 +5960,7 @@ Subprocess initialization did not complete within 60000ms. Claude Code did not a
 * 要在 VS Code 中重试，请发送一条消息。如果错误是在您登录时出现的，请改为再次选择登录方式。
 * 要查看 Claude Code 进行到了哪一步，请点击对话错误下方的 **Show logs**，或从命令面板运行 **Claude Code: Show Logs**。[报告问题](https://github.com/anthropics/claude-code/issues)时，请附上 `Subprocess initialization` 行前后的条目。
 * 要检查您的网络，请参阅[网络配置](https://code.claude.com/docs/zh-CN/network-config.md)。如果消息提示您检查登录或身份验证，请参阅[登录和身份验证](https://code.claude.com/docs/zh-CN/troubleshoot-install.md#login-and-authentication)。
-* 如果消息指出 [SessionStart](https://code.claude.com/docs/zh-CN/hooks.md#sessionstart) 或 [Setup](https://code.claude.com/docs/zh-CN/hooks.md#setup) hook 尚未完成，请[检查您的 hook 运行了多长时间](https://code.claude.com/docs/zh-CN/hooks.md#debug-hooks)。在 VS Code 中，Claude Code 报告这些 hook 正在运行的前 10 分钟不计入 60 秒限制。请让运行缓慢的 hook 更快完成、降低非异步 hook 的 [`timeout`](https://code.claude.com/docs/zh-CN/hooks#common-fields)，或[移除该 hook](https://code.claude.com/docs/zh-CN/hooks.md#disable-or-remove-hooks)。
+* 如果消息指出 [SessionStart](https://code.claude.com/docs/zh-CN/hooks.md#sessionstart) 或 [Setup](https://code.claude.com/docs/zh-CN/hooks.md#setup) hook 尚未完成，请[检查您的 hook 运行了多长时间](https://code.claude.com/docs/zh-CN/hooks.md#debug-hooks)。请让运行缓慢的 hook 更快完成、降低非异步 hook 的 [`timeout`](https://code.claude.com/docs/zh-CN/hooks#common-fields) 字段，或[移除该 hook](https://code.claude.com/docs/zh-CN/hooks.md#disable-or-remove-hooks)。
 * 如果您的 Agent SDK 应用程序调用了 [`startup()`](https://code.claude.com/docs/zh-CN/agent-sdk/typescript#startup)，请将 `initializeTimeoutMs` 设置得足以覆盖整个启动过程，或者不设置它，这样最多 10 分钟的已报告 hook 时间不会计入。
 
 在 VS Code 扩展 v2.1.334 之前，请点击对话错误下方的 **View output logs** 以打开日志。
@@ -6784,7 +6792,7 @@ sandbox.filesystem.allowRead is ignored — managed settings set allowManagedRea
 
 ### Sandbox mask files left behind at write-deny paths
 
-`claude doctor` 和 `/status` 中的此警告会列出掩码文件：位于[沙箱](https://code.claude.com/docs/zh-CN/sandboxing.md)拒绝写入的路径上的 0 字节只读占位文件。在 Linux 和 WSL2 上启用沙箱隔离且开启文件系统隔离时会出现此警告。当包含这些文件的项目中没有打开任何 Claude Code 会话时，请从 shell 中删除它们。
+`claude doctor` 和 `/status` 中的此警告会列出掩码文件：位于[沙箱](https://code.claude.com/docs/zh-CN/sandboxing.md)拒绝写入的路径上的 0 字节只读占位文件。在 Linux 和 WSL2 上启用沙箱隔离且开启文件系统隔离时会出现此警告。
 
 在 `claude doctor` 中，警告为：
 
@@ -6795,9 +6803,9 @@ sandbox.filesystem.allowRead is ignored — managed settings set allowManagedRea
 
 **解决方法：**
 
-* 退出包含所列文件的项目中打开的所有 Claude Code 会话（包括 `/status` 显示该警告的任何会话），然后在 shell 中操作。另一个会话的沙箱仍在使用的占位文件是该会话写入保护中正在生效的一部分
-* 在 shell 中使用 `rm` 删除列出的每个文件，如果 `rm` 询问是否删除写保护文件，请确认。警告最多列出三个文件并统计其余数量，因此删除后请再次运行 `claude doctor`，直到警告不再出现
-* 如果您通过 "Yes, and don't ask again" 保存的权限选择没有生效，请在删除占位文件后重新保存
+* 退出所有可以写入所列文件所在位置的 Claude Code 会话。请检查包含这些文件的项目中的会话、该项目的 worktree 中的会话，以及将该项目添加为[工作目录](https://code.claude.com/docs/zh-CN/permissions.md#working-directories)的会话。包括[后台会话](https://code.claude.com/docs/zh-CN/agent-view.md#manage-sessions-from-the-shell)以及 `/status` 显示该警告的任何会话
+* 等待这些会话留下的仍在运行的命令完成。沙箱仍在使用的占位文件是其写入保护中正在生效的一部分
+* 在 shell 中使用 `rm` 删除列出的每个文件，如果 `rm` 询问是否删除写保护文件，请确认。警告最多列出三个文件并统计其余数量，因此删除后请在看到该警告的文件夹中再次运行 `claude doctor`，以列出接下来的文件
 
 在 v2.1.309 之前，该警告显示为 `Stale sandbox mask files left by a killed session`。
 

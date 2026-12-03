@@ -191,7 +191,7 @@ denied by policy: this host's bundle of logins and rules isn't turned on for PR 
 
 ## 关闭 PR Steward
 
-关闭 PR Steward 后，新的启动会停止。对于已带有 `claude-pr-steward-watching` 标签的 Pull Request，它会在一段时间内继续工作。当您为某位作者关闭它时，这段时间可能长达约一周。
+您可以关闭 PR Steward，使其不再在更多 Pull Request 上启动。关闭后，对于已带有 `claude-pr-steward-watching` 标签的 Pull Request，它会在一段时间内继续工作。当您为某位作者关闭它时，这段时间可能长达约一周。
 
 如果也要在这些 Pull Request 上停止 PR Steward，请先从此更改所涵盖的 Pull Request 中移除该标签。
 

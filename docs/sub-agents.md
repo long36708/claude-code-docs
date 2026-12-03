@@ -79,10 +79,10 @@ Explore 和 Plan 启动时不加载您的 CLAUDE.md 文件和 git 状态快照�
 > | claude-code-guide | Haiku | 当您提出关于 Claude Code 功能的问题时 |
 > | web-fetch | Haiku，或[无法使用 Haiku 时](https://code.claude.com/docs/zh-CN/tools-reference.md#which-model-the-web-fetch-subagent-runs-on)使用启动它的对话的模型 | 当 Claude 在[使用此子代理的会话](https://code.claude.com/docs/zh-CN/tools-reference.md#web-fetch-subagent)中读取网页时 |
 
-内置 subagents 在交互式会话中默认被注册。要限制它们：
+内置子代理在交互式会话中默认被注册。您可以通过拒绝规则或环境变量来限制它们：
 
-* 要阻止特定的内置类型，请将其添加到 `permissions.deny`，如[禁用特定 subagents](#disable-specific-subagents) 中所示。
-* 要防止 Claude 委托给任何 subagent，请使用 [`permissions.deny`](https://code.claude.com/docs/zh-CN/permissions#tool-specific-permission-rules) 拒绝 `Agent` 工具本身。
+* 要阻止 Claude 使用 [Agent 工具](https://code.claude.com/docs/zh-CN/tools-reference.md#agent-tool-behavior)启动特定的内置子代理，请添加拒绝规则，如[禁用特定子代理](#disable-specific-subagents)中所示。
+* 要阻止 Claude 使用 Agent 工具启动任何子代理，请将工具名称 `Agent` 添加到 [`permissions.deny`](https://code.claude.com/docs/zh-CN/permissions#tool-specific-permission-rules) 数组中。
 * 要仅移除内置的 `Explore` 和 `Plan` subagents，请设置 [`CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1`](https://code.claude.com/docs/zh-CN/env-vars)。Claude 直接读取和探索文件，而不是委托给它们。需要 Claude Code v2.1.198 或更高版本。
 * 在[非交互模式](https://code.claude.com/docs/zh-CN/headless.md) 和 [Agent SDK](https://code.claude.com/docs/zh-CN/agent-sdk/overview.md) 中，设置 [`CLAUDE_AGENT_SDK_DISABLE_BUILTIN_AGENTS=1`](https://code.claude.com/docs/zh-CN/env-vars) 以移除所有内置类型并仅提供您自己的。
 
@@ -273,7 +273,7 @@ frontmatter 定义子代理的元数据和配置。正文将成为指导子代�
 
 此工作目录检查覆盖包含您启动 Claude Code 的目录的整个仓库。当您的会话本身运行在一个链接的 [worktree](https://code.claude.com/docs/zh-CN/worktrees.md) 中时，该检查还覆盖该 worktree 所链接的主检出目录。
 
-对于 Bash 命令，Claude Code 还会从两个方面检查命令本身：
+对于 Bash 命令，Claude Code 还会检查命令本身：
 
 * 它会阻止将 git 重定向到主检出目录的命令。
 * 当无法从命令文本中验证命令运行的任何 git 都停留在 worktree 内时（例如命令名称是在运行时计算的），它会拒绝该命令。
@@ -474,9 +474,9 @@ experimental:
 
 #### 限制子代理可以使用的工具
 
-若要限制工具，请将 `tools` 字段用作允许列表，或将 `disallowedTools` 字段用作拒绝列表。如果两者都设置，会先应用 `disallowedTools`，然后根据剩余的工具池解析 `tools`。同时列在两者中的工具会被移除。
+若要限制子代理的工具，请使用 `tools` 或 `disallowedTools` 字段。如果两者都设置，会先应用 `disallowedTools`，然后根据剩余的工具池解析 `tools`。同时列在两者中的工具会被移除。
 
-此示例使用 `tools` 只允许 Read、Grep、Glob 和 Bash。该子代理仍可通过 Bash 更改文件：
+此示例将 `tools` 设置为 Read、Grep、Glob 和 Bash。该子代理仍可通过 Bash 更改文件：
 
 ```yaml theme={null}
 ---
@@ -533,6 +533,8 @@ disallowedTools: mcp__github
 >
 > 在 2.1.63 版本中，Task 工具被重命名为 Agent。设置和 Agent 定义中现有的 `Task(...)` 引用仍可作为别名使用。
 
+此示例将 `worker` 和 `researcher` 指定为 `coordinator` Agent 可生成的子代理类型：
+
 ```yaml theme={null}
 ---
 name: coordinator
@@ -541,7 +543,7 @@ tools: Agent(worker, researcher), Read, Bash
 ---
 ```
 
-这是一个允许列表：只能生成 `worker` 和 `researcher` 子代理。如果 Agent 尝试生成任何其他类型，请求会失败，并且 Agent 在其提示词中只能看到允许的类型。若要阻止特定 Agent 同时允许所有其他 Agent，请改用 [`permissions.deny`](#disable-specific-subagents)。
+若要阻止特定 Agent 同时允许所有其他 Agent，请改用 [`permissions.deny`](#disable-specific-subagents)。
 
 若要允许不受限制地生成任何子代理，请使用不带括号的 `Agent`：
 
@@ -760,7 +762,7 @@ chmod +x ./scripts/validate-readonly-query.sh
 
 #### 禁用特定子代理
 
-您可以将特定子代理添加到[设置](https://code.claude.com/docs/zh-CN/settings-reference.md#permission-settings)中的 `deny` 数组，以阻止 Claude 使用它们。使用 `Agent(subagent-name)` 格式，其中 `subagent-name` 与子代理的 name 字段匹配。
+若要阻止 Claude 使用 [Agent 工具](https://code.claude.com/docs/zh-CN/tools-reference.md#agent-tool-behavior)启动特定子代理，请为每个子代理在[设置](https://code.claude.com/docs/zh-CN/settings-reference.md#permission-settings)的 `deny` 数组中添加一条规则。使用 `Agent(subagent-name)` 格式，其中 `subagent-name` 与子代理的 name 字段匹配。
 
 ```json theme={null}
 {
@@ -900,6 +902,10 @@ Have the code-reviewer subagent look at my recent changes
 已启用[插件](https://code.claude.com/docs/zh-CN/plugins/overview.md)提供的子代理会以其作用域名称显示在自动补全列表中，例如 `my-plugin:code-reviewer`；当插件[将 Agent 组织到子文件夹中](#choose-the-subagent-scope)时，则显示为 `my-plugin:review:security` 这样的名称。
 
 您也可以不使用选择器而手动输入提及：本地子代理使用 `@agent-<name>`，插件子代理使用 `@agent-` 后跟作用域名称，例如 `@agent-my-plugin:code-reviewer`。输入这种形式时，自动补全列表显示的是匹配的文件而不是 Agent，但提交时该 Agent 提及仍会被正确解析。
+
+> [!NOTE]
+>
+> 在本地 Desktop 会话中，如果您在发送第一条消息之前输入 `@` 并选择一个用户级子代理，[整个会话都会](https://code.claude.com/docs/zh-CN/desktop.md#cli-flag-equivalents)以该子代理的系统提示词和工具限制运行。
 
 **以子代理身份运行整个会话。** 传递 [`--agent <name>`](https://code.claude.com/docs/zh-CN/cli-reference) 可启动一个会话，让主线程本身采用该子代理的工具限制和模型：
 
@@ -1306,7 +1312,7 @@ autoCompactWindow: 200000
 
 ### 关闭分叉模式
 
-分叉模式允许 Claude 自行启动分叉。要阻止 Claude 启动分叉：
+分叉模式允许 Claude 自行启动分叉。您可以通过拒绝规则或关闭分叉模式来阻止 Claude 启动分叉：
 
 * **仅停止分叉**：在您的[设置](#disable-specific-subagents)中将 `"Agent(fork)"` 添加到 `permissions.deny`。
 * **关闭分叉模式**：按照[让 Claude 等待子代理](#let-claude-wait-for-a-subagent)中的步骤，将 `CLAUDE_CODE_FORK_SUBAGENT` 设置为 `0`。

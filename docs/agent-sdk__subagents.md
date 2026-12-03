@@ -164,7 +164,7 @@ Focus on:
 
 默认情况下，主 Agent 生成的子代理[在后台运行](https://code.claude.com/docs/zh-CN/sub-agents.md#run-subagents-in-foreground-or-background)。Agent 工具结果包含 `status: "async_launched"`，报告会在之后的轮次中送达。
 
-当 Claude 的下一步操作需要该报告时，它会等待：调用会阻塞并返回 `status: "completed"`。要自行做出此选择：
+当 Claude 的下一步操作需要该报告时，它会等待：调用会阻塞并返回 `status: "completed"`。您可以在提示词中要求 Claude 等待，也可以在定义中让某个 Agent 保持在后台运行：
 
 * **在提示词中**：要求 Claude 等待，例如"run the test-runner agent and wait for it"
 * **在定义中**：将 `background` 设置为 `true`，使该 Agent 保持在后台运行

@@ -51,7 +51,7 @@
 
 **5. 点击 Turn on**
 
-在 **Choose what Claude does on these repositories** 对话框中，保持选中 **Code review**。如果 **Steward** 处于选中状态且您可以更改它，请取消选中，除非您也希望在这些仓库上启用 [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward.md)。然后点击 **Turn on**，这一步才会真正启用 Code Review。
+在 **Choose what Claude does on these repositories** 对话框中，保持选中 **Code review** 复选框。如果 **Steward** 复选框处于选中状态且您可以更改它，请取消选中，除非您也希望在这些仓库上启用 [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward.md)。然后点击 **Turn on**。
 
 如果您以其他方式关闭该对话框，仓库仍会保持已添加状态。届时如需启用 Code Review，请再次使用 **Review** 下的开关。
 
@@ -156,7 +156,7 @@
 
 ### 关闭 Code Review 或移除仓库
 
-在 [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) 中，根据您要停止的内容选择相应的控件：
+在 [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) 中，您可以为单个仓库、某个 GitHub 组织或全部内容关闭 Code Review，也可以移除仓库：
 
 * **单个仓库，保留在列表中**：点击其所在行的 **Edit**，然后关闭 **Code review**。表中会将该仓库显示为 Off。
 * **单个仓库，将其移除**：点击其所在行的 **Edit**，然后点击对话框底部的 **Remove repository**。之后其他 Claude 组织就可以设置该仓库。当该仓库所属的 GitHub 组织被整体覆盖时，无法将其移除；请改为关闭其 **Code review** 开关。

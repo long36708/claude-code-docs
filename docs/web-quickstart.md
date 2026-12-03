@@ -141,7 +141,7 @@ gh auth login
 [权限模式控件](https://code.claude.com/docs/zh-CN/permission-modes.md#switch-permission-modes)显示会话将在其中运行的权限模式：
 
 * **Auto**：分类器审查 Claude 的操作，而不是询问您。除非您的组织关闭了[自动模式](https://code.claude.com/docs/zh-CN/permission-modes.md#eliminate-prompts-with-auto-mode)，否则会显示此选项。在 claude.ai/code 上，如果它显示为灰色，请选择支持自动模式的模型
-* **Accept edits**：Claude 进行更改并推送分支而无需停止以获得批准
+* **Accept edits**：Claude 可以运行大多数 shell 命令并进行大多数文件编辑，而无需询问您
 * **Plan**：Claude 提出方法并等待您批准后再编辑文件
 
 云会话不提供 Manual 或 Bypass 权限。请参阅[权限模式的完整列表](https://code.claude.com/docs/zh-CN/permission-modes.md#available-modes)了解每种权限允许的操作。

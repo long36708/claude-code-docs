@@ -429,7 +429,7 @@ Claude Code 从工具调用的成功返回时写入此事件，因此引发错�
 }
 ```
 
-该值可以是可执行文件的路径，包括包含空格的路径，或带有参数的 shell 命令行。在 Windows 上，该值始终通过 shell 运行，因此在 JSON 值内引用包含空格的路径。
+将 `otelHeadersHelper` 键设置为可执行文件的绝对路径，或带有参数的 shell 命令行。在 Windows 上，请在 JSON 值内为包含空格的路径加上引号。
 
 #### 脚本要求
 
@@ -1311,7 +1311,7 @@ Claude Code 已停止发送 `claude_code.safety_event`：
 * `marketplace.name`：安装插件所用的市场（如已知）。在与 `plugin.name` 相同的条件下脱敏为 `"third-party"`
 * `plugin.version`：插件清单中的版本。仅当名称未脱敏且清单声明了版本时才包含
 * `plugin.scope`：插件的来源类别：`"official"`、`"community"`、`"org"`、`"user-local"` 或 `"default-bundle"`
-* `enabled_via`：插件被启用的方式：`"default-enable"`、`"org-policy"`、`"admin-install"`、`"seed-mount"` 或 `"user-install"`。`"admin-install"` 值表示该插件在 [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) 中被设置为您组织的必需插件或自动安装插件。在 v2.1.246 之前，Claude Code 将这些插件报告为 `"user-install"` 或 `"seed-mount"`
+* `enabled_via`：插件的启用方式：`"default-enable"`、`"org-policy"`、`"admin-install"`、`"seed-mount"` 或 `"user-install"`。`"admin-install"` 值表示该插件在 [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) 中，或在新版布局的 **Plugins** 或 **Marketplaces** 页面中被设置为必需或自动安装。在 v2.1.246 之前，Claude Code 将这些插件报告为 `"user-install"` 或 `"seed-mount"`
 * `plugin_id_hash`：插件名称和市场的确定性哈希值，仅发送到您配置的导出器。可让您在不记录名称的情况下统计整个设备群中加载的不同第三方插件数量。对于[从 claude.ai 同步的插件](https://code.claude.com/docs/zh-CN/plugins/loading.md#synced-plugins)，Claude Code 会将插件名称与 claude.ai 为该插件报告的市场名称一起进行哈希，若无则与 `synced` 一起哈希。在 v2.1.246 之前，Claude Code 在哈希中不使用 claude.ai 报告的市场名称
 * `has_hooks`：插件是否通过 [hook 配置](https://code.claude.com/docs/zh-CN/plugins/components.md#hooks)或作为 [mod](https://code.claude.com/docs/zh-CN/plugins/mods/overview.md#how-a-mod-works) 提供 hook
 * `has_mcp`：插件是否提供 MCP 服务器
@@ -1344,7 +1344,7 @@ Claude Code 已停止发送 `claude_code.safety_event`：
 
 在 Claude Code 解析提示词中的 `@` 提及时记录。并非每个提及都会发出事件：权限拒绝、文件过大、PDF 引用附件以及目录列出失败等提前退出的路径会直接返回而不记录。
 
-每次 Claude Code 读取提示词时，最多记录 100 个 `mention_type` 为 `"agent"` 的事件和 100 个 `mention_type` 为 `"mcp_resource"` 的事件。超出任一限制的提及仍会被解析，但不会发出事件。
+每次 Claude Code 读取提示词时，`mention_type` 为 `"agent"` 的事件最多记录 100 个，为 `"mcp_resource"` 的事件最多记录 100 个。超出任一上限的提及仍会被解析，但不会发出事件。
 
 **事件名称**：`claude_code.at_mention`
 
@@ -1729,7 +1729,7 @@ export OTEL_RESOURCE_ATTRIBUTES="enduser.id=jdoe@example.com,enduser.directory_i
 
 没有 `OTEL_LOG_TOOL_DETAILS`，这些事件会丢弃识别详情：
 
-* `tool_result`：保留 `mcp_server_scope` 和一个对用户配置的服务器脱敏为字面值 `"mcp_tool"` 的 `tool_name`，省略参数内容。对于 Claude Desktop 的内置服务器，在 Claude Desktop 拥有的会话中，它还保留 `tool_parameters` 内的 `mcp_server_name`/`mcp_tool_name` 对，与 `tool_decision` 相同的主机编写异常
+* `tool_result`：保留 `mcp_server_scope` 和一个对用户配置的服务器脱敏为字面值 `"mcp_tool"` 的 `tool_name`，省略参数内容。对于 Claude Desktop 的内置服务器，在 Claude Desktop 拥有的会话中，它还保留 `tool_parameters` 内的 `mcp_server_name`/`mcp_tool_name` 对，与 `tool_decision` 中由宿主定义名称的例外情况相同
 * `tool_decision`：保留 `tool_source` 和一个对用户配置的服务器脱敏为字面值 `"mcp_tool"` 的 `tool_name`，省略参数内容。对于 Claude Desktop 的内置服务器，在 Claude Desktop 拥有的会话中，它还保留 `tool_parameters` 内的 `mcp_server_name`/`mcp_tool_name` 对
 * `mcp_server_connection`：省略 `server_name` 和错误消息，但保留 `is_plugin`、`plugin_id_hash` 和 `plugin.name`，非 Anthropic 插件名称被脱敏为字面值 `"third-party"`，因此插件提供的服务器在没有详细日志的情况下仍然可以区分
 
@@ -1737,7 +1737,7 @@ export OTEL_RESOURCE_ATTRIBUTES="enduser.id=jdoe@example.com,enduser.directory_i
 
 涉及 `safety_event` 的行仅适用于 v2.1.307 至 v2.1.311 版本中[仍发送该事件](#safety-event)的会话。
 
-构建检测规则时，查找您想要监控的信号并查询您的后端以获取相应的事件和属性：
+对于检测规则，下表列出了各个信号及要查询的事件和属性：
 
 | 信号 | 事件 | 关键属性 |
 | - | - | - |

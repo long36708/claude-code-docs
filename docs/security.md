@@ -26,11 +26,11 @@
 为了降低代理系统中的风险：
 
 * **沙箱化 Bash 工具**：通过文件系统和网络隔离对 Bash 命令进行[沙箱](https://code.claude.com/docs/zh-CN/sandboxing.md)处理。使用 `/sandbox` 进行配置
-* **工作目录边界**：在 Manual mode 中，Claude Code 的文件工具在读取或写入启动它的文件夹及其子文件夹之外的内容之前会先询问您。该边界是一个权限提示，因此您批准的 Bash 命令仍然可以写入您的用户账户有权写入的任何位置
+* **工作目录边界**：在 Manual mode 中，Claude Code 的文件工具在读取或写入启动它的文件夹及其子文件夹之外的内容之前会先询问您。它会无需询问地读取和写入自身的某些文件，例如自动记忆文件。该边界是一个权限提示，因此您批准的 Bash 命令仍然可以写入您的用户账户有权写入的任何位置
   * 要在没有提示的情况下读取某个文件夹，请将其添加为[额外目录](https://code.claude.com/docs/zh-CN/permissions.md#working-directories)
   * 要在操作系统层面限制 Bash 命令，请启用[沙箱隔离](https://code.claude.com/docs/zh-CN/sandboxing.md#filesystem-isolation)
 * **提示疲劳缓解**：支持按用户、按代码库或按组织的白名单常用安全命令
-* **Accept Edits 模式**：自动批准文件编辑和一组固定的文件系统 Bash 命令，如 `mkdir`、`touch`、`rm`、`mv`、`cp` 和 `sed`，用于工作目录中的路径。其他 Bash 命令和超出范围的路径仍然会提示
+* **Accept Edits 模式**：自动批准文件编辑和一组固定的文件系统 Bash 命令，如 `mkdir`、`touch`、`rm`、`mv`、`cp` 和 `sed`，用于工作目录中的路径。在您的计算机上，其他非只读的 Bash 命令以及超出范围的路径仍然会提示。对于云端会话，请参阅[权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md#switch-permission-modes)
 
 ### 用户责任
 

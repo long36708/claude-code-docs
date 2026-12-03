@@ -151,6 +151,26 @@ Hooks 使用与 `settings.json` 中相同的格式。
 
 如果您使用组的配置来设置 API 请求的去向，这仅适用于 Claude Code，而不适用于调用该 API 的其他工具。
 
+#### 恢复组配置的早期版本
+
+要查看或恢复组配置或通用配置的早期版本，请使用其版本菜单：
+
+**1. 打开配置**
+
+在 [**Organization settings > Claude Code > Managed settings**](https://claude.ai/admin-settings/claude-code) 中，打开该配置并选择 **Advanced** 选项卡。
+
+**2. 选择版本**
+
+在 `settings.json` 旁边的版本菜单中，根据保存时间和保存者选择一个版本，并查看其设置。已离开您组织的人员显示为 **Unknown organization member**。
+
+**3. 恢复该版本**
+
+点击 **Restore this version**，这会将其设置保存为最新版本。接收该配置的成员会在大约一小时内获得恢复后的设置，但[仅在下次启动时生效的键](#fetch-and-caching-behavior)除外。
+
+要获取该组使用您的组织范围配置时的设置，请打开[组织范围配置](https://claude.ai/admin-settings/claude-code/managed-settings/org-wide)。如果您需要更早的版本，请从该页面的版本菜单中选择。然后将这些设置复制到该组的配置中。如果您在组织范围页面上点击 **Restore this version**，则会更改组织范围配置。
+
+组配置或通用配置被删除后将无法恢复，因此请先复制其设置。在从配置中移除机密之前，请查看哪些内容[会保留在早期版本中](#security-considerations)。
+
 #### 通过脚本将设置复制到组配置中
 
 要通过脚本将某项设置复制到每个组配置和通用配置中，请使用目前处于 beta 阶段的 [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings)。只有 Primary Owner 才能创建它所需的 [Admin API 密钥](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization)。请在单独的请求中发送每个配置的完整设置（包括复制的设置），因为该 API 会替换已存储的设置。
@@ -298,7 +318,7 @@ Claude Code 会将大多数设置更新应用到正在运行的会话中，无�
 
 默认情况下，如果启动时远程设置获取失败，CLI 会使用未过期的缓存设置继续运行，但存在[例外情况](#fetch-and-caching-behavior)。Claude Code [暂缓的值](#fetch-and-caching-behavior)在获取成功之前保持暂缓。
 
-如果在缓存的设置已过期或不存在时获取失败，使用已保存 Team 或 Enterprise claude.ai 登录的开发者[通常无法启动会话](#fetch-and-caching-behavior)。确实启动的会话可能会在没有服务器托管设置的情况下运行，并仍然应用设备上的任何[端点托管设置](https://code.claude.com/docs/zh-CN/managed-settings.md#delivery-mechanisms)。要阻止客户端在使用缓存的或缺失的服务器托管设置时启动，请在您的托管设置中设置 `forceRemoteSettingsRefresh: true`。
+如果在缓存的设置已过期或不存在时获取失败，使用已保存 Team 或 Enterprise claude.ai 登录的开发者[通常无法启动会话](#fetch-and-caching-behavior)。确实启动的会话可能会在没有服务器托管设置的情况下运行，并仍然应用设备上的任何[端点托管设置](https://code.claude.com/docs/zh-CN/managed-settings.md#delivery-mechanisms)。要阻止客户端在使用缓存的或缺失的服务器托管设置时启动，请在端点托管设置中设置 `forceRemoteSettingsRefresh: true`。
 
 通过 [Claude apps 网关](#platform-availability)登录的客户端无论是否设置此项都会等待启动时的获取，并按如下方式处理获取失败：
 
@@ -372,9 +392,9 @@ Claude Code 并非总能显示该对话框。以下各种情况说明了无法�
 * **`claude install` 或 `claude update`**：在这两个命令中的任何一个运行期间，Claude Code 都不会显示该对话框。命令会使用上次批准的设置运行，对话框会在您的下一个交互式会话中出现。如果 Claude Code 在启动时等待设置获取（例如设置了 [`forceRemoteSettingsRefresh`](#enforce-fail-closed-startup)，或在 [Claude apps 网关](https://code.claude.com/docs/zh-CN/claude-apps-gateway)部署中），它会改为在命令运行期间显示该对话框，并且从管道运行的安装会失败；请参阅[安装期间出现 `Raw mode is not supported`](https://code.claude.com/docs/zh-CN/troubleshoot-install#raw-mode-is-not-supported-during-install)。在 v2.1.246 之前，Claude Code 在这两个命令运行期间也会尝试显示该对话框。
 * **输出到终端但无法从键盘读取的 `claude plugin` 命令**：当 Claude Code 在启动时不等待设置获取时，该命令不会应用下发的设置。在没有[缓存设置](#fetch-and-caching-behavior)的情况下，更改您的插件或市场的命令会[报错停止](https://code.claude.com/docs/zh-CN/errors.md#managed-settings-need-your-approval)。在有缓存设置的情况下，它会使用上次批准的设置运行。对话框会在您下次于终端中运行 `claude` 时出现。
 
-  当您通过管道传入或重定向其输入，并且在 macOS 和 Linux 上它也无法打开 `/dev/tty` 时，该命令无法从键盘读取。如果您同时通过管道传出或重定向其输出，则该运行会变为非交互式，下发的设置仅对该次运行生效。
+  在 Windows 上，当您通过管道传入或重定向其输入时，该命令无法从键盘读取；在 macOS 和 Linux 上，则是在您通过管道传入或重定向其输入、并且它也无法打开 `/dev/tty` 时无法读取。如果您同时通过管道传出或重定向其输出，则该运行会变为非交互式，下发的设置仅对该次运行生效。
 * **错误在您作答之前关闭了对话框**：Claude Code 不应用下发的设置，并保留上次批准的设置。它会在下一个能够显示该对话框的会话中再次显示它。
-* **非交互式运行**，例如 `claude -p`、Agent SDK 会话，或 VS Code 扩展聊天面板或桌面应用 Code 标签页中的会话：Claude Code 无法显示该对话框。当下发的设置需要批准时，它们仅对该次运行生效。
+* **非交互式运行**，例如 `claude -p`、Agent SDK 会话，或 VS Code 扩展聊天面板中的会话或桌面应用 Code 标签页中的会话：Claude Code 无法显示该对话框。当下发的设置需要批准时，这些设置将在该次运行中直接生效。
 
   Claude Code 不会将这些设置记录为已批准，也不会将它们写入[本地缓存](#fetch-and-caching-behavior)，下一个交互式会话会显示该对话框。在用户于交互式会话中批准之前，每次非交互式运行都会在启动时重新获取设置。
 
@@ -454,6 +474,10 @@ Claude Code 同样根据下发的值来决定 [`API_FORCE_IDLE_TIMEOUT`](https:/
 要记录对本地设置文件（包括 `managed-settings.json`）的编辑，请使用 [`ConfigChange` hooks](https://code.claude.com/docs/zh-CN/hooks#configchange)。当服务器管理的设置到达或刷新时，或当 MDM 配置文件或注册表策略更改时，Claude Code 不会运行它们，并且 hook 无法阻止 `policy_settings` 更改。
 
 要限制用户可以使用客户端提供的凭证访问的组织，请参阅 Claude 帮助中心中的[使用租户限制强制执行网络级访问控制](https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions)。为了获得更强的强制执行保证，请在已在 MDM 解决方案中注册的设备上使用[端点管理的设置](https://code.claude.com/docs/zh-CN/managed-settings.md#delivery-mechanisms)。
+
+> [!WARNING]
+>
+> 当您从服务器管理的配置中移除机密时，该机密仍会保留在该配置的早期版本中。请同时轮换该机密。
 
 ## 另请参阅
 

@@ -737,6 +737,18 @@ Claude 从对话中已有的内容回答附加问题：你的消息、它的回�
 
 会话回顾在所有计划和提供商上默认启用。要关闭自动回顾，请打开 `/config` 并关闭**会话回顾**。自动回顾永远不会在非交互模式下出现。Claude Code 将自动回顾和 `/recap` 输出都限制在 400 个字符以内。
 
+## 在达到用量限制后短暂继续工作
+
+如果您在任务进行中达到 claude.ai 套餐的 5 小时[用量限制](https://code.claude.com/docs/zh-CN/errors.md#youve-hit-your-session-limit)，Claude 可以短暂继续工作，以便到达一个合适的停止点。这部分工作使用收尾额度运行，并计入您的每周限制。
+
+在 Claude 使用该额度期间，提示词下方会显示一行以如下内容开头的文字：
+
+```text theme={null}
+Usage limit reached · wrapping up · limit resets 3:45pm · clau.de/wrap-up
+```
+
+如需在额度用完后继续工作，请在 Claude Code 输入框中运行 [`/usage-credits`](https://code.claude.com/docs/zh-CN/costs#add-usage-credits-to-your-subscription)，或[等待重置](#wait-for-a-usage-limit-to-reset)。有关哪些用户符合条件以及该额度的适用频率，请参阅帮助中心的 [Claude Code Wrap-Up Allowance](https://support.claude.com/en/articles/17040437-claude-code-wrap-up-allowance)。
+
 ## 等待使用限制重置
 
 当 claude.ai [使用限制](https://code.claude.com/docs/zh-CN/errors.md#youve-hit-your-session-limit) 在任务中途停止 Claude 时，Claude Code 会在打开的会话中等待，并在限制重置后自动继续该任务。在使用 claude.ai 订阅登录的交互式会话中，自动继续功能默认处于启用状态。需要 Claude Code v2.1.234 或更高版本。

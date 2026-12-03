@@ -53,7 +53,7 @@
 然后准备好您的更改和会话：
 
 * **已完成的更改（用于 `/ship`）**：更改需位于 GitHub 上某个仓库的本地克隆中。它可以是未提交的、已提交在默认分支以外的分支上的，或者已经在您自己打开的 Pull Request 中。如果仓库托管在 GitHub 以外的地方，`/ship` 不会创建 Pull Request。Claude 会审查您的更改，然后可以[监视您的分支](#watch-a-branch-on-another-host)。在 v2.1.331 之前，在这种情况下不会开始任何监视
-* **只包含您希望放入 Pull Request 的文件（用于 `/ship`）**：`/ship` 可能会提交您所有未提交的更改，包括新文件。请在 shell 中运行 `git status`。删除每个不希望放入 Pull Request 的新文件，或使用 `git stash push -u -- <file>` 将其暂存
+* **只包含您希望放入 Pull Request 的文件（用于 `/ship`）**：`/ship` 可能会提交您所有未提交的更改，包括新文件。请在 shell 中运行 `git status`。删除每个不希望放入 Pull Request 的新文件，或使用 `git stash push -u -- <file>` 将其搁置
 * **这些文件中不含机密信息（用于 `/ship`）**：`/ship` 按文件名（例如 `.env`）查找机密信息，因此请您自己检查文件内容。诸如 `Read(./notes.txt)` 之类的拒绝规则并不能将文件排除在提交之外
 * **GitHub 上已打开的 Pull Request（用于 `/steward`）**：它必须是您自己的，并且其分支已在您的本地克隆中检出。对于 GitHub 以外的托管平台，请参阅[在其他托管平台上监视分支](#watch-a-branch-on-another-host)
 * **权限模式**：如果希望 Claude 在无人值守的情况下处理 Pull Request，请选择[自动模式](https://code.claude.com/docs/zh-CN/permission-modes.md#eliminate-prompts-with-auto-mode)。在[手动模式和 `acceptEdits` 模式](https://code.claude.com/docs/zh-CN/permission-modes#available-modes)下，Claude 会在每个权限提示处等待。在 `bypassPermissions` 模式下，不会开始任何监视。在 v2.1.331 或更高版本中，`/ship` 不会在计划模式下启动
@@ -103,7 +103,7 @@
 
 要跳过审查并启动监视，请在 Claude Code 输入框中键入 `/steward`。可以对您自己打开的 Pull Request 使用它，或在监视结束后用它重新开始。在让监视无人值守之前，请参阅[监视在您的计算机上运行的代码](#code-that-a-watch-runs-on-your-computer)。
 
-`/steward` 与 [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward.md)（由组织设置的 Agent）是不同的。如果 PR Steward 已经在处理您的 Pull Request，则不会开始监视。
+`/steward` 与 [PR Steward](https://code.claude.com/docs/zh-CN/pr-steward.md)（由组织设置的 Agent）是不同的。如果您的 Pull Request 带有 PR Steward 标签，请在开始监视之前[从 PR Steward 接管](https://code.claude.com/docs/zh-CN/ship-command-troubleshooting.md#your-pull-request-or-branch-isn’t-ready-for-a-watch)。
 
 ## 监视期间 Claude 会做什么
 
@@ -134,7 +134,7 @@ git push -u origin <branch>
 
 在 gitlab.com、bitbucket.org 或 dev.azure.com 上，接下来请打开您的 Merge Request 或 Pull Request。这样 Claude Code 就可以[使用您的 git 登录身份读取其检查和评论](#checks-and-comments-on-gitlab-bitbucket-and-azure-devops)。然后在 Claude Code 输入框中输入 `/ship`，或输入 `/steward` 以启动不先进行审查的监视。
 
-借助您的 git 登录身份，Claude 可以在自动模式下不经询问执行以下操作：
+借助您的 git 登录身份，Claude 可以在自动模式下不经询问执行以下这类操作：
 
 * 将基础分支合并到您的分支中以解决冲突
 * 合并其他人推送到您分支的内容

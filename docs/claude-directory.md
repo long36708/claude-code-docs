@@ -217,7 +217,9 @@ Configuration files
 
 ## 选择正确的文件
 
-不同类型的自定义位于不同的文件中。使用此表找到更改应该放在哪里。
+不同类型的自定义位于不同的文件中。
+
+下表显示了常见更改应该放在哪里：
 
 | 您想要 | 编辑 | 范围 | 参考 |
 | :- | :- | :- | :- |
@@ -352,7 +354,7 @@ Claude Code 在这些情况下跳过基于年龄的扫描：
 
 暂存是 Claude Code 为 Claude 提供的每个会话目录，用于临时文件：中间结果、辅助脚本和不属于您的项目的草稿。当 Claude 说它将某些内容保存"到暂存"时，该文件就在那里。Claude 使用它而不是 `/tmp`，可以在其中创建、编辑和读取文件而无需权限提示。
 
-暂存位于 Claude Code 的临时目录下，而不是 `~/.claude`。找到您的平台的当前会话路径：
+暂存区位于 Claude Code 的临时目录下，而不是 `~/.claude`。各平台上的路径如下：
 
 * **macOS**：`/private/tmp/claude-<uid>/<project>/<session-id>/scratchpad/`
 * **Linux**：`/tmp/claude-<uid>/<project>/<session-id>/scratchpad/`，或当您的系统设置 `$TMPDIR` 时在其下的相同形状
@@ -391,7 +393,7 @@ Claude Code 在这些情况下跳过基于年龄的扫描：
 
 ### 纯文本存储
 
-记录和历史在静止时未加密。操作系统文件权限是唯一的保护。如果工具读取 `.env` 文件或命令打印凭证，该值将写入 `projects/<project>/<session>.jsonl`。要减少暴露：
+会话记录和历史在静态存储时未加密。操作系统文件权限是唯一的保护。如果工具读取 `.env` 文件或命令打印出凭据，该值将写入 `projects/<project>/<session>.jsonl`。您可以通过以下方式减少暴露：
 
 * 降低 `cleanupPeriodDays` 以缩短 Claude Code 保留记录的时间
 * 设置 [`desktopSessionCleanupPeriodDays`](https://code.claude.com/docs/zh-CN/settings-reference#desktopsessioncleanupperioddays) 以给 Claude Desktop 和 Cowork 记录设置年龄限制

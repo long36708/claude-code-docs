@@ -8,7 +8,9 @@
 
 本页面涵盖 CLI 启动、CLI 进程退出、大型工具调用和结果、流式输入以及结构化输出中的 Agent SDK 错误。本页面上的条目按您看到的错误进行分类。每个条目说明了原因和解决方法。
 
-与特定功能相关的症状，例如 hook 未触发或 skill 未被使用，在该功能的页面上有故障排除部分。在此表中查找您的症状，即可找到涵盖该症状的部分或页面：
+与特定功能相关的症状，例如 hook 未触发或 skill 未被使用，在该功能的页面上有故障排除部分。
+
+下表列出了各症状以及涵盖每个症状的部分或页面：
 
 | 症状 | 转到 |
 | :- | :- |
@@ -73,7 +75,9 @@ Refusing to execute batch script 'C:\\Users\\you\\AppData\\Roaming\\npm\\claude.
 
 ### CLIConnectionError: Failed to start Claude Code
 
-SDK 在已解析的路径处找到了一个文件，但无法启动它。Python 将这些失败作为 `CLIConnectionError` 引发。TypeScript 拒绝消息迭代并显示没有 SDK 类的错误。下表将每条消息映射到它告诉您的内容。匹配您看到的消息：
+SDK 在已解析的路径处找到了一个文件，但无法启动它。Python 将这些失败作为 `CLIConnectionError` 引发。TypeScript 拒绝消息迭代并显示没有 SDK 类的错误。
+
+下表说明了每条消息的含义：
 
 | 消息 | SDK | 它告诉您什么 |
 | - | - | - |

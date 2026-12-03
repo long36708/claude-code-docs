@@ -43,7 +43,7 @@ mod 添加的任何内容都不会出现：没有命令、没有绘图，也没�
 
 mod 添加的任何内容都不会出现，`/plugin` 中的 [`mods active` 行](https://code.claude.com/docs/zh-CN/plugins/mods/overview#see-which-mods-a-session-loaded) 不命名它。hooks 模块未加载。当 Claude Code 拒绝它时，调试日志有一行以 `hooks module`、mod 的名称和 `not loaded:` 开头，如 `hooks module first-mod@inline not loaded: disableAllHooks in managed settings`，用于使用 `--plugin-dir` 加载的 mod。
 
-读取冒号后的原因。[拒绝消息](#refusal-messages) 部分列出了每一个。如果日志中没有这样的行，请逐一处理此组中的其他条目。
+在调试日志中，找到 `not loaded:` 之后的文本，并在[拒绝消息](#refusal-messages)中查找它。如果调试日志中没有针对您的 mod 的 `not loaded:` 行，请逐一处理 [mod 不加载](#the-mod-doesn’t-load)下的其他条目。
 
 某些设置会阻止 mod，同时让其插件的其余部分继续工作。[启用或关闭 mod](https://code.claude.com/docs/zh-CN/plugins/mods/overview.md#turn-mods-on-or-off) 列出了这些设置。
 
@@ -51,7 +51,7 @@ mod 添加的任何内容都不会出现，`/plugin` 中的 [`mods active` 行](
 
 该行以 mod 的名称开头并进入 stderr。hooks 模块被拒绝。非交互式运行没有成绩单，因此消息进入 stderr。
 
-读取冒号后的原因。[拒绝消息](#refusal-messages) 部分列出了每一个。
+找到消息中 `not loaded:` 之后的文本，并在[拒绝消息](#refusal-messages)中查找它。
 
 ### 拒绝消息
 
@@ -74,7 +74,7 @@ mod 添加的任何内容都不会出现，`/plugin` 中的 [`mods active` 行](
 | 消息包含 | 这意味着什么 | 它出现在哪里 |
 | :- | :- | :- |
 | `mods are limited to your organization's by policy (allowManagedModsOnly)` | 您的组织仅允许 [其自己的 mod](https://code.claude.com/docs/zh-CN/plugins/mods/admin.md#install-your-organizations-mods)，因此您的 mod 被拒绝 | 调试日志，以及 [热重新加载插件目录的会话](#find-out-why-a-mod-does-nothing) 中的会话记录 |
-| `tried to lift` 或 `tried to reword`，例如 `tried to lift a deny rule in your settings` | 您的 mod 中的某个 hook（例如 [`tool.check`](https://code.claude.com/docs/zh-CN/plugins/mods/events#approve-or-refuse-a-tool-call-before-the-user-is-asked)）试图放宽或改写该消息所指明的决定。该决定保持不变。请返回 `await next(e)` 给出的结果，或更严格的决定。 | 会话记录和调试日志。在 `claude -p` 运行中，为调试日志。 |
+| `(allowModsToOverrideDenyRules)` | 您的 mod 中的某个 hook（例如 [`tool.check`](https://code.claude.com/docs/zh-CN/plugins/mods/events#approve-or-refuse-a-tool-call-before-the-user-is-asked)）试图放宽或改写该消息所指明的决定。该决定保持不变。请返回 `await next(e)` 给出的结果，或更严格的决定。 | 会话记录和调试日志。在 `claude -p` 运行中，为调试日志。 |
 | `the rules and hooks in your settings could not be checked for this call, so it is refused` | 守卫在检查 mod 批准的调用时失败，因此它拒绝了该调用 | Claude 为被拒绝的调用读取的原因 |
 | `is not for plugins outside policy to change` | 您的 mod 试图更改守卫拒绝更改的环境变量。请删除该 `$.env.set` 调用。 | `$.env.set` 抛出的错误 |
 | `would be named as a tool of one of the organization's servers` | 原因之一是插件名称与您组织的某个 MCP 服务器或插件名称相同。请重命名该插件，并更新匹配该工具旧[完整名称](https://code.claude.com/docs/zh-CN/plugins/mods/api.md#add-a-tool)的 hook。如果错误仍然存在，请询问管理员 [`managed-mcp.json`](https://code.claude.com/docs/zh-CN/managed-mcp#deploy-managed-mcp-json) 是否可读且有效。 | `$.tool.register` 抛出的错误 |
@@ -224,12 +224,6 @@ mod 已加载，其 hooks 运行，它接触的工具调用被拒绝。
 >
 > 在[部分交互式终端会话和 VS Code 会话](https://code.claude.com/docs/zh-CN/hooks.md#pretooluse-updatedinput-in-auto-mode)中，同样的拒绝会给出原因 `a hook changed this call's input after auto mode reviewed it`。在这些会话中，重复的调用会携带 mod 的第一次更改，并且 `tool.call` hook 仍会在其上运行，但进一步的更改会被丢弃。除非 Claude 在回复中告诉您[自动模式无法检查该调用](https://code.claude.com/docs/zh-CN/errors.md#hook-changed-input-after-review)，否则无需更改您的 mod。
 
-### 关于您的设置中的拒绝规则的消息
-
-`tried to lift a deny rule in your settings` 和 `the rules and hooks in your settings could not be checked for this call, so it is refused` 都来自内置守卫。
-
-在 [来自内置保护的消息](#messages-from-the-built-in-guard) 中查找它们。
-
 ## 停止轮次后出现提示
 
 ### `stopped · type a message to continue`
@@ -283,7 +277,7 @@ hooks: ui.render (AbovePrompt) refused: a row past the limits of the band; nothi
 
 ### `needs a key`、`is drawn twice` 或 `key each once`
 
-您的 `ui.render` hook 返回的树中，某个元素没有有效的 [`key`](https://code.claude.com/docs/zh-CN/plugins/mods/interface#which-controls-need-a-key)，或两个元素共用同一个 key。请找到您收到的消息：
+您的 `ui.render` hook 返回的树中，某个元素没有有效的 [`key`](https://code.claude.com/docs/zh-CN/plugins/mods/interface#which-controls-need-a-key)，或两个元素共用同一个 key。以下每条消息都有对应的修复方法：
 
 * **`<Input> needs a key` 或 `<Select> needs a key`**：该元素没有 `key` prop，或其 `key` 为空或不是字符串，如 `key: 3`。请为其提供一个非空字符串作为 `key`。
 * **`<Button> needs a key`**：为该按钮提供一个非空字符串作为其 `key`
