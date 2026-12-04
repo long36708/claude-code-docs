@@ -915,7 +915,7 @@ Claude Code 无法检测网关或其后面的服务器强制的更低限制。�
 * **对于当前模型，在此会话及以后的会话中**：运行 `/autocompact` 命令并指定一个值，例如 `/autocompact 500k`。Claude Code 将其保存到您的用户设置中 [`modelSettings`](https://code.claude.com/docs/zh-CN/settings-reference#modelsettings) 下的当前模型条目，并将其应用于当前会话。如果更高优先级的[设置作用域](https://code.claude.com/docs/zh-CN/settings.md#settings-precedence)（例如托管设置）为该模型或所有模型设置了自己的窗口，该命令会保存您的值，但会话会保持该作用域的窗口，命令会说明这一点。运行 `/autocompact auto` 以返回为您的模型调整的窗口。在 v2.1.288 之前，该命令会为所有模型保存同一个窗口，即顶层的 `autoCompactWindow`。
 * **对于所有模型**：在设置文件中设置 [`autoCompactWindow`](https://code.claude.com/docs/zh-CN/settings-reference#autocompactwindow)，例如在 `~/.claude/settings.json` 中设置 `"autoCompactWindow": 200000`。对于某个模型，您使用 `/autocompact` 为该模型保存的窗口优先于同一文件中的此键。
 * **对于一次启动**：使用 [`--autocompact`](https://code.claude.com/docs/zh-CN/cli-reference#cli-flags) 标志启动 Claude Code，例如 `claude --autocompact 500k`。该标志会覆盖任何设置作用域（包括托管设置）中设置的窗口，而不会更改您保存的设置。
-* **在脚本和云环境中**：将 [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](https://code.claude.com/docs/zh-CN/env-vars) 设置为 token 数，例如 `200000`。除非 Claude Code [忽略该值](#claude_code_auto_compact_window-values)，否则该变量优先于命令、标志和 `autoCompactWindow` 设置。此时 `/autocompact` 会报告该覆盖而不保存。状态栏的 `used_percentage` 是相对于模型的完整上下文窗口计算的，因此在设置该变量时，该百分比并不表示何时会运行压缩。
+* **在脚本和云环境中**：将 [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](https://code.claude.com/docs/zh-CN/env-vars) 设置为 token 数，例如 `200000`。除非 Claude Code [忽略该值](#claude_code_auto_compact_window-values)，否则该变量优先于命令、标志和 `autoCompactWindow` 设置。此时 `/autocompact` 会报告该覆盖而不保存。
 * **对于单个子代理**：请参阅[为单个子代理设置自动压缩窗口](https://code.claude.com/docs/zh-CN/sub-agents.md#subagent-auto-compact-window)。
 
 命令和标志接受 100K token 或更大的窗口大小，采用以下任何形式：
@@ -961,7 +961,7 @@ Claude Code 无法检测网关或其后面的服务器强制的更低限制。�
 This session is on auto, which now autocompacts near 400k tokens instead of 1m to lower the cost of long sessions. To opt out, run /autocompact 1m.
 ```
 
-在 400K 的 `auto` 下，压缩大约在 367K token 时运行。此时[状态栏的](https://code.claude.com/docs/zh-CN/statusline.md#context-window-fields) `used_percentage` 约为 37%，因为它是相对于完整的 1M 计算的。
+在 400K 的 `auto` 下，压缩大约在 367K token 时运行。
 
 `auto` 是推荐的设置，因此您可以照常继续工作。要使用完整的 1M，请自行设置窗口：
 

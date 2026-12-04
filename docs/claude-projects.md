@@ -126,6 +126,8 @@
 
 在 Team 和 Enterprise 计划中，会话的侧边栏菜单中不会显示 **Continue in project** 选项。请改为[自行将会话的工作引入项目](#bring-work-into-a-project-yourself)。
 
+如果您在云端会话的菜单中看到的是 **Move to project** 而不是 **Continue in project**，请参阅[将聊天或云端会话移入项目](#move-into-a-project)。
+
 如果您自己启动的某个云端会话正在进行属于项目的工作，请打开其侧边栏菜单并选择 **Continue in project**，然后从子菜单中选择：
 
 * 选择 **Continue as new project** 以从该会话创建新项目。项目会打开，Claude 读取会话并在项目对话中发布 **Setup recommendations** 供您确认。原始会话保留在您的会话列表中。如果它正处于某个轮次中间，它会继续运行，因此如果您不想两者同时工作，请自己停止它。
@@ -144,6 +146,21 @@
 
 * 您账户的 [**Require trusted devices**](https://code.claude.com/docs/zh-CN/remote-control.md#trusted-devices) 设置处于开启状态。
 * 您不使用 Remote Control。
+
+### 将聊天或云端会话移入项目
+
+您可以将 claude.ai 聊天或云端会话移入项目，它会在项目中作为线程继续进行。打开该聊天或会话的菜单，选择 **Move to project**，选择一个项目并确认。**Move to project** 正在 Pro 和 Max 计划中逐步推出。
+
+#### 查找或删除已移动的聊天或会话
+
+新线程从一份副本开始，原始内容会被归档：
+
+* **聊天**：线程包含该聊天的消息和文件。您可以在聊天列表的 **Archived** 下找到原始聊天，在那里可以删除它，但无法取消归档。
+* **云端会话**：线程包含该会话的消息，但不包含其附件。您可以在[已归档的会话](https://code.claude.com/docs/zh-CN/claude-code-on-the-web.md#find-an-archived-session)中找到原始会话，在那里可以删除它或取消归档。
+
+如果您删除项目，或在线程菜单中选择 **Delete thread**，已归档的原始内容通常也会被删除。如果它仍在您的归档中，请在那里将其删除。如果您只删除原始内容，线程及其文件仍会保留在项目中。
+
+如果您删除线程，项目对话和其他线程会保留 Claude 已经从中读取的内容。
 
 ### 设置 GitHub 访问
 
@@ -549,7 +566,7 @@ This project holds p95 latency for the payments API under 200 ms: profiling, que
 * 您无法将自己在本机上启动的会话添加到项目中，但可以[将其工作带入项目](#start-from-an-existing-cloud-session)。
 * 云线程的沙箱在轮之间暂停，并在线程继续时恢复。如果沙箱无法恢复，线程从新克隆继续，因此未提交的更改可能会丢失。在长任务上，要求 Claude 提交和推送进行中的工作。
 * 一个项目归属于一个用户。您无法与其他用户共享项目。
-* 线程属于启动它的一个项目。您不能将线程移动或复制到另一个项目，或将其移出以独立存在。[**Continue in project**](#start-from-an-existing-cloud-session)仅以另一种方式进行：它将云端会话的工作带入项目。您不能将两个项目合并为一个。
+* 一个线程属于一个项目。您不能将线程移动或复制到另一个项目，或将其移出以独立存在。要将工作带入项目，请为聊天或云端会话选择 [**Move to project**](#move-into-a-project)，或者在会话菜单显示的是 [**Continue in project**](#start-from-an-existing-cloud-session) 时选择该选项。您不能将两个项目合并为一个。
 
 ## 故障排除
 

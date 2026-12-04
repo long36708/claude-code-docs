@@ -304,7 +304,7 @@ Claude Code 还会从您粘贴到输入框中的文本以及您发送的任何�
 
 您可以恢复单个已归档会话，也可以一次性恢复所有已归档会话：
 
-* **单个会话**：展开 **Archived sessions** 并点击 **Unarchive session**。
+* **单个会话**：展开 **Archived sessions** 并点击 **Unarchive session**。在 Claude Code v2.1.336 或更高版本中，您也可以打开该已归档会话并发送一条提示词来恢复它。
 * **一次性恢复所有已归档会话**：将鼠标悬停在活动栏会话列表中的 **Archived sessions** 标题上，然后点击其取消归档图标。需要 Claude Code v2.1.277 或更高版本。
 
 在 v2.1.257 之前，该操作是 **Delete session**，它会隐藏会话且无法恢复。升级后，您当时删除的会话会出现在 **Archived sessions** 下。
@@ -795,7 +795,7 @@ VS Code 从您的用户设置中读取 `initialPermissionMode`，并忽略工作
 | - | - | - |
 | `useTerminal` | `false` | 以终端模式而非图形面板启动 Claude |
 | `initialPermissionMode` | - | 控制新对话的批准提示：`default`、`plan`、`acceptEdits` 或 `bypassPermissions`。`manual` 是 `default` 的别名，会选择模式指示器中标记为 **Manual** 的模式。未设置时，扩展会按照[切换权限模式](https://code.claude.com/docs/zh-CN/permission-modes.md#switch-permission-modes)中所述选择起始权限模式。 |
-| `preferredLocation` | `panel` | Claude 的打开位置：`sidebar`（右侧）或 `panel`（新标签页） |
+| `preferredLocation` | `panel` | Claude 的打开位置：`sidebar`（右侧）或 `panel`（编辑器标签页） |
 | `lockEditorGroups` | `true` | [锁定 Claude 为其标签页启动的编辑器组](#choose-where-claude-lives)，这样在 Claude 标签页获得焦点时打开的文件会进入另一个编辑器组。需要 Claude Code v2.1.274 或更高版本 |
 | `openSessionsInActiveGroup` | `false` | 当没有任何编辑器组包含 Claude 标签页时，将活动编辑器组用于您从会话列表中打开的标签页。需要 Claude Code v2.1.335 或更高版本 |
 | `autosave` | `true` | 在 Read、Edit 和 Write 工具运行之前自动保存文件 |
@@ -1020,12 +1020,13 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 | `Login is managed by your organization and must be completed in the terminal.` | [登录到 Claude apps 网关](#sign-in-to-a-claude-apps-gateway) |
 | 云提供商凭据在终端中有效，但在扩展中无效 | [Bedrock、Agent Platform 或 Foundry 凭据未加载](https://code.claude.com/docs/zh-CN/troubleshoot-install.md#bedrock-agent-platform-or-foundry-credentials-not-loading) |
 | `SSL certificate verification failed` 或 `Self-signed certificate detected` | [SSL 证书错误](https://code.claude.com/docs/zh-CN/errors.md#ssl-certificate-errors) |
+| 在代理后方出现 `Dictation error: Couldn’t connect to the speech service` | [在执行 TLS 检查的代理后方，听写或 Web 标签页失败](#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) |
 | `Dictation error: WebSocket error:` 后跟证书错误（例如 `unable to get local issuer certificate`），或 Web 标签页上出现 `Remote server is not connected` | [在执行 TLS 检查的代理后方，听写或 Web 标签页失败](#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy) |
 | `Claude Code process exited with code 1` 或其他代码 | [Claude Code process exited with code N](https://code.claude.com/docs/zh-CN/errors.md#claude-code-process-exited-with-code-n) |
-| `Claude Code did not finish starting` 或 `Subprocess initialization did not complete within 60000ms` | [Subprocess initialization did not complete within 60000ms](https://code.claude.com/docs/zh-CN/errors.md#subprocess-initialization-did-not-complete-within-60000ms) |
+| `Claude Code didn’t finish starting in time` / `Claude Code did not finish starting` / `Subprocess initialization did not complete within 60000ms` | [Subprocess initialization did not complete within 60000ms](https://code.claude.com/docs/zh-CN/errors.md#subprocess-initialization-did-not-complete-within-60000ms) |
 | `Could not locate the Claude CLI on PATH` | [Could not locate the Claude CLI on PATH](https://code.claude.com/docs/zh-CN/errors.md#could-not-locate-the-claude-cli-on-path) |
-| `The connection to Claude Code ended before this message completed` | [The connection to Claude Code ended before this message completed](https://code.claude.com/docs/zh-CN/errors.md#the-connection-to-claude-code-ended-before-this-message-completed) |
-| `The Claude Code program for this computer, the <build> build, could not be found` | [The Claude Code program for this computer could not be found](https://code.claude.com/docs/zh-CN/errors.md#the-claude-code-program-for-this-computer-could-not-be-found) |
+| `The connection to Claude Code ended. Your message may not have been processed` / `The connection to Claude Code ended before this message completed` | [The connection to Claude Code ended](https://code.claude.com/docs/zh-CN/errors.md#the-connection-to-claude-code-ended-before-this-message-completed) |
+| `The Claude Code program for this computer, the <build> build, could not be found` / `Claude Code couldn’t start. The program for this computer, the <build> build, couldn’t be found` | [The Claude Code program for this computer could not be found](https://code.claude.com/docs/zh-CN/errors.md#the-claude-code-program-for-this-computer-could-not-be-found) |
 | `Couldn’t set the model: Settings file is not valid JSON` / `Failed to set model: Settings file is not valid JSON` | [修复损坏的设置文件](https://code.claude.com/docs/zh-CN/settings.md#fix-a-broken-settings-file) |
 | 在 VS Code 的集成终端中找不到 `claude` | [在 VS Code 中运行 CLI](#run-cli-in-vs-code) |
 
@@ -1133,12 +1134,14 @@ hook 和权限规则会将聊天面板的诊断工具视为 `mcp__claude-vscode_
 
 当听写或 Web 标签页因证书错误（例如 `unable to get local issuer certificate`）而失败时，请在 `~/.claude/settings.json` 的 `env` 块中设置 [`NODE_EXTRA_CA_CERTS`](https://code.claude.com/docs/zh-CN/network-config#custom-ca-certificates)。将其设置为包含代理根 CA 证书的 PEM 文件的路径，该文件可向您的 IT 团队索取。该失败会显示在麦克风按钮或 Web 标签页上，或显示在日志中：
 
-* **听写**：麦克风按钮会在 `Dictation error: WebSocket error:` 之后显示错误文本。
+* **听写**：麦克风按钮会显示 `Dictation error: Couldn’t connect to the speech service`。要查找证书错误，请从命令面板运行 **Claude Code: Show Logs**，并在输出中搜索 `Speech-to-text error`。在最新的匹配行中查看 `Speech-to-text error` 之后的错误文本。在 v2.1.336 之前，该按钮会显示 `Dictation error: WebSocket error:`，后跟错误文本。
 * **Web 标签页**：列出[云端会话](#resume-cloud-sessions-from-claude-ai)的标签页会显示 `Remote server is not connected`，但不显示错误文本。要在日志中查看错误文本：
   1. 从[命令面板](#vs-code-commands-and-shortcuts)运行 **Claude Code: Show Logs**，打开 `Claude VSCode` 输出频道。
   2. 点击该标签页上的 **Reconnect**，等待其不再显示 `Connecting…`。
   3. 在该频道中搜索 `Error fetching remote sessions:` 或 `Failed to fetch organization UUID:`，然后在最新的匹配行中查看该前缀之后的错误文本。
 * **日志警告**：提及 `an authority that Claude Code does not trust` 的警告表示出现了证书错误。在执行 TLS 检查的代理后方，请在 `~/.claude/settings.json` 的 `env` 中设置 `NODE_EXTRA_CA_CERTS`。v2.1.309 之前的版本不会记录此警告。
+
+#### 添加代理的 CA 证书
 
 此修复需要扩展版本 2.1.307 或更高版本，因此请先更新扩展。然后将 `NODE_EXTRA_CA_CERTS` 设置为证书文件的完整路径，且不要使用 `~`。对于 Windows 路径，在 `settings.json` 中每个反斜杠需要写两次，例如 `C:\\certs\\example-ca.pem`。
 
