@@ -501,8 +501,8 @@
     "computer-use.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/computer-use",
       "original_md_url": "https://code.claude.com/docs/zh-CN/computer-use.md",
-      "hash": "fdf1f725a714ea401ef3dc627f1ff5ab0f32a697d386774214e3066550524970",
-      "last_updated": "2026-12-03T18:21:13.065253"
+      "hash": "ca36525650dd22aa3bd525c483947c36ae5947c2e9e17a2519f91992e28e58a8",
+      "last_updated": "2026-12-04T19:19:27.400618"
     },
     "context-window.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/context-window",
@@ -609,8 +609,8 @@
     "feature-availability.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/feature-availability",
       "original_md_url": "https://code.claude.com/docs/zh-CN/feature-availability.md",
-      "hash": "3646ad0b603ef4bbf883bca07cb77e4c7a60fcffc02614c0f3f7a5132bb3fd5a",
-      "last_updated": "2026-12-03T18:21:24.329098"
+      "hash": "ad2b163a1f43f5657b9abd30e2047bd240c746abac44091d490327e926ac38c6",
+      "last_updated": "2026-12-04T19:19:47.056775"
     },
     "features-overview.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/features-overview",
@@ -771,8 +771,8 @@
     "mcp.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/mcp",
       "original_md_url": "https://code.claude.com/docs/zh-CN/mcp.md",
-      "hash": "2cc0ae095b6fef75b6125fff249d21919ca9e1ba37099502e2258e684ef67e62",
-      "last_updated": "2026-12-03T18:21:42.513640"
+      "hash": "167a34ba408961fa2e1ab6a3c6028b5b29e03256a323e0b3a5495afef2f5da5c",
+      "last_updated": "2026-12-04T19:20:18.861206"
     },
     "mcp-quickstart.md": {
       "original_url": "https://code.claude.com/docs/zh-CN/mcp-quickstart",
@@ -1324,8 +1324,8 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-04T09:59:55.681477",
-    "fetch_duration_seconds": 126.204884,
+    "last_fetch_completed": "2026-12-04T19:21:58.355348",
+    "fetch_duration_seconds": 228.948468,
     "total_pages_discovered": 218,
     "pages_fetched_successfully": 220,
     "pages_failed": 0,
@@ -1335,7 +1335,7 @@
     "total_files": 220,
     "fetch_tool_version": "3.0"
   },
-  "last_updated": "2026-12-04T09:59:55.681494",
+  "last_updated": "2026-12-04T19:21:58.355374",
   "base_url": "https://raw.githubusercontent.com/long36708/claude-code-docs-zh/chinese/docs/",
   "github_repository": "long36708/claude-code-docs-zh",
   "github_ref": "chinese",

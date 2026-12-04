@@ -331,7 +331,7 @@ Claude Code 会针对以下配置问题发出警告。每个条目都说明了 C
 当您切换某个服务器时，Claude Code 会按项目将您的选择记录在 `~/.claude.json` 中，记录在两个列表之一，这两个列表涵盖互不相交的服务器集合：
 
 * `disabledMcpServers`：一个选择退出列表，适用于用户配置的服务器、插件服务器、您的组织[通过托管设置提供的服务器](https://code.claude.com/docs/zh-CN/managed-mcp.md#provide-servers-through-managed-settings)、Claude Code [自行获取](#how-connectors-reach-claude-code)的 claude.ai 连接器，以及默认开启的内置服务器。Claude Code 不会连接您在此列出的服务器。当您使用[禁用 claude.ai 连接器](#disable-claude-ai-connectors)中所述的按项目 `/mcp` 开关禁用 claude.ai 连接器时，Claude Code 会以其显示名称（例如 `claude.ai Slack`）将其写入此列表。
-* `enabledMcpServers`：一个选择加入列表，适用于默认关闭的内置服务器，例如 `computer-use`。只有当您在此列出默认关闭的服务器时，Claude Code 才会连接它。
+* `enabledMcpServers`：一个选择加入列表，适用于默认关闭的内置服务器，例如 `computer-use`。要打开 `computer-use`，请参阅[启用计算机使用](https://code.claude.com/docs/zh-CN/computer-use.md#enable-computer-use)。
 
 对于每个服务器，Claude Code 只会查阅这两个列表中的一个，因此两个列表都不会覆盖另一个。如果您将常规服务器添加到 `enabledMcpServers`，或将默认关闭的内置服务器添加到 `disabledMcpServers`，Claude Code 会忽略该条目。
 

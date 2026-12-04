@@ -8,7 +8,7 @@
 
 > [!NOTE]
 >
-> Computer use 是 macOS 上的研究预览版，适用于 Pro、Max 和 Ultra 计划。它不适用于 Team 或 Enterprise 计划。它需要交互式会话。
+> Computer use 在 macOS 上适用于 Pro、Max 和 Ultra 计划，并以 beta 版形式适用于 Team 和 Enterprise 计划。它需要交互式会话。在 Team 和 Enterprise 计划中，您需要 Claude Code v2.1.336 或更高版本，并且必须由 Owner 为您的组织启用 computer use。
 
 Computer use 让 Claude 能够打开应用、控制您的屏幕，并以您的方式在您的机器上工作。从 CLI 中，Claude 可以编译 Swift 应用、启动它、点击每个按钮，并截图结果，所有这些都在编写代码的同一对话中进行。
 
@@ -38,6 +38,13 @@ Claude 有多种方式与应用或服务交互。Computer use 是最广泛和最
 
 Computer use 作为称为 `computer-use` 的内置 MCP server 可用。默认情况下它是关闭的，直到您启用它。
 
+如果 Claude Code 在任务执行期间询问**是否开启 computer use？**，请选择**开启**，以便在您的所有项目中允许使用它，但您已在 `/mcp` 中禁用它的项目除外。然后按照下面最后一步授予 macOS 权限。如果您选择其他任一选项，computer use 将保持关闭：
+
+* **暂不**：Claude Code 稍后可能会再次询问
+* **关闭**：在您于 `/mcp` 中启用 computer use 之前，Claude Code 不会在任何项目中再次询问
+
+要自行开启，请在 `/mcp` 显示 `computer-use` 为已禁用的任何项目中按照以下步骤操作：
+
 **1. 打开 MCP 菜单**
 
 在交互式 Claude Code 会话中，运行：
@@ -50,7 +57,7 @@ Computer use 作为称为 `computer-use` 的内置 MCP server 可用。默认情
 
 **2. 启用服务器**
 
-选择 `computer-use` 并选择**启用**。该设置按项目持久化。
+选择 `computer-use` 并选择**启用**。如果 Claude Code 询问**是否开启 computer use？**，请选择**开启**。
 
 **3. 授予 macOS 权限**
 
@@ -197,6 +204,8 @@ CLI 和 Desktop 表面共享相同的 computer use 引擎，有一些差异：
 * 您的套餐[包含 computer use](https://code.claude.com/docs/zh-CN/feature-availability.md#availability-by-subscription-plan)。运行 `/status` 来确认您的订阅。
 * 您通过 claude.ai 进行身份验证。Computer use 不适用于第三方提供商，如 Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry。如果您仅通过第三方提供商访问 Claude，您需要单独的 claude.ai 账户来使用此功能。
 * 您在交互式会话中。Computer use 在使用 `-p` 标志的非交互式模式下不可用。
+* 在 Team 或 Enterprise 上，您已更新到 Claude Code v2.1.336 或更高版本。运行 `claude --version` 进行检查，如果版本较旧，请[更新 Claude Code](https://code.claude.com/docs/zh-CN/setup.md#update-claude-code)。
+* 在 Team 或 Enterprise 上，Owner 已为您的组织开启 computer use。请 Owner 确认您拥有访问权限，然后启动新会话。如果 `computer-use` 仍然缺失，请再启动一个会话。
 
 ## 另请参阅
 
