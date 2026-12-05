@@ -360,7 +360,7 @@ export CLAUDE_STREAM_FIRST_BYTE_TIMEOUT_MS=60000
 
   如果您打开 [仅代理出口](https://code.claude.com/docs/zh-CN/claude-apps-gateway-config.md#proxy-only-egress)，该地址检查会移到您的转发代理：网关交付主机名，代理的允许列表必须拒绝这些目的地。
 
-  仅当网关必须合法到达的某些内容存在于本地环回时（例如本地开发 IdP 或 `localhost` 上的 sidecar OTLP 收集器），在网关的环境中设置 `CLAUDE_GATEWAY_ALLOW_LOOPBACK=1`。该变量为每个操作员配置的 URL 放宽本地环回块，也跳过启动时警告，该警告检查 pod 是否可以到达云元数据端点，因此更倾向于为收集器提供其自己的内部地址。
+  仅当网关必须合法到达的某些内容存在于本地环回时（例如本地开发 IdP 或 `localhost` 上的 sidecar OTLP 收集器），在网关的环境中设置 `CLAUDE_GATEWAY_ALLOW_LOOPBACK=1`。该变量为每个操作员配置的 URL 放宽对本地环回的阻止，也跳过启动时警告，该警告检查 pod 是否可以到达云元数据端点，因此更倾向于为收集器提供其自己的内部地址。
 
 如果您添加自己的出口控制，网关必须在使用实例元数据凭证（如工作负载身份）时到达元数据服务器。
 

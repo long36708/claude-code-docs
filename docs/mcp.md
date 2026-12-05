@@ -542,7 +542,7 @@ MCP task <server task id> (<server>/<tool>) completed.
 
 #### 调用成为 MCP 任务所需的条件
 
-关于云端，请参阅[云端会话和 claude.ai 聊天中的 MCP 任务](#mcp-tasks-in-the-cloud)。在其他地方，只有当工具调用满足以下所有条件时，才会成为 MCP 任务：
+关于云端，请参阅[云端会话和 claude.ai 聊天中的 MCP 任务](#mcp-tasks-in-the-cloud)。在其他地方，只有满足以下所有条件时，工具调用才能成为 MCP 任务，并且服务器仍会针对每次调用决定是否启动任务：
 
 * 服务器支持任务
 * 服务器是以[协议修订版 2026-07-28](#mcp-client-runtimes) 连接的 HTTP、stdio 或 claude.ai 连接器服务器。设置 [`MCP_SDK_GENERATION=v1` 或 `MCP_PROTOCOL_NEGOTIATION=legacy`](https://code.claude.com/docs/zh-CN/env-vars) 会排除这种情况

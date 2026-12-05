@@ -173,7 +173,7 @@ CLAUDE_CODE_PLUGIN_CACHE_DIR=/opt/claude-seed claude plugin install code-formatt
   这涵盖成员为自己的账户添加的市场，以及在[**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces)下为整个组织添加的市场。claude.ai 拒绝允许列表不接纳或阻止列表指名的仓库。它不会重新检查在您设置列表之前在任一位置添加的市场，也不检查上传的插件。
 * **托管设置文件、OS 级策略或其他托管源**：Claude Code 在读取该源的地方执行两个列表。claude.ai 不读取它。
 
-虽然设置了任何允许列表，或阻止列表命名除[`skills-dir`](#blocklist-with-blockedmarketplaces)之外的任何源，Claude Code 找不到的市场的插件不加载。`/plugin` 为其显示策略错误而不是未找到错误。常见情况是市场的陈旧 `enabledPlugins` 条目，没有人注册。
+当设置了任何允许列表，或阻止列表命名除[`skills-dir`](#blocklist-with-blockedmarketplaces)之外的任何源时，Claude Code 找不到的市场的插件不加载。`/plugin` 为其显示策略错误而不是未找到错误。常见情况是市场的陈旧 `enabledPlugins` 条目，没有人注册。
 
 ### 控制矩阵
 

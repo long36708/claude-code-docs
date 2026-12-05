@@ -392,7 +392,7 @@ Claude Code 并非总能显示该对话框。以下各种情况说明了无法�
 * **`claude install` 或 `claude update`**：在这两个命令中的任何一个运行期间，Claude Code 都不会显示该对话框。命令会使用上次批准的设置运行，对话框会在您的下一个交互式会话中出现。如果 Claude Code 在启动时等待设置获取（例如设置了 [`forceRemoteSettingsRefresh`](#enforce-fail-closed-startup)，或在 [Claude apps 网关](https://code.claude.com/docs/zh-CN/claude-apps-gateway)部署中），它会改为在命令运行期间显示该对话框，并且从管道运行的安装会失败；请参阅[安装期间出现 `Raw mode is not supported`](https://code.claude.com/docs/zh-CN/troubleshoot-install#raw-mode-is-not-supported-during-install)。在 v2.1.246 之前，Claude Code 在这两个命令运行期间也会尝试显示该对话框。
 * **输出到终端但无法从键盘读取的 `claude plugin` 命令**：当 Claude Code 在启动时不等待设置获取时，该命令不会应用下发的设置。在没有[缓存设置](#fetch-and-caching-behavior)的情况下，更改您的插件或市场的命令会[报错停止](https://code.claude.com/docs/zh-CN/errors.md#managed-settings-need-your-approval)。在有缓存设置的情况下，它会使用上次批准的设置运行。对话框会在您下次于终端中运行 `claude` 时出现。
 
-  在 Windows 上，当您通过管道传入或重定向其输入时，该命令无法从键盘读取；在 macOS 和 Linux 上，则是在您通过管道传入或重定向其输入、并且它也无法打开 `/dev/tty` 时无法读取。如果您同时通过管道传出或重定向其输出，则该运行会变为非交互式，下发的设置仅对该次运行生效。
+  在 Windows 上，当您通过管道传入或重定向其输入时，该命令无法从键盘读取；在 macOS 和 Linux 上，则是在您通过管道传入或重定向其输入、并且它也无法打开 `/dev/tty` 时无法读取。如果您同时通过管道传出或重定向其输出，则该运行会变为非交互式，下发的设置会对该次运行生效。
 * **错误在您作答之前关闭了对话框**：Claude Code 不应用下发的设置，并保留上次批准的设置。它会在下一个能够显示该对话框的会话中再次显示它。
 * **非交互式运行**，例如 `claude -p`、Agent SDK 会话，或 VS Code 扩展聊天面板中的会话或桌面应用 Code 标签页中的会话：Claude Code 无法显示该对话框。当下发的设置需要批准时，这些设置将在该次运行中直接生效。
 
